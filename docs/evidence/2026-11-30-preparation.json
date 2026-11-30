@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-30",
+  "scope": "Local preparation, not native Argo integration or fresh Go build",
+  "python_tests": {
+    "passed": 16
+  },
+  "source_files": {
+    "matched": 58
+  },
+  "replay": {
+    "trades": 730,
+    "status": "pass"
+  },
+  "schema_validation": "pass",
+  "repeated_case_build": "pass; two identical runs; anchored package hashes unchanged",
+  "chain": "Saved proof and trusted configuration match; live read not run this round",
+  "contract_build": "Blocked locally: Hardhat compiler cache mutex timeout; isolated-cache attempt interrupted without result",
+  "typecheck": "Not passed before contract build: generated-type dependent TypeScript errors; pending build then rerun",
+  "remote_ci": "Workflow added; remote execution not yet checked",
+  "parameter_check": {
+    "schema": "group27.reference-sensitivity.v1",
+    "method": "Python reference, frozen periods 54/60/66/75; same prices and costs; natural period-specific warmup.",
+    "limitations": [
+      "Previously observed historical sample; not unseen holdout.",
+      "Not a new Go engine run or proof of general parameter robustness.",
+      "Different periods have different first eligible signal dates."
+    ],
+    "rows": [
+      {
+        "period": 54,
+        "total_return": 1.4403302263800004,
+        "max_drawdown": -0.3089378148635975,
+        "trades": 162,
+        "fees": 946.6721362,
+        "rejects": 0,
+        "first_signal_possible_bar": 54
+      },
+      {
+        "period": 60,
+        "total_return": 1.142806868820001,
+        "max_drawdown": -0.3147815519593289,
+        "trades": 168,
+        "fees": 797.6419118,
+        "rejects": 0,
+        "first_signal_possible_bar": 60
+      },
+      {
+        "period": 66,
+        "total_return": 0.9820530362500008,
+        "max_drawdown": -0.31177167630970815,
+        "trades": 162,
+        "fees": 788.5679375000001,
+        "rejects": 0,
+        "first_signal_possible_bar": 66
+      },
+      {
+        "period": 75,
+        "total_return": 0.6048355259099993,
+        "max_drawdown": -0.3848633294333259,
+        "trades": 150,
+        "fees": 636.5392409,
+        "rejects": 0,
+        "first_signal_possible_bar": 75
+      }
+    ]
+  }
+}

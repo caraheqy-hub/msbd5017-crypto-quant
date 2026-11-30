@@ -1,0 +1,17 @@
+$ hardhat build
+An unexpected error occurred:
+
+MultiProcessMutexTimeoutError: Timed out waiting to acquire lock at C:\Users\hqy50\AppData\Local\hardhat-nodejs\Cache\compilers-v3\compiler-download-list after 60000ms
+    at MultiProcessMutex.#acquireLock (D:\Desktop\hkust_sem1\5017\crypto_project\node_modules\@nomicfoundation\hardhat-utils\src\synchronization.ts:229:15)
+    at async MultiProcessMutex.acquire (D:\Desktop\hkust_sem1\5017\crypto_project\node_modules\@nomicfoundation\hardhat-utils\src\synchronization.ts:190:7)
+    at async MultiProcessMutex.use (D:\Desktop\hkust_sem1\5017\crypto_project\node_modules\@nomicfoundation\hardhat-utils\src\synchronization.ts:168:21)
+    at async CompilerDownloaderImplementation.updateCompilerListIfNeeded (D:\Desktop\hkust_sem1\5017\crypto_project\node_modules\hardhat\src\internal\builtin-plugins\solidity\build-system\compiler\downloader.ts:181:5)
+    at async downloadSolcCompilers (D:\Desktop\hkust_sem1\5017\crypto_project\node_modules\hardhat\dist\src\internal\builtin-plugins\solidity\build-system\compiler\index.js:41:13)
+    at async downloadSolcCompilersHandler (D:\Desktop\hkust_sem1\5017\crypto_project\node_modules\hardhat\src\internal\builtin-plugins\solidity\solidity-hooks.ts:29:5)
+    at async downloadCompilers (D:\Desktop\hkust_sem1\5017\crypto_project\node_modules\hardhat\src\internal\builtin-plugins\solidity\hook-handlers\solidity.ts:7:5)
+    at async Promise.all (index 0)
+    at async HookManagerImplementation.runParallelHandlers (D:\Desktop\hkust_sem1\5017\crypto_project\node_modules\hardhat\src\internal\core\hook-manager.ts:281:12)
+    at async SolidityBuildSystemImplementation.#downloadConfiguredCompilers (D:\Desktop\hkust_sem1\5017\crypto_project\node_modules\hardhat\src\internal\builtin-plugins\solidity\build-system\build-system.ts:1400:5)
+
+If you think this is a bug in Hardhat, please report it here: https://hardhat.org/report-bug
+error: script "build" exited with code 1

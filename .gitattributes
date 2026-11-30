@@ -18,3 +18,7 @@
 /.gitignore text eol=lf
 /vendor/argo-fixes/** text=auto eol=lf
 /vendor/argo-fixes/*.zip binary
+/config/** text=auto eol=lf
+/proofs/** text=auto eol=lf
+/requirements*.txt text eol=lf
+/.github/** text=auto eol=lf

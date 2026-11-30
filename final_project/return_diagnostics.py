@@ -109,7 +109,7 @@ def main():
         period_slice='Existing NAV path rebased at end-2022; not a fresh-start backtest or unseen holdout.',
         limitation='Descriptive historical diagnostics; no risk-adjusted alpha or future efficacy claim.'),
         script_sha256=fingerprint(Path(__file__)), cases=[diagnose(c) for c in CASES])
-    (OUT/'return_diagnostics.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (OUT/'return_diagnostics.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     for r in result['cases']:
         print(r['case'], f"return={r['total_return']:+.2%} benchmark={r['benchmark_return']:+.2%}",
               f"closed={r['closed_round_trips']} top5/net={r['top_winners'][2]['share_of_closed_net_profit']:.2%}")

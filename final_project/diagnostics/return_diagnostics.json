@@ -6,7 +6,7 @@
     "period_slice": "Existing NAV path rebased at end-2022; not a fresh-start backtest or unseen holdout.",
     "limitation": "Descriptive historical diagnostics; no risk-adjusted alpha or future efficacy claim."
   },
-  "script_sha256": "ebe8313b56c320ef2b52c60ca1c2ac35c3fd637eb00eff587e69d8add2fae65c",
+  "script_sha256": "02b588e39862339e61213e1c8b60bb1a80fa1286ea31a75041d78bacb7e942bf",
   "cases": [
     {
       "case": "ma60",
@@ -170,7 +170,7 @@
         "benchmark": 2.354652604184661
       },
       "audit_sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
-      "daily_sha256": "04e9590e0c6ed1d466a46bc6b15dbae60a40d175bed045bd96bd8272bbdd787a"
+      "daily_sha256": "438798b78c5790b3bea3819a0aa4cd4f230c99570086cffbc53c7a4b17abc053"
     },
     {
       "case": "ema20",
@@ -334,7 +334,7 @@
         "benchmark": 2.354652604184661
       },
       "audit_sha256": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
-      "daily_sha256": "234c1f113e3f5c799552dc81d976bb0a6fd3f497934c12e082dc379a0222e3d9"
+      "daily_sha256": "922a20db490eab60981f21985271aed3cc0388088ff00db946ab8269c517a3f4"
     },
     {
       "case": "williams14",
@@ -498,7 +498,7 @@
         "benchmark": 2.354652604184661
       },
       "audit_sha256": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
-      "daily_sha256": "76468672eb376801ff6d1e9a2e1f5747b526e6a49b9792adea7033aa60b6a3e8"
+      "daily_sha256": "fb23ff30c24d1e602d938cc7a2f4a30f3c69ab5ddcb7f10091cdeddf7048ad32"
     }
   ]
 }

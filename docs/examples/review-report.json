@@ -1,0 +1,1296 @@
+{
+  "schema": "group27.review-preparation.v1",
+  "review_id": "review-9117af158ab64e7da9a4771be3cab0b4",
+  "created_at": "2026-11-30T01:53:08.416925+00:00",
+  "status": "ready",
+  "scope": "Local integration preparation; not live-chain or Go-build certification.",
+  "manifest_sha256": "ef031b3a2e809db9dd1cd9639e3662599440f5e2bd07a194be964f87d5957b71",
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Example environment; use live report for actual values",
+    "toolkit_commit": "See the real run report",
+    "toolkit_worktree_dirty": true,
+    "argo_baseline": "5000407e138e3d38bfa98f3318e02dd4fdbcaa17",
+    "argo_build_verification": "not_run",
+    "provenance_note": "Saved ledger import; no new Go engine run; native Argo run ID not established."
+  },
+  "source_check": {
+    "status": "pass",
+    "files": [
+      {
+        "path": "bun.lock",
+        "status": "match",
+        "expected_sha256": "e465bb1180d2fd37b879a0103465adc18c5327d111d413d8916fcab75407608e",
+        "actual_sha256": "e465bb1180d2fd37b879a0103465adc18c5327d111d413d8916fcab75407608e"
+      },
+      {
+        "path": "config/review-report.schema.json",
+        "status": "match",
+        "expected_sha256": "2889eb276d8c61ae6cbb2704494c88b3ac0fb3e6391b85f4134f36dceb4d1c9d",
+        "actual_sha256": "2889eb276d8c61ae6cbb2704494c88b3ac0fb3e6391b85f4134f36dceb4d1c9d"
+      },
+      {
+        "path": "final_project/build_cases.py",
+        "status": "match",
+        "expected_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+        "actual_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e"
+      },
+      {
+        "path": "final_project/cases/ema20/audit_package.json",
+        "status": "match",
+        "expected_sha256": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
+        "actual_sha256": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920"
+      },
+      {
+        "path": "final_project/cases/ema20/case_summary.json",
+        "status": "match",
+        "expected_sha256": "d49b24ab4b9ab73d5face08c2942f040333cbb4476557d8b5bc7d84fa38ef127",
+        "actual_sha256": "d49b24ab4b9ab73d5face08c2942f040333cbb4476557d8b5bc7d84fa38ef127"
+      },
+      {
+        "path": "final_project/cases/ema20/regime_daily.csv",
+        "status": "match",
+        "expected_sha256": "922a20db490eab60981f21985271aed3cc0388088ff00db946ab8269c517a3f4",
+        "actual_sha256": "922a20db490eab60981f21985271aed3cc0388088ff00db946ab8269c517a3f4"
+      },
+      {
+        "path": "final_project/cases/ema20/regime_summary.json",
+        "status": "match",
+        "expected_sha256": "8c7cc805445f2f1adfcb4c7397cc44920775f7fd44b7eb0794d1a4205c51b465",
+        "actual_sha256": "8c7cc805445f2f1adfcb4c7397cc44920775f7fd44b7eb0794d1a4205c51b465"
+      },
+      {
+        "path": "final_project/cases/ma60/audit_package.json",
+        "status": "match",
+        "expected_sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+        "actual_sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec"
+      },
+      {
+        "path": "final_project/cases/ma60/case_summary.json",
+        "status": "match",
+        "expected_sha256": "c3ea72c8b2264fcd4916a0f0adb902571024796e1ff6f7c6e0cd49e3c9168233",
+        "actual_sha256": "c3ea72c8b2264fcd4916a0f0adb902571024796e1ff6f7c6e0cd49e3c9168233"
+      },
+      {
+        "path": "final_project/cases/ma60/regime_daily.csv",
+        "status": "match",
+        "expected_sha256": "438798b78c5790b3bea3819a0aa4cd4f230c99570086cffbc53c7a4b17abc053",
+        "actual_sha256": "438798b78c5790b3bea3819a0aa4cd4f230c99570086cffbc53c7a4b17abc053"
+      },
+      {
+        "path": "final_project/cases/ma60/regime_summary.json",
+        "status": "match",
+        "expected_sha256": "02e58adbf3582b8caf4e697b45a08c84d035112175691d2b9a211f68f8e5cb79",
+        "actual_sha256": "02e58adbf3582b8caf4e697b45a08c84d035112175691d2b9a211f68f8e5cb79"
+      },
+      {
+        "path": "final_project/cases/williams14/audit_package.json",
+        "status": "match",
+        "expected_sha256": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
+        "actual_sha256": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9"
+      },
+      {
+        "path": "final_project/cases/williams14/case_summary.json",
+        "status": "match",
+        "expected_sha256": "141e4a27ff79bd4efba2d9d497fbfbaefd6827ae5b19406678c4af03f0df4a9d",
+        "actual_sha256": "141e4a27ff79bd4efba2d9d497fbfbaefd6827ae5b19406678c4af03f0df4a9d"
+      },
+      {
+        "path": "final_project/cases/williams14/regime_daily.csv",
+        "status": "match",
+        "expected_sha256": "fb23ff30c24d1e602d938cc7a2f4a30f3c69ab5ddcb7f10091cdeddf7048ad32",
+        "actual_sha256": "fb23ff30c24d1e602d938cc7a2f4a30f3c69ab5ddcb7f10091cdeddf7048ad32"
+      },
+      {
+        "path": "final_project/cases/williams14/regime_summary.json",
+        "status": "match",
+        "expected_sha256": "e52efc5c883e95d829930e139ea01077bdb4515e896ae213db1c4d38d7d1cefb",
+        "actual_sha256": "e52efc5c883e95d829930e139ea01077bdb4515e896ae213db1c4d38d7d1cefb"
+      },
+      {
+        "path": "final_project/independent_replay.py",
+        "status": "match",
+        "expected_sha256": "ab6ca0c324c2abb59645944dc741dec91771a1e2d2e9445becb70aa81ec541c3",
+        "actual_sha256": "ab6ca0c324c2abb59645944dc741dec91771a1e2d2e9445becb70aa81ec541c3"
+      },
+      {
+        "path": "final_project/input/btc_eth_daily.parquet",
+        "status": "match",
+        "expected_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+        "actual_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610"
+      },
+      {
+        "path": "final_project/input/ledgers/ema20.parquet",
+        "status": "match",
+        "expected_sha256": "8401b143097390435702ac48a1353f4e7ff6d47080c2de0409048632ff7952f0",
+        "actual_sha256": "8401b143097390435702ac48a1353f4e7ff6d47080c2de0409048632ff7952f0"
+      },
+      {
+        "path": "final_project/input/ledgers/ema20.yaml",
+        "status": "match",
+        "expected_sha256": "fb84d5f6395773498f01d92c5db0fa6b3e6b6d2d204800c89cedc863fbbae2a8",
+        "actual_sha256": "fb84d5f6395773498f01d92c5db0fa6b3e6b6d2d204800c89cedc863fbbae2a8"
+      },
+      {
+        "path": "final_project/input/ledgers/engine_config.yaml",
+        "status": "match",
+        "expected_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+        "actual_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4"
+      },
+      {
+        "path": "final_project/input/ledgers/ma60.parquet",
+        "status": "match",
+        "expected_sha256": "dddc328938dec43ccdb8110341d7dd56ee9f9b809063b0c98803fa464a52c1b9",
+        "actual_sha256": "dddc328938dec43ccdb8110341d7dd56ee9f9b809063b0c98803fa464a52c1b9"
+      },
+      {
+        "path": "final_project/input/ledgers/ma60.yaml",
+        "status": "match",
+        "expected_sha256": "6249f85382bbb06c644bd64d179e8ac8480b0be8a2b8cd3964b85a28131781a0",
+        "actual_sha256": "6249f85382bbb06c644bd64d179e8ac8480b0be8a2b8cd3964b85a28131781a0"
+      },
+      {
+        "path": "final_project/input/ledgers/strategy_search.go",
+        "status": "match",
+        "expected_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+        "actual_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c"
+      },
+      {
+        "path": "final_project/input/ledgers/williams14.parquet",
+        "status": "match",
+        "expected_sha256": "974b0b54f31b504b0a5045d1fd732ecfabe3d80ceb60e19cd6c39377398ca906",
+        "actual_sha256": "974b0b54f31b504b0a5045d1fd732ecfabe3d80ceb60e19cd6c39377398ca906"
+      },
+      {
+        "path": "final_project/input/ledgers/williams14.yaml",
+        "status": "match",
+        "expected_sha256": "95986ecad7583d48d86434eb1622de0c2ce5397b0e8a39c06884bd1b02b5525a",
+        "actual_sha256": "95986ecad7583d48d86434eb1622de0c2ce5397b0e8a39c06884bd1b02b5525a"
+      },
+      {
+        "path": "final_project/input/reference_v2.py",
+        "status": "match",
+        "expected_sha256": "3631f7fed5600a7138e8e309f6b9cb594c05be3862d0a6ce9cd04b6ed02dc08e",
+        "actual_sha256": "3631f7fed5600a7138e8e309f6b9cb594c05be3862d0a6ce9cd04b6ed02dc08e"
+      },
+      {
+        "path": "final_project/inspect_case.py",
+        "status": "match",
+        "expected_sha256": "d7d04243f7392cce9211551515051ca656a3636f68cb2934b02da1c4e8a71561",
+        "actual_sha256": "d7d04243f7392cce9211551515051ca656a3636f68cb2934b02da1c4e8a71561"
+      },
+      {
+        "path": "final_project/parameter_sensitivity.py",
+        "status": "match",
+        "expected_sha256": "a9ca235eaff0c84db81a4d55f70a4c5d1d90c2de62eecf6fb0826f4025835d7c",
+        "actual_sha256": "a9ca235eaff0c84db81a4d55f70a4c5d1d90c2de62eecf6fb0826f4025835d7c"
+      },
+      {
+        "path": "final_project/regime_analysis.py",
+        "status": "match",
+        "expected_sha256": "305b8a079fab1f5e979ea65e5a0805ed0beb2a56e6a33486e6cd2b31d9e94062",
+        "actual_sha256": "305b8a079fab1f5e979ea65e5a0805ed0beb2a56e6a33486e6cd2b31d9e94062"
+      },
+      {
+        "path": "final_project/render_return_diagnostics.py",
+        "status": "match",
+        "expected_sha256": "25f88b40683dff6f93daa378b2ad59902bbee8bd107cc4a3918fe320f8d0d4c3",
+        "actual_sha256": "25f88b40683dff6f93daa378b2ad59902bbee8bd107cc4a3918fe320f8d0d4c3"
+      },
+      {
+        "path": "final_project/return_diagnostics.py",
+        "status": "match",
+        "expected_sha256": "02b588e39862339e61213e1c8b60bb1a80fa1286ea31a75041d78bacb7e942bf",
+        "actual_sha256": "02b588e39862339e61213e1c8b60bb1a80fa1286ea31a75041d78bacb7e942bf"
+      },
+      {
+        "path": "final_project/review_workflow.py",
+        "status": "match",
+        "expected_sha256": "963c22ab76b5d7a7030454e21b85c42dd2f61ee338a0bf7104731d06f49c8877",
+        "actual_sha256": "963c22ab76b5d7a7030454e21b85c42dd2f61ee338a0bf7104731d06f49c8877"
+      },
+      {
+        "path": "final_project/run_record.py",
+        "status": "match",
+        "expected_sha256": "7224bdbf947a4da18e4d06747196355485384c47d4c97997303925c906592eff",
+        "actual_sha256": "7224bdbf947a4da18e4d06747196355485384c47d4c97997303925c906592eff"
+      },
+      {
+        "path": "final_project/strategy_diagnosis.py",
+        "status": "match",
+        "expected_sha256": "cf6535f974e9c889be7e27ce94278449bcf12fce847618652c390b65179ecae8",
+        "actual_sha256": "cf6535f974e9c889be7e27ce94278449bcf12fce847618652c390b65179ecae8"
+      },
+      {
+        "path": "final_project/test_review_workflow.py",
+        "status": "match",
+        "expected_sha256": "77d2bb56a97c02be6a30877818a9bf63ab44b6f4cbf89ac2f993cb0a79100286",
+        "actual_sha256": "77d2bb56a97c02be6a30877818a9bf63ab44b6f4cbf89ac2f993cb0a79100286"
+      },
+      {
+        "path": "final_project/verify_strategies.py",
+        "status": "match",
+        "expected_sha256": "96dc29c4e45cc82306b247c2024d56577393dae067d7a7e6ba3703c69cc0c674",
+        "actual_sha256": "96dc29c4e45cc82306b247c2024d56577393dae067d7a7e6ba3703c69cc0c674"
+      },
+      {
+        "path": "hardhat.config.ts",
+        "status": "match",
+        "expected_sha256": "841dacf0b1e9fd2e3fa4b986ac02278207f16c2a0f4cc3507d7e93f69cbdc60f",
+        "actual_sha256": "841dacf0b1e9fd2e3fa4b986ac02278207f16c2a0f4cc3507d7e93f69cbdc60f"
+      },
+      {
+        "path": "package.json",
+        "status": "match",
+        "expected_sha256": "7f61b453f7f00154b7e1613c7258db2d150ebde1b2d552f87da5676ad6a291bd",
+        "actual_sha256": "7f61b453f7f00154b7e1613c7258db2d150ebde1b2d552f87da5676ad6a291bd"
+      },
+      {
+        "path": "proofs/chainlab/ema20.proof.json",
+        "status": "match",
+        "expected_sha256": "5a1ac9db55c7bcda8e998da534ec7a7698a12045806c0d485bf90554ee636354",
+        "actual_sha256": "5a1ac9db55c7bcda8e998da534ec7a7698a12045806c0d485bf90554ee636354"
+      },
+      {
+        "path": "proofs/chainlab/ma60.proof.json",
+        "status": "match",
+        "expected_sha256": "77d007f2356b99c312c1b8635b75bec2a2c6590f6d981c1b3323778d565c6f4f",
+        "actual_sha256": "77d007f2356b99c312c1b8635b75bec2a2c6590f6d981c1b3323778d565c6f4f"
+      },
+      {
+        "path": "proofs/chainlab/williams14.proof.json",
+        "status": "match",
+        "expected_sha256": "8503dd42330250ec1b5f1f50701431c2a6ac53011ebeaa749a649f8019b46039",
+        "actual_sha256": "8503dd42330250ec1b5f1f50701431c2a6ac53011ebeaa749a649f8019b46039"
+      },
+      {
+        "path": "requirements-demo.txt",
+        "status": "match",
+        "expected_sha256": "c5449feaa85c5edb80295459cfd4aa2f54ca7b0f0642ed1bf499f6da80889554",
+        "actual_sha256": "c5449feaa85c5edb80295459cfd4aa2f54ca7b0f0642ed1bf499f6da80889554"
+      },
+      {
+        "path": "requirements.txt",
+        "status": "match",
+        "expected_sha256": "27339db78a8924284aa608732718fb9b32db58fd0769d3b3bc09e85992da74bc",
+        "actual_sha256": "27339db78a8924284aa608732718fb9b32db58fd0769d3b3bc09e85992da74bc"
+      },
+      {
+        "path": "scripts/account-chainlab.ts",
+        "status": "match",
+        "expected_sha256": "74c986b9bf70ecc65b6e51a31617e68c7f227309b5f175a68441d54a4558f3a9",
+        "actual_sha256": "74c986b9bf70ecc65b6e51a31617e68c7f227309b5f175a68441d54a4558f3a9"
+      },
+      {
+        "path": "scripts/anchor-audit.ts",
+        "status": "match",
+        "expected_sha256": "54e138d0250699a2f583aadf3129daf333f592fd2bee92f57d3b0dc652b50202",
+        "actual_sha256": "54e138d0250699a2f583aadf3129daf333f592fd2bee92f57d3b0dc652b50202"
+      },
+      {
+        "path": "scripts/anchor-chainlab.ts",
+        "status": "match",
+        "expected_sha256": "e02155801bc3df7e2650f8da7ef8abd6c2f67afd4580fbcb3a407e165e8c5057",
+        "actual_sha256": "e02155801bc3df7e2650f8da7ef8abd6c2f67afd4580fbcb3a407e165e8c5057"
+      },
+      {
+        "path": "scripts/audit-tools.ts",
+        "status": "match",
+        "expected_sha256": "338476e9d63cb35a9fa0591f955d530b5a89f68dcc30858edf393ce444928a31",
+        "actual_sha256": "338476e9d63cb35a9fa0591f955d530b5a89f68dcc30858edf393ce444928a31"
+      },
+      {
+        "path": "scripts/chainlab-manifest.json",
+        "status": "match",
+        "expected_sha256": "7b014a23d21828fc995d267ada883d2eab8c41b204bda957ce432d68f0c12e35",
+        "actual_sha256": "7b014a23d21828fc995d267ada883d2eab8c41b204bda957ce432d68f0c12e35"
+      },
+      {
+        "path": "scripts/chainlab-tools.ts",
+        "status": "match",
+        "expected_sha256": "22849a5c392b9736cc46fc98c8849795b6706304066df5095be95823a988a654",
+        "actual_sha256": "22849a5c392b9736cc46fc98c8849795b6706304066df5095be95823a988a654"
+      },
+      {
+        "path": "scripts/check-chainlab.ts",
+        "status": "match",
+        "expected_sha256": "3bea854810dfe7d27b98c778dc62804b8b6c275919aafe5cc4671bb245465942",
+        "actual_sha256": "3bea854810dfe7d27b98c778dc62804b8b6c275919aafe5cc4671bb245465942"
+      },
+      {
+        "path": "scripts/demo-local.ts",
+        "status": "match",
+        "expected_sha256": "0b4f550ffa27c6ef3cba1ee833fa4fffecdb4f363c044312d355bd017ac7e064",
+        "actual_sha256": "0b4f550ffa27c6ef3cba1ee833fa4fffecdb4f363c044312d355bd017ac7e064"
+      },
+      {
+        "path": "scripts/send-op-tx.ts",
+        "status": "match",
+        "expected_sha256": "7840b5eecc9ccfccc2e0876fb594f2c546ce2e3f909071e246e475568cc27c3e",
+        "actual_sha256": "7840b5eecc9ccfccc2e0876fb594f2c546ce2e3f909071e246e475568cc27c3e"
+      },
+      {
+        "path": "scripts/verify-audit.ts",
+        "status": "match",
+        "expected_sha256": "fe2fa4e00cd91046152eddbe731dc39a6064b0c1471aba20b82d75cb7769f568",
+        "actual_sha256": "fe2fa4e00cd91046152eddbe731dc39a6064b0c1471aba20b82d75cb7769f568"
+      },
+      {
+        "path": "scripts/verify-chainlab.ts",
+        "status": "match",
+        "expected_sha256": "ad8799b30c7cf5ab5e07efa7c53a8bbf86e0382171690c56644a5f3a09f6189b",
+        "actual_sha256": "ad8799b30c7cf5ab5e07efa7c53a8bbf86e0382171690c56644a5f3a09f6189b"
+      },
+      {
+        "path": "vendor/argo-fixes/README.md",
+        "status": "match",
+        "expected_sha256": "33bc10d19b9c452decba0beaa32b30dacc3a77fec332ae777421c8743aa36012",
+        "actual_sha256": "33bc10d19b9c452decba0beaa32b30dacc3a77fec332ae777421c8743aa36012"
+      },
+      {
+        "path": "vendor/argo-fixes/argo-fixes.patch",
+        "status": "match",
+        "expected_sha256": "a5a3e31553e8edadec827074ba9d424658ffa9ec6b5815bbf4233ae5831fced1",
+        "actual_sha256": "a5a3e31553e8edadec827074ba9d424658ffa9ec6b5815bbf4233ae5831fced1"
+      },
+      {
+        "path": "vendor/argo-fixes/changed-source.zip",
+        "status": "match",
+        "expected_sha256": "e13181c1297580c833fd092a8121f91b59073634e02dc8e456e3d65f232218c2",
+        "actual_sha256": "e13181c1297580c833fd092a8121f91b59073634e02dc8e456e3d65f232218c2"
+      },
+      {
+        "path": "vendor/argo-fixes/manifest.json",
+        "status": "match",
+        "expected_sha256": "1a1312bb18e2a421ac64501b71087fd54f39670071bb0fe46e268ecf4310483d",
+        "actual_sha256": "1a1312bb18e2a421ac64501b71087fd54f39670071bb0fe46e268ecf4310483d"
+      }
+    ]
+  },
+  "calculation_check": {
+    "status": "pass",
+    "reason": null
+  },
+  "diagnostics": {
+    "status": "pass"
+  },
+  "cases": [
+    {
+      "case": "ma60",
+      "native_argo_run_id": null,
+      "summary": {
+        "case": "ma60",
+        "label": "MA60 简单均线",
+        "return": 1.1428068688200002,
+        "mdd": -0.3147815519593289,
+        "trades": 168,
+        "final_nav": 21428.0686882,
+        "package_sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+        "trades_merkle_root": "4ba9da5e906820fef0b8fd30832a96f3ab2fbe31733ba9c25fc66dd3a14fcda9",
+        "nav_merkle_root": "af3489e83f9f80f6af74019b5cc0e681eac64d2363a548206531212797347b59",
+        "max_cash_error": 1.4551915228366852e-11
+      },
+      "package_check": {
+        "status": "pass",
+        "package_sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+        "summary_matches": true,
+        "source_bindings": [
+          {
+            "name": "data",
+            "status": "match"
+          },
+          {
+            "name": "ledger",
+            "status": "match"
+          },
+          {
+            "name": "indicator_config",
+            "status": "match"
+          },
+          {
+            "name": "engine_config",
+            "status": "match"
+          },
+          {
+            "name": "strategy_source",
+            "status": "match"
+          }
+        ],
+        "source_bindings_status": "pass",
+        "trusted_chain_configuration": "match",
+        "saved_proof_status": "match",
+        "online_check": "not_run",
+        "publisher_identity": "not_independently_verified",
+        "proof": {
+          "schema": "msbd5017.proof.v1",
+          "chain_id": "31337",
+          "genesis_hash": "0x02f0e710b8cd892a4c07c37a9692f3fe855d4fd6e23163f3ab6e40aa3895df24",
+          "contract_address": "0x35887245652F53eA72c8D6a9FD595c9bE78Cb284",
+          "record_id": "9",
+          "transaction_hash": "0xf333c37597900c7aed191eb34fe96015876c2a1bfa7f924c60e10ecec90fbd36",
+          "block_number": 21,
+          "block_hash": "0x1ad53fda26e524beb1b3d123c7e5dfa4281e62bc289f50fe4b096be5a9bf2d4e",
+          "submitter": "0x715790F90491A4F8b843C52AC182E1D6bEa43a88",
+          "file": "final_project/cases/ma60/audit_package.json",
+          "sha256": "0xf77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec"
+        }
+      },
+      "replay_status": "pass",
+      "market_analysis": {
+        "input": {
+          "price_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+          "audit_package_sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+          "start": "2022-01-01",
+          "end": "2026-10-31",
+          "total_days": 1765
+        },
+        "method": {
+          "regime": "BTC收盘价[t-1]/BTC收盘价[t-31]-1；高于10%为上涨，低于-10%为下跌，其余震荡",
+          "regime_status": "描述性分析；策略和阈值并非在独立样本外确定",
+          "benchmark": "初始资金BTC/ETH各50%，首根日线开盘买入，买入费10bp，此后持有；其敞口接近100%",
+          "strategy": "MA60 简单均线",
+          "per_unit_exposure": "策略单位敞口净收益=状态内每日净收益之和/每日开盘成交后有效敞口之和；价格收益与费用由逐笔账本重放并与每日NAV对账。基准资产权重与策略不同，单位敞口比较不是纯信号效应；低敞口状态数值不稳定"
+        },
+        "whole_period": {
+          "strategy_return": 1.1428068688200002,
+          "benchmark_return": 0.1449703808427396,
+          "return_difference_percentage_points": 99.78364879772606,
+          "relative_wealth_return": 0.8714954593347795,
+          "strategy_mdd": -0.3147815519593289,
+          "benchmark_mdd": -0.6886996713789497,
+          "strategy_trades": 168
+        },
+        "regimes": [
+          {
+            "regime": "上涨",
+            "days": 445,
+            "strategy_mean_daily_bps": 17.915505461297318,
+            "benchmark_mean_daily_bps": 22.984005146626867,
+            "active_mean_daily_bps": -5.068499685329549,
+            "strategy_net_bps_per_unit_exposure": 24.13429387479308,
+            "strategy_mean_effective_open_exposure": 0.7423256530413372,
+            "strategy_invested_days": 444,
+            "strategy_mean_gross_price_daily_bps": 18.04224765104412,
+            "strategy_mean_fee_daily_bps": 0.12674218974678586,
+            "strategy_gross_price_bps_per_unit_exposure": 24.3050305174344,
+            "strategy_fee_bps_per_unit_exposure": 0.17073664264129648,
+            "strategy_positive_day_share": 0.5123595505617977,
+            "strategy_mean_close_exposure": 0.74260903782948
+          },
+          {
+            "regime": "下跌",
+            "days": 329,
+            "strategy_mean_daily_bps": -0.0996474664656804,
+            "benchmark_mean_daily_bps": 6.1825064084167956,
+            "active_mean_daily_bps": -6.282153874882476,
+            "strategy_net_bps_per_unit_exposure": -6.544286910578139,
+            "strategy_mean_effective_open_exposure": 0.015226634746806557,
+            "strategy_invested_days": 11,
+            "strategy_mean_gross_price_daily_bps": 0.12392674590045055,
+            "strategy_mean_fee_daily_bps": 0.2235742123661384,
+            "strategy_gross_price_bps_per_unit_exposure": 8.138813858816793,
+            "strategy_fee_bps_per_unit_exposure": 14.683100769395422,
+            "strategy_positive_day_share": 0.015197568389057751,
+            "strategy_mean_close_exposure": 0.015234693481161882
+          },
+          {
+            "regime": "震荡",
+            "days": 960,
+            "strategy_mean_daily_bps": 1.4713733824524566,
+            "benchmark_mean_daily_bps": -1.521555293073017,
+            "active_mean_daily_bps": 2.992928675525474,
+            "strategy_net_bps_per_unit_exposure": 4.247648893413288,
+            "strategy_mean_effective_open_exposure": 0.34639712918223414,
+            "strategy_invested_days": 551,
+            "strategy_mean_gross_price_daily_bps": 1.97017621187321,
+            "strategy_mean_fee_daily_bps": 0.498802829420758,
+            "strategy_gross_price_bps_per_unit_exposure": 5.687622806009835,
+            "strategy_fee_bps_per_unit_exposure": 1.439973912596561,
+            "strategy_positive_day_share": 0.28958333333333336,
+            "strategy_mean_close_exposure": 0.3464151678261229
+          }
+        ],
+        "unclassified_days": 31
+      },
+      "return_diagnostics": {
+        "case": "ma60",
+        "start": "2022-01-01",
+        "end": "2026-10-31",
+        "total_return": 1.1428068688200002,
+        "benchmark_return": 0.14497038084274005,
+        "max_drawdown": -0.3147815519593289,
+        "annual": [
+          {
+            "year": 2022,
+            "strategy": -0.26835057956999997,
+            "benchmark": -0.65869181821853,
+            "difference_pp": 39.034123864853,
+            "partial_year": false
+          },
+          {
+            "year": 2023,
+            "strategy": 0.6051791752391098,
+            "benchmark": 1.2473393552304617,
+            "difference_pp": -64.21601799913519,
+            "partial_year": false
+          },
+          {
+            "year": 2024,
+            "strategy": 0.3017313975650273,
+            "benchmark": 0.9097692623598375,
+            "difference_pp": -60.80378647948101,
+            "partial_year": false
+          },
+          {
+            "year": 2025,
+            "strategy": 0.26154660833560284,
+            "benchmark": -0.07769653548194444,
+            "difference_pp": 33.924314381754726,
+            "partial_year": false
+          },
+          {
+            "year": 2026,
+            "strategy": 0.11104538490211247,
+            "benchmark": -0.1525303450231862,
+            "difference_pp": 26.357572992529864,
+            "partial_year": true
+          }
+        ],
+        "closed_round_trips": 84,
+        "winning_round_trips": 22,
+        "win_rate": 0.2619047619047619,
+        "closed_net_profit": 11428.068688200005,
+        "open_position_pnl": 0,
+        "gross_winning_profit": 21938.966782800002,
+        "gross_losing_pnl": -10510.898094599997,
+        "top_winners": [
+          {
+            "n": 1,
+            "net_pnl": 2676.1523249999996,
+            "share_of_closed_net_profit": 0.23417362968453692,
+            "share_of_gross_winning_profit": 0.12198169364557698,
+            "other_closed_trade_pnl": 8751.916363200005
+          },
+          {
+            "n": 3,
+            "net_pnl": 7656.321086800001,
+            "share_of_closed_net_profit": 0.6699575663826292,
+            "share_of_gross_winning_profit": 0.34898275577874993,
+            "other_closed_trade_pnl": 3771.747601400004
+          },
+          {
+            "n": 5,
+            "net_pnl": 11792.5454914,
+            "share_of_closed_net_profit": 1.0318931232515547,
+            "share_of_gross_winning_profit": 0.5375159918946263,
+            "other_closed_trade_pnl": -364.47680319999563
+          },
+          {
+            "n": 10,
+            "net_pnl": 17473.7311537,
+            "share_of_closed_net_profit": 1.529018737150435,
+            "share_of_gross_winning_profit": 0.7964701039339411,
+            "other_closed_trade_pnl": -6045.662465499994
+          }
+        ],
+        "top_trades": [
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2025-07-03",
+            "exit_day": "2025-09-23",
+            "days": 82,
+            "net_pnl": 2676.1523249999996
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2024-10-12",
+            "exit_day": "2025-01-09",
+            "days": 89,
+            "net_pnl": 2589.041552
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2026-07-15",
+            "exit_day": "2026-10-13",
+            "days": 90,
+            "net_pnl": 2391.127209800001
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2024-02-07",
+            "exit_day": "2024-04-14",
+            "days": 67,
+            "net_pnl": 2279.0390171999998
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2023-10-02",
+            "exit_day": "2024-01-19",
+            "days": 109,
+            "net_pnl": 1857.1853873999999
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2024-02-07",
+            "exit_day": "2024-04-13",
+            "days": 66,
+            "net_pnl": 1838.6450930000003
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2025-05-06",
+            "exit_day": "2025-06-22",
+            "days": 47,
+            "net_pnl": 1013.5402934999994
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2025-04-22",
+            "exit_day": "2025-06-22",
+            "days": 61,
+            "net_pnl": 1008.9914631999999
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2026-08-18",
+            "exit_day": "2026-10-24",
+            "days": 67,
+            "net_pnl": 990.6965070000003
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2023-10-22",
+            "exit_day": "2024-01-24",
+            "days": 94,
+            "net_pnl": 829.3123056000002
+          }
+        ],
+        "average_close_exposure": 0.3784882703139377,
+        "flat_close_days": 759,
+        "total_days": 1765,
+        "total_fees": 797.6419118,
+        "post2022_wealth_slice": {
+          "strategy": 1.9287344580422743,
+          "benchmark": 2.354652604184661
+        },
+        "audit_sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+        "daily_sha256": "438798b78c5790b3bea3819a0aa4cd4f230c99570086cffbc53c7a4b17abc053"
+      }
+    },
+    {
+      "case": "ema20",
+      "native_argo_run_id": null,
+      "summary": {
+        "case": "ema20",
+        "label": "EMA20 指数均线",
+        "return": 0.8926838157599999,
+        "mdd": -0.2800217337475679,
+        "trades": 390,
+        "final_nav": 18926.8381576,
+        "package_sha256": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
+        "trades_merkle_root": "41e010f5ab6adbaf817ac3bbfd85a05e24797e7ddcc362c014b60d0a58b226fe",
+        "nav_merkle_root": "b4763552770ca1b7a0ce9a29ecc1f00eea900ad46aeb642455d106545ae4a2e0",
+        "max_cash_error": 1.6370904631912708e-11
+      },
+      "package_check": {
+        "status": "pass",
+        "package_sha256": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
+        "summary_matches": true,
+        "source_bindings": [
+          {
+            "name": "data",
+            "status": "match"
+          },
+          {
+            "name": "ledger",
+            "status": "match"
+          },
+          {
+            "name": "indicator_config",
+            "status": "match"
+          },
+          {
+            "name": "engine_config",
+            "status": "match"
+          },
+          {
+            "name": "strategy_source",
+            "status": "match"
+          }
+        ],
+        "source_bindings_status": "pass",
+        "trusted_chain_configuration": "match",
+        "saved_proof_status": "match",
+        "online_check": "not_run",
+        "publisher_identity": "not_independently_verified",
+        "proof": {
+          "schema": "msbd5017.proof.v1",
+          "chain_id": "31337",
+          "genesis_hash": "0x02f0e710b8cd892a4c07c37a9692f3fe855d4fd6e23163f3ab6e40aa3895df24",
+          "contract_address": "0x35887245652F53eA72c8D6a9FD595c9bE78Cb284",
+          "record_id": "10",
+          "transaction_hash": "0xbeb31816e23804fa4e4a06f7924308376490c2f0af186eb20e5d3dee9ac10be3",
+          "block_number": 22,
+          "block_hash": "0x9aa02c1b2f152bb10a6cc76c5880a38de254d7fd47d686ea4acec1e38a41dd09",
+          "submitter": "0x715790F90491A4F8b843C52AC182E1D6bEa43a88",
+          "file": "final_project/cases/ema20/audit_package.json",
+          "sha256": "0x4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920"
+        }
+      },
+      "replay_status": "pass",
+      "market_analysis": {
+        "input": {
+          "price_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+          "audit_package_sha256": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
+          "start": "2022-01-01",
+          "end": "2026-10-31",
+          "total_days": 1765
+        },
+        "method": {
+          "regime": "BTC收盘价[t-1]/BTC收盘价[t-31]-1；高于10%为上涨，低于-10%为下跌，其余震荡",
+          "regime_status": "描述性分析；策略和阈值并非在独立样本外确定",
+          "benchmark": "初始资金BTC/ETH各50%，首根日线开盘买入，买入费10bp，此后持有；其敞口接近100%",
+          "strategy": "EMA20 指数均线",
+          "per_unit_exposure": "策略单位敞口净收益=状态内每日净收益之和/每日开盘成交后有效敞口之和；价格收益与费用由逐笔账本重放并与每日NAV对账。基准资产权重与策略不同，单位敞口比较不是纯信号效应；低敞口状态数值不稳定"
+        },
+        "whole_period": {
+          "strategy_return": 0.8926838157599999,
+          "benchmark_return": 0.1449703808427396,
+          "return_difference_percentage_points": 74.77134349172603,
+          "relative_wealth_return": 0.653041727041809,
+          "strategy_mdd": -0.2800217337475679,
+          "benchmark_mdd": -0.6886996713789497,
+          "strategy_trades": 390
+        },
+        "regimes": [
+          {
+            "regime": "上涨",
+            "days": 445,
+            "strategy_mean_daily_bps": 15.65924270783794,
+            "benchmark_mean_daily_bps": 22.984005146626867,
+            "active_mean_daily_bps": -7.324762438788927,
+            "strategy_net_bps_per_unit_exposure": 21.839833050210157,
+            "strategy_mean_effective_open_exposure": 0.7170037734188291,
+            "strategy_invested_days": 429,
+            "strategy_mean_gross_price_daily_bps": 16.17509888254353,
+            "strategy_mean_fee_daily_bps": 0.51585617470556,
+            "strategy_gross_price_bps_per_unit_exposure": 22.559293942648534,
+            "strategy_fee_bps_per_unit_exposure": 0.7194608924383288,
+            "strategy_positive_day_share": 0.4898876404494382,
+            "strategy_mean_close_exposure": 0.7172974322949531
+          },
+          {
+            "regime": "下跌",
+            "days": 329,
+            "strategy_mean_daily_bps": -6.218137497265946,
+            "benchmark_mean_daily_bps": 6.1825064084167956,
+            "active_mean_daily_bps": -12.400643905682742,
+            "strategy_net_bps_per_unit_exposure": -114.54635675138324,
+            "strategy_mean_effective_open_exposure": 0.0542848997874466,
+            "strategy_invested_days": 27,
+            "strategy_mean_gross_price_daily_bps": -5.626579638057088,
+            "strategy_mean_fee_daily_bps": 0.5915578592088533,
+            "strategy_gross_price_bps_per_unit_exposure": -103.64907479037542,
+            "strategy_fee_bps_per_unit_exposure": 10.897281961007714,
+            "strategy_positive_day_share": 0.03343465045592705,
+            "strategy_mean_close_exposure": 0.054249968485176416
+          },
+          {
+            "regime": "震荡",
+            "days": 960,
+            "strategy_mean_daily_bps": 3.4801874360191865,
+            "benchmark_mean_daily_bps": -1.521555293073017,
+            "active_mean_daily_bps": 5.001742729092204,
+            "strategy_net_bps_per_unit_exposure": 9.933650861134343,
+            "strategy_mean_effective_open_exposure": 0.35034324083560325,
+            "strategy_invested_days": 516,
+            "strategy_mean_gross_price_daily_bps": 4.572374190612451,
+            "strategy_mean_fee_daily_bps": 1.0921867545932695,
+            "strategy_gross_price_bps_per_unit_exposure": 13.051127173759332,
+            "strategy_fee_bps_per_unit_exposure": 3.1174763126250022,
+            "strategy_positive_day_share": 0.2604166666666667,
+            "strategy_mean_close_exposure": 0.35037639805282617
+          }
+        ],
+        "unclassified_days": 31
+      },
+      "return_diagnostics": {
+        "case": "ema20",
+        "start": "2022-01-01",
+        "end": "2026-10-31",
+        "total_return": 0.8926838157599999,
+        "benchmark_return": 0.14497038084274005,
+        "max_drawdown": -0.2800217337475679,
+        "annual": [
+          {
+            "year": 2022,
+            "strategy": -0.22394938663000008,
+            "benchmark": -0.65869181821853,
+            "difference_pp": 43.474243158852985,
+            "partial_year": false
+          },
+          {
+            "year": 2023,
+            "strategy": 0.39307827701511133,
+            "benchmark": 1.2473393552304617,
+            "difference_pp": -85.42610782153504,
+            "partial_year": false
+          },
+          {
+            "year": 2024,
+            "strategy": 0.44727938712026005,
+            "benchmark": 0.9097692623598375,
+            "difference_pp": -46.24898752395774,
+            "partial_year": false
+          },
+          {
+            "year": 2025,
+            "strategy": 0.030151145048647132,
+            "benchmark": -0.07769653548194444,
+            "difference_pp": 10.784768053059157,
+            "partial_year": false
+          },
+          {
+            "year": 2026,
+            "strategy": 0.17424623289144825,
+            "benchmark": -0.1525303450231862,
+            "difference_pp": 32.677657791463446,
+            "partial_year": true
+          }
+        ],
+        "closed_round_trips": 195,
+        "winning_round_trips": 44,
+        "win_rate": 0.22564102564102564,
+        "closed_net_profit": 8926.838157600005,
+        "open_position_pnl": 0,
+        "gross_winning_profit": 29482.842003100006,
+        "gross_losing_pnl": -20556.003845500003,
+        "top_winners": [
+          {
+            "n": 1,
+            "net_pnl": 2537.9847602999994,
+            "share_of_closed_net_profit": 0.28430948511587456,
+            "share_of_gross_winning_profit": 0.08608345016512113,
+            "other_closed_trade_pnl": 6388.853397300005
+          },
+          {
+            "n": 3,
+            "net_pnl": 7151.471052499999,
+            "share_of_closed_net_profit": 0.8011202764342134,
+            "share_of_gross_winning_profit": 0.24256382921795835,
+            "other_closed_trade_pnl": 1775.3671051000056
+          },
+          {
+            "n": 5,
+            "net_pnl": 10263.478406600001,
+            "share_of_closed_net_profit": 1.1497327749648991,
+            "share_of_gross_winning_profit": 0.3481169965066745,
+            "other_closed_trade_pnl": -1336.6402489999964
+          },
+          {
+            "n": 10,
+            "net_pnl": 16468.727690400003,
+            "share_of_closed_net_profit": 1.8448556364135593,
+            "share_of_gross_winning_profit": 0.5585868448051372,
+            "other_closed_trade_pnl": -7541.889532799998
+          }
+        ],
+        "top_trades": [
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2024-01-28",
+            "exit_day": "2024-03-17",
+            "days": 49,
+            "net_pnl": 2537.9847602999994
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2025-07-03",
+            "exit_day": "2025-08-02",
+            "days": 30,
+            "net_pnl": 2379.6450017999996
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2024-11-06",
+            "exit_day": "2024-12-20",
+            "days": 44,
+            "net_pnl": 2233.8412904
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2026-08-18",
+            "exit_day": "2026-09-16",
+            "days": 29,
+            "net_pnl": 1791.7358995000018
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2025-04-23",
+            "exit_day": "2025-06-06",
+            "days": 44,
+            "net_pnl": 1320.2714546
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2026-08-18",
+            "exit_day": "2026-09-11",
+            "days": 24,
+            "net_pnl": 1308.5071075999992
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2024-02-07",
+            "exit_day": "2024-03-17",
+            "days": 39,
+            "net_pnl": 1259.0207079999998
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2025-04-12",
+            "exit_day": "2025-05-31",
+            "days": 49,
+            "net_pnl": 1222.4538420000003
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2022-07-15",
+            "exit_day": "2022-08-20",
+            "days": 36,
+            "net_pnl": 1221.8216368000003
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2023-10-16",
+            "exit_day": "2023-11-22",
+            "days": 37,
+            "net_pnl": 1193.4459894000006
+          }
+        ],
+        "average_close_exposure": 0.38153367656334275,
+        "flat_close_days": 793,
+        "total_days": 1765,
+        "total_fees": 1854.8188424,
+        "post2022_wealth_slice": {
+          "strategy": 1.4388664645737732,
+          "benchmark": 2.354652604184661
+        },
+        "audit_sha256": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
+        "daily_sha256": "922a20db490eab60981f21985271aed3cc0388088ff00db946ab8269c517a3f4"
+      }
+    },
+    {
+      "case": "williams14",
+      "native_argo_run_id": null,
+      "summary": {
+        "case": "williams14",
+        "label": "Williams %R 14",
+        "return": 0.5408957559900001,
+        "mdd": -0.40298813699661384,
+        "trades": 172,
+        "final_nav": 15408.9575599,
+        "package_sha256": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
+        "trades_merkle_root": "088484b2be9cd618c144d4012d226309a1ef6960d5be69b093c95845d7501bd8",
+        "nav_merkle_root": "5ab0f483d100995ce675748ca7710f7080f756de1efcf545f8ca15dfa44bfe58",
+        "max_cash_error": 1.8189894035458565e-11
+      },
+      "package_check": {
+        "status": "pass",
+        "package_sha256": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
+        "summary_matches": true,
+        "source_bindings": [
+          {
+            "name": "data",
+            "status": "match"
+          },
+          {
+            "name": "ledger",
+            "status": "match"
+          },
+          {
+            "name": "indicator_config",
+            "status": "match"
+          },
+          {
+            "name": "engine_config",
+            "status": "match"
+          },
+          {
+            "name": "strategy_source",
+            "status": "match"
+          }
+        ],
+        "source_bindings_status": "pass",
+        "trusted_chain_configuration": "match",
+        "saved_proof_status": "match",
+        "online_check": "not_run",
+        "publisher_identity": "not_independently_verified",
+        "proof": {
+          "schema": "msbd5017.proof.v1",
+          "chain_id": "31337",
+          "genesis_hash": "0x02f0e710b8cd892a4c07c37a9692f3fe855d4fd6e23163f3ab6e40aa3895df24",
+          "contract_address": "0x35887245652F53eA72c8D6a9FD595c9bE78Cb284",
+          "record_id": "11",
+          "transaction_hash": "0xe7e5314ceaded0c9eadc5dfbf009c1bebdc4bbd9ee8e7b2843f15201760476c3",
+          "block_number": 23,
+          "block_hash": "0x0de58220826d608289ffd2e84ecf93a598df0cee5263eee5f52d242ce170b51e",
+          "submitter": "0x715790F90491A4F8b843C52AC182E1D6bEa43a88",
+          "file": "final_project/cases/williams14/audit_package.json",
+          "sha256": "0x8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9"
+        }
+      },
+      "replay_status": "pass",
+      "market_analysis": {
+        "input": {
+          "price_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+          "audit_package_sha256": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
+          "start": "2022-01-01",
+          "end": "2026-10-31",
+          "total_days": 1765
+        },
+        "method": {
+          "regime": "BTC收盘价[t-1]/BTC收盘价[t-31]-1；高于10%为上涨，低于-10%为下跌，其余震荡",
+          "regime_status": "描述性分析；策略和阈值并非在独立样本外确定",
+          "benchmark": "初始资金BTC/ETH各50%，首根日线开盘买入，买入费10bp，此后持有；其敞口接近100%",
+          "strategy": "Williams %R 14",
+          "per_unit_exposure": "策略单位敞口净收益=状态内每日净收益之和/每日开盘成交后有效敞口之和；价格收益与费用由逐笔账本重放并与每日NAV对账。基准资产权重与策略不同，单位敞口比较不是纯信号效应；低敞口状态数值不稳定"
+        },
+        "whole_period": {
+          "strategy_return": 0.5408957559900001,
+          "benchmark_return": 0.1449703808427396,
+          "return_difference_percentage_points": 39.59253751472605,
+          "relative_wealth_return": 0.3457952989629698,
+          "strategy_mdd": -0.40298813699661384,
+          "benchmark_mdd": -0.6886996713789497,
+          "strategy_trades": 172
+        },
+        "regimes": [
+          {
+            "regime": "上涨",
+            "days": 445,
+            "strategy_mean_daily_bps": 3.182980302535081,
+            "benchmark_mean_daily_bps": 22.984005146626867,
+            "active_mean_daily_bps": -19.801024844091785,
+            "strategy_net_bps_per_unit_exposure": 33.92414322592418,
+            "strategy_mean_effective_open_exposure": 0.09382640208000029,
+            "strategy_invested_days": 70,
+            "strategy_mean_gross_price_daily_bps": 3.4587585106463026,
+            "strategy_mean_fee_daily_bps": 0.2757782081112044,
+            "strategy_gross_price_bps_per_unit_exposure": 36.86338209683477,
+            "strategy_fee_bps_per_unit_exposure": 2.939238870910391,
+            "strategy_positive_day_share": 0.08089887640449438,
+            "strategy_mean_close_exposure": 0.0938469631304284
+          },
+          {
+            "regime": "下跌",
+            "days": 329,
+            "strategy_mean_daily_bps": 7.078270832691037,
+            "benchmark_mean_daily_bps": 6.1825064084167956,
+            "active_mean_daily_bps": 0.8957644242742413,
+            "strategy_net_bps_per_unit_exposure": 11.554542796813942,
+            "strategy_mean_effective_open_exposure": 0.6125963577410266,
+            "strategy_invested_days": 303,
+            "strategy_mean_gross_price_daily_bps": 7.435062191925269,
+            "strategy_mean_fee_daily_bps": 0.35679135923419536,
+            "strategy_gross_price_bps_per_unit_exposure": 12.136967675325975,
+            "strategy_fee_bps_per_unit_exposure": 0.5824248785119742,
+            "strategy_positive_day_share": 0.46808510638297873,
+            "strategy_mean_close_exposure": 0.6126338575677684
+          },
+          {
+            "regime": "震荡",
+            "days": 960,
+            "strategy_mean_daily_bps": 3.2074682602392706,
+            "benchmark_mean_daily_bps": -1.521555293073017,
+            "active_mean_daily_bps": 4.729023553312287,
+            "strategy_net_bps_per_unit_exposure": 7.96489063289272,
+            "strategy_mean_effective_open_exposure": 0.40270085404479306,
+            "strategy_invested_days": 601,
+            "strategy_mean_gross_price_daily_bps": 3.6413227331158065,
+            "strategy_mean_fee_daily_bps": 0.43385447287653073,
+            "strategy_gross_price_bps_per_unit_exposure": 9.04225232338538,
+            "strategy_fee_bps_per_unit_exposure": 1.0773616904926466,
+            "strategy_positive_day_share": 0.31666666666666665,
+            "strategy_mean_close_exposure": 0.402678519951197
+          }
+        ],
+        "unclassified_days": 31
+      },
+      "return_diagnostics": {
+        "case": "williams14",
+        "start": "2022-01-01",
+        "end": "2026-10-31",
+        "total_return": 0.5408957559900001,
+        "benchmark_return": 0.14497038084274005,
+        "max_drawdown": -0.40298813699661384,
+        "annual": [
+          {
+            "year": 2022,
+            "strategy": 0.02336932285000004,
+            "benchmark": -0.65869181821853,
+            "difference_pp": 68.206114106853,
+            "partial_year": false
+          },
+          {
+            "year": 2023,
+            "strategy": 0.35876627910588144,
+            "benchmark": 1.2473393552304617,
+            "difference_pp": -88.85730761245803,
+            "partial_year": false
+          },
+          {
+            "year": 2024,
+            "strategy": 0.3904256828897308,
+            "benchmark": 0.9097692623598375,
+            "difference_pp": -51.93435794701067,
+            "partial_year": false
+          },
+          {
+            "year": 2025,
+            "strategy": -0.0015917888808663072,
+            "benchmark": -0.07769653548194444,
+            "difference_pp": 7.610474660107814,
+            "partial_year": false
+          },
+          {
+            "year": 2026,
+            "strategy": -0.20174769857534858,
+            "benchmark": -0.1525303450231862,
+            "difference_pp": -4.921735355216239,
+            "partial_year": true
+          }
+        ],
+        "closed_round_trips": 85,
+        "winning_round_trips": 63,
+        "win_rate": 0.7411764705882353,
+        "closed_net_profit": 6459.812233399997,
+        "open_position_pnl": -1050.8546735000002,
+        "gross_winning_profit": 26090.5225879,
+        "gross_losing_pnl": -19630.710354500003,
+        "top_winners": [
+          {
+            "n": 1,
+            "net_pnl": 1490.4764599999996,
+            "share_of_closed_net_profit": 0.23073061664139363,
+            "share_of_gross_winning_profit": 0.057127121734665366,
+            "other_closed_trade_pnl": 4969.335773399997
+          },
+          {
+            "n": 3,
+            "net_pnl": 3793.899558199999,
+            "share_of_closed_net_profit": 0.5873080239985788,
+            "share_of_gross_winning_profit": 0.14541293856488316,
+            "other_closed_trade_pnl": 2665.9126751999984
+          },
+          {
+            "n": 5,
+            "net_pnl": 5737.7572391,
+            "share_of_closed_net_profit": 0.8882235321691452,
+            "share_of_gross_winning_profit": 0.21991729831279808,
+            "other_closed_trade_pnl": 722.0549942999969
+          },
+          {
+            "n": 10,
+            "net_pnl": 9593.3081223,
+            "share_of_closed_net_profit": 1.48507538233054,
+            "share_of_gross_winning_profit": 0.36769321465216986,
+            "other_closed_trade_pnl": -3133.4958889000036
+          }
+        ],
+        "top_trades": [
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2024-05-11",
+            "exit_day": "2024-05-21",
+            "days": 10,
+            "net_pnl": 1490.4764599999996
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2026-08-01",
+            "exit_day": "2026-08-20",
+            "days": 19,
+            "net_pnl": 1289.5559305999993
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2022-07-13",
+            "exit_day": "2022-07-17",
+            "days": 4,
+            "net_pnl": 1013.8671676
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2024-10-26",
+            "exit_day": "2024-11-07",
+            "days": 12,
+            "net_pnl": 974.5888397000006
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2024-03-20",
+            "exit_day": "2024-04-01",
+            "days": 12,
+            "net_pnl": 969.2688412000008
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2024-10-03",
+            "exit_day": "2024-10-15",
+            "days": 12,
+            "net_pnl": 873.3655019999997
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2024-03-20",
+            "exit_day": "2024-03-29",
+            "days": 9,
+            "net_pnl": 871.0471990000005
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2025-06-06",
+            "exit_day": "2025-06-11",
+            "days": 5,
+            "net_pnl": 714.8872259999999
+          },
+          {
+            "symbol": "ETHUSDT",
+            "entry_day": "2022-11-10",
+            "exit_day": "2022-12-01",
+            "days": 21,
+            "net_pnl": 706.2113813000002
+          },
+          {
+            "symbol": "BTCUSDT",
+            "entry_day": "2024-10-03",
+            "exit_day": "2024-10-15",
+            "days": 12,
+            "net_pnl": 690.0395748999996
+          }
+        ],
+        "average_close_exposure": 0.36208110378249286,
+        "flat_close_days": 780,
+        "total_days": 1765,
+        "total_fees": 999.7537401,
+        "post2022_wealth_slice": {
+          "strategy": 0.5057083709512917,
+          "benchmark": 2.354652604184661
+        },
+        "audit_sha256": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
+        "daily_sha256": "fb23ff30c24d1e602d938cc7a2f4a30f3c69ab5ddcb7f10091cdeddf7048ad32"
+      }
+    }
+  ],
+  "next_commands": {
+    "read_only_chain_verification": "bun run chainlab:verify",
+    "source_build": "See vendor/argo-fixes/README.md"
+  },
+  "limitations": [
+    "Three imported fixed strategy cases only.",
+    "No independent publisher identity verification.",
+    "Source manifest must itself come from a trusted repository revision.",
+    "Missing replay is not a calculation pass.",
+    "No transaction is submitted."
+  ]
+}

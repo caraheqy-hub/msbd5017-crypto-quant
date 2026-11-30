@@ -1,0 +1,53 @@
+Running: final_project/build_cases.py
+ma60: 168 笔；逐笔现金最大差 1.46e-11
+ema20: 390 笔；逐笔现金最大差 1.64e-11
+williams14: 172 笔；逐笔现金最大差 1.82e-11
+已更新 cases/three_cases.md 和 three_cases.json
+Running: final_project/independent_replay.py
+{'case': 'ma60', 'trades': 168, 'max_trade_errors': {'qty': 0.0, 'price': 0.0, 'fee': 0.0, 'cash_after': 1.4551915228366852e-11}, 'max_daily_nav_error': 1.0913936421275139e-11, 'rejects': 0}
+{'case': 'ema20', 'trades': 390, 'max_trade_errors': {'qty': 0.0, 'price': 0.0, 'fee': 0.0, 'cash_after': 1.6370904631912708e-11}, 'max_daily_nav_error': 7.275957614183426e-12, 'rejects': 0}
+{'case': 'williams14', 'trades': 172, 'max_trade_errors': {'qty': 0.0, 'price': 0.0, 'fee': 0.0, 'cash_after': 1.8189894035458565e-11}, 'max_daily_nav_error': 7.275957614183426e-12, 'rejects': 0}
+Running: audit/verify_local.py
+package sha256 : 4c676f12fa0afe37342c7dd7d67d8b9724f8042b52db79b8e0a1c4756e07ea19
+manifest sha256: 4c676f12fa0afe37342c7dd7d67d8b9724f8042b52db79b8e0a1c4756e07ea19
+match          : True
+
+tampered sha256: a04714bb2ca93562e0c0dbb6861e35c998ab770490996b6c738d984c371e40da
+tamper detected: True
+Running: final_project/build_cases.py
+ma60: 168 笔；逐笔现金最大差 1.46e-11
+ema20: 390 笔；逐笔现金最大差 1.64e-11
+williams14: 172 笔；逐笔现金最大差 1.82e-11
+已更新 cases/three_cases.md 和 three_cases.json
+Running: final_project/independent_replay.py
+{'case': 'ma60', 'trades': 168, 'max_trade_errors': {'qty': 0.0, 'price': 0.0, 'fee': 0.0, 'cash_after': 1.4551915228366852e-11}, 'max_daily_nav_error': 1.0913936421275139e-11, 'rejects': 0}
+{'case': 'ema20', 'trades': 390, 'max_trade_errors': {'qty': 0.0, 'price': 0.0, 'fee': 0.0, 'cash_after': 1.6370904631912708e-11}, 'max_daily_nav_error': 7.275957614183426e-12, 'rejects': 0}
+{'case': 'williams14', 'trades': 172, 'max_trade_errors': {'qty': 0.0, 'price': 0.0, 'fee': 0.0, 'cash_after': 1.8189894035458565e-11}, 'max_daily_nav_error': 7.275957614183426e-12, 'rejects': 0}
+Running: audit/verify_local.py
+package sha256 : 4c676f12fa0afe37342c7dd7d67d8b9724f8042b52db79b8e0a1c4756e07ea19
+manifest sha256: 4c676f12fa0afe37342c7dd7d67d8b9724f8042b52db79b8e0a1c4756e07ea19
+match          : True
+
+tampered sha256: a04714bb2ca93562e0c0dbb6861e35c998ab770490996b6c738d984c371e40da
+tamper detected: True
+{
+  "repeated_runs_identical": true,
+  "output_files": 15,
+  "sha256": {
+    "final_project/cases/ema20/audit_package.json": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
+    "final_project/cases/ema20/case_summary.json": "d49b24ab4b9ab73d5face08c2942f040333cbb4476557d8b5bc7d84fa38ef127",
+    "final_project/cases/ema20/regime_daily.csv": "922a20db490eab60981f21985271aed3cc0388088ff00db946ab8269c517a3f4",
+    "final_project/cases/ema20/regime_summary.json": "8c7cc805445f2f1adfcb4c7397cc44920775f7fd44b7eb0794d1a4205c51b465",
+    "final_project/cases/independent_validation.json": "84187ba37f58163783a2e615d4f4ba86aa7a904e1265985a8637f42d038bc83f",
+    "final_project/cases/ma60/audit_package.json": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+    "final_project/cases/ma60/case_summary.json": "c3ea72c8b2264fcd4916a0f0adb902571024796e1ff6f7c6e0cd49e3c9168233",
+    "final_project/cases/ma60/regime_daily.csv": "438798b78c5790b3bea3819a0aa4cd4f230c99570086cffbc53c7a4b17abc053",
+    "final_project/cases/ma60/regime_summary.json": "02e58adbf3582b8caf4e697b45a08c84d035112175691d2b9a211f68f8e5cb79",
+    "final_project/cases/three_cases.json": "31747ae1d037c0a35481d88e674e862668a80a1aa00e4156b5750af694ea937a",
+    "final_project/cases/three_cases.md": "7387f5afbd71f27a2612558e39dc6423e22f0dfc8d6b4370131ff8dc1556be37",
+    "final_project/cases/williams14/audit_package.json": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
+    "final_project/cases/williams14/case_summary.json": "141e4a27ff79bd4efba2d9d497fbfbaefd6827ae5b19406678c4af03f0df4a9d",
+    "final_project/cases/williams14/regime_daily.csv": "fb23ff30c24d1e602d938cc7a2f4a30f3c69ab5ddcb7f10091cdeddf7048ad32",
+    "final_project/cases/williams14/regime_summary.json": "e52efc5c883e95d829930e139ea01077bdb4515e896ae213db1c4d38d7d1cefb"
+  }
+}

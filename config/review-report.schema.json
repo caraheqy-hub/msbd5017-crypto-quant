@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Group 27 local review preparation",
+  "type": "object",
+  "required": ["schema", "review_id", "created_at", "status", "scope", "environment", "source_check", "calculation_check", "diagnostics", "cases", "limitations"],
+  "properties": {
+    "schema": {"const": "group27.review-preparation.v1"},
+    "review_id": {"type": "string", "pattern": "^review-[0-9a-f]{32}$"},
+    "created_at": {"type": "string"},
+    "status": {"enum": ["ready", "failed"]},
+    "scope": {"type": "string"},
+    "environment": {"type": "object"},
+    "source_check": {"type": "object", "required": ["status", "files"]},
+    "calculation_check": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["pass", "fail", "not_run", "blocked"]}}},
+    "diagnostics": {"type": "object", "required": ["status"]},
+    "cases": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {"type": "object", "required": ["case", "native_argo_run_id", "summary", "package_check", "replay_status", "market_analysis", "return_diagnostics"],
+        "properties": {
+          "case": {"enum": ["ma60", "ema20", "williams14"]},
+          "native_argo_run_id": {"type": "null"},
+          "package_check": {"type": "object", "required": ["status", "online_check"], "properties": {"online_check": {"const": "not_run"}}}
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}
