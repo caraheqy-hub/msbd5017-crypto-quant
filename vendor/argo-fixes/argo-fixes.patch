@@ -1,0 +1,869 @@
+--- a/internal/backtest/engine/engine_v1/backtest_trading.go
++++ b/internal/backtest/engine/engine_v1/backtest_trading.go
+@@ -23,13 +23,44 @@
+ 	pendingOrders    []types.ExecuteOrder
+ 	commission       commission_fee.CommissionFee
+ 	decimalPrecision int
++	// nextBarExecution defers market orders to the following bar and fills
++	// them at that bar's Open, instead of filling at the same bar's
++	// (High+Low)/2. This removes same-bar look-ahead when a strategy trades on
++	// the current bar's close.
++	nextBarExecution bool
++	// lastPrices keeps the latest close per symbol so account equity can value
++	// every open position, not just the symbol of the current bar.
++	lastPrices map[string]float64
+ }
+ 
+ func (b *BacktestTrading) UpdateCurrentMarketData(marketData types.MarketData) {
+ 	b.marketData = marketData
+ 
++	if b.lastPrices == nil {
++		b.lastPrices = make(map[string]float64)
++	}
++	if marketData.Close > 0 {
++		b.lastPrices[marketData.Symbol] = marketData.Close
++	}
++
+ 	// Process pending orders with the updated market data
+ 	b.processPendingOrders()
++}
++
++// priceFor returns the latest known close for a symbol, falling back to the
++// current bar's close when the symbol matches.
++func (b *BacktestTrading) priceFor(symbol string) float64 {
++	if b.lastPrices != nil {
++		if p, ok := b.lastPrices[symbol]; ok && p > 0 {
++			return p
++		}
++	}
++
++	if b.marketData.Symbol == symbol && b.marketData.Close > 0 {
++		return b.marketData.Close
++	}
++
++	return (b.marketData.High + b.marketData.Low) / 2
+ }
+ 
+ func (b *BacktestTrading) UpdateBalance(balance float64) {
+@@ -227,6 +258,14 @@
+ 
+ 	// For market orders, execute immediately
+ 	if order.OrderType == types.OrderTypeMarket {
++		// With next-bar execution, queue the order so it fills at the next bar's
++		// Open instead of this bar's (High+Low)/2.
++		if b.nextBarExecution {
++			b.pendingOrders = append(b.pendingOrders, order)
++
++			return nil
++		}
++
+ 		// Calculate average market price
+ 		avgPrice := (b.marketData.High + b.marketData.Low) / 2
+ 
+@@ -237,12 +276,13 @@
+ 		// Set the order price to the average price
+ 		order.Price = avgPrice
+ 
+-		// For buy orders, check if we can afford this order
++		// For buy orders, check if we can afford this order (notional + fee).
+ 		if order.Side == types.PurchaseTypeBuy {
+-			totalCost := order.Quantity * avgPrice
++			fee := b.commission.Calculate(order.Quantity, avgPrice)
++			totalCost := order.Quantity*avgPrice + fee
+ 			if totalCost > b.balance {
+ 				failedOrder := b.createFailedOrder(order, avgPrice, types.OrderReasonInsufficientBuyPower,
+-					fmt.Sprintf("market buy order cost (%.2f) exceeds available balance (%.2f)", totalCost, b.balance))
++					fmt.Sprintf("market buy order cost with fee (%.2f) exceeds available balance (%.2f)", totalCost, b.balance))
+ 
+ 				return b.state.StoreFailedOrder(failedOrder)
+ 			}
+@@ -312,6 +352,7 @@
+ func (b *BacktestTrading) Reset(initialBalance float64) {
+ 	b.pendingOrders = []types.ExecuteOrder{}
+ 	b.balance = initialBalance
++	b.lastPrices = make(map[string]float64)
+ 	b.marketData = types.MarketData{
+ 		Id:     "",
+ 		Symbol: "",
+@@ -333,38 +374,38 @@
+ 	}
+ 
+ 	var realizedPnL, unrealizedPnL, totalFees float64
++	var longValue, shortValue float64
+ 
+ 	for _, pos := range positions {
+ 		// Add realized PnL from this position
+ 		realizedPnL += pos.GetTotalPnL()
+ 
+-		// Calculate unrealized PnL for open long positions
++		// Latest known price for this specific symbol (not the current bar's).
++		price := b.priceFor(pos.Symbol)
++
++		// Calculate market value and unrealized PnL for open long positions
+ 		if pos.TotalLongPositionQuantity > 0 {
+-			currentPrice := b.marketData.Close
+-			if currentPrice == 0 {
+-				currentPrice = (b.marketData.High + b.marketData.Low) / 2
+-			}
++			longValue += price * pos.TotalLongPositionQuantity
+ 
+ 			avgEntry := pos.GetAverageLongPositionEntryPrice()
+-			unrealizedPnL += (currentPrice - avgEntry) * pos.TotalLongPositionQuantity
+-		}
+-
+-		// Calculate unrealized PnL for open short positions
++			unrealizedPnL += (price - avgEntry) * pos.TotalLongPositionQuantity
++		}
++
++		// Calculate market value and unrealized PnL for open short positions
+ 		if pos.TotalShortPositionQuantity > 0 {
+-			currentPrice := b.marketData.Close
+-			if currentPrice == 0 {
+-				currentPrice = (b.marketData.High + b.marketData.Low) / 2
+-			}
++			shortValue += price * pos.TotalShortPositionQuantity
+ 
+ 			avgEntry := pos.GetAverageShortPositionEntryPrice()
+-			unrealizedPnL += (avgEntry - currentPrice) * pos.TotalShortPositionQuantity
++			unrealizedPnL += (avgEntry - price) * pos.TotalShortPositionQuantity
+ 		}
+ 
+ 		// Accumulate total fees
+ 		totalFees += pos.TotalLongInFee + pos.TotalLongOutFee + pos.TotalShortInFee + pos.TotalShortOutFee
+ 	}
+ 
+-	equity := b.balance + unrealizedPnL
++	// Equity is cash plus the market value of open positions (longs minus short
++	// liabilities), not cash plus unrealized PnL (which omits the position cost).
++	equity := b.balance + longValue - shortValue
+ 	buyingPower := b.getBuyingPower()
+ 
+ 	return types.AccountInfo{
+@@ -470,7 +511,7 @@
+ 	return filteredTrades, nil
+ }
+ 
+-func NewBacktestTrading(state *BacktestState, initialBalance float64, commission commission_fee.CommissionFee, decimalPrecision int) tradingprovider.TradingSystemProvider {
++func NewBacktestTrading(state *BacktestState, initialBalance float64, commission commission_fee.CommissionFee, decimalPrecision int, nextBarExecution bool) tradingprovider.TradingSystemProvider {
+ 	return &BacktestTrading{
+ 		state:   state,
+ 		balance: initialBalance,
+@@ -487,6 +528,8 @@
+ 		pendingOrders:    []types.ExecuteOrder{},
+ 		commission:       commission,
+ 		decimalPrecision: decimalPrecision,
++		nextBarExecution: nextBarExecution,
++		lastPrices:       make(map[string]float64),
+ 	}
+ }
+ 
+@@ -627,7 +670,36 @@
+ 
+ 	// Execute the orders that can be executed
+ 	for _, order := range ordersToExecute {
+-		// Execute the order with its original properties
++		// Pending orders are queued before funds are validated: PlaceOrder
++		// returns early (without a balance check) when an order's symbol does
++		// not match the current bar, and this loop used to call
++		// executeMarketOrder directly. Re-validate affordability here so a
++		// pending buy cannot overdraw the account.
++		price := order.Price
++		if order.OrderType == types.OrderTypeMarket {
++			if b.nextBarExecution {
++				price = b.marketData.Open
++			} else {
++				price = (b.marketData.High + b.marketData.Low) / 2
++			}
++			order.Price = price
++		}
++
++		if order.Side == types.PurchaseTypeBuy {
++			fee := b.commission.Calculate(order.Quantity, price)
++			if order.Quantity*price+fee > b.balance {
++				failed := b.createFailedOrder(order, price, types.OrderReasonInsufficientBuyPower,
++					fmt.Sprintf("pending buy order cost with fee (%.2f) exceeds available balance (%.2f)", order.Quantity*price+fee, b.balance))
++				_ = b.state.StoreFailedOrder(failed)
++
++				continue
++			}
++		}
++
++		if order.Side == types.PurchaseTypeSell && order.Quantity > b.getSellingPower() {
++			continue
++		}
++
+ 		// Ignore errors - if one order fails, try to execute the rest
+ 		_ = b.executeMarketOrder(order)
+ 	}
+@@ -650,8 +722,13 @@
+ 	}
+ 
+ 	if order.OrderType == types.OrderTypeMarket {
+-		// For market orders, always use the average price
+-		executePrice = (b.marketData.High + b.marketData.Low) / 2
++		if b.nextBarExecution {
++			// Deferred orders fill at the current (next) bar's Open.
++			executePrice = b.marketData.Open
++		} else {
++			// For market orders, always use the average price
++			executePrice = (b.marketData.High + b.marketData.Low) / 2
++		}
+ 	} else if order.OrderType == types.OrderTypeLimit {
+ 		if order.Side == types.PurchaseTypeBuy {
+ 			// For buy limit orders, use the lower of limit price and current market price
+@@ -671,12 +748,16 @@
+ 		return errors.Newf(errors.ErrCodeInvalidParameter, "execution price is invalid: %f", executePrice)
+ 	}
+ 
+-	// Check buying/selling power again with final execution price
++	// Calculate the commission before the affordability check so a buy whose
++	// notional alone fits but whose fee would overdraw is rejected.
++	commission := b.commission.Calculate(order.Quantity, executePrice)
++
++	// Check buying/selling power again with final execution price and fees.
+ 	if order.Side == types.PurchaseTypeBuy {
+-		totalCost := order.Quantity * executePrice
++		totalCost := order.Quantity*executePrice + commission
+ 		if totalCost > b.balance {
+ 			failedOrder := b.createFailedOrder(order, executePrice, types.OrderReasonInsufficientBuyPower,
+-				fmt.Sprintf("order cost (%.2f) exceeds available balance (%.2f)", totalCost, b.balance))
++				fmt.Sprintf("order cost with fee (%.2f) exceeds available balance (%.2f)", totalCost, b.balance))
+ 
+ 			return b.state.StoreFailedOrder(failedOrder)
+ 		}
+@@ -689,9 +770,6 @@
+ 			return b.state.StoreFailedOrder(failedOrder)
+ 		}
+ 	}
+-
+-	// Calculate commission fee
+-	commission := b.commission.Calculate(order.Quantity, executePrice)
+ 
+ 	// Create the executed order
+ 	executedOrder := types.Order{
+@@ -709,8 +787,18 @@
+ 		PositionType: order.PositionType,
+ 	}
+ 
+-	// Update the order in the state
+-	_, err := b.state.Update([]types.Order{executedOrder})
+-
+-	return err
+-}
++	// Update the order in the state.
++	results, err := b.state.Update([]types.Order{executedOrder})
++	if err != nil {
++		return err
++	}
++
++	// Keep the local cash in sync with the committed trade so getBuyingPower and
++	// later affordability checks use real cash instead of the initial capital.
++	// On failure the local balance is left untouched.
++	if len(results) > 0 {
++		b.balance = results[len(results)-1].Trade.Balance
++	}
++
++	return nil
++}
+--- a/internal/backtest/engine/engine_v1/backtest_trading_test.go
++++ b/internal/backtest/engine/engine_v1/backtest_trading_test.go
+@@ -144,6 +144,13 @@
+ 	testRunner := func(tests []Test) {
+ 		for _, tc := range tests {
+ 			suite.Run(tc.name, func() {
++				// Isolate each subtest: reset the database, pending queue and cash
++				// so orders/trades from earlier subtests cannot leak forward.
++				suite.Require().NoError(suite.state.Cleanup())
++				suite.Require().NoError(suite.state.Initialize())
++				suite.state.SetInitialBalance(suite.initialBalance)
++				suite.trading.pendingOrders = []types.ExecuteOrder{}
++				suite.trading.balance = suite.initialBalance
+ 				suite.trading.decimalPrecision = tc.decimalPrecision
+ 				suite.trading.UpdateCurrentMarketData(tc.marketData)
+ 				err := suite.trading.PlaceOrder(tc.order)
+@@ -1685,7 +1692,7 @@
+ 	commission := commission_fee.NewZeroCommissionFee()
+ 	decimalPrecision := 4
+ 
+-	tradingSystem := NewBacktestTrading(state, initialBalance, commission, decimalPrecision)
++	tradingSystem := NewBacktestTrading(state, initialBalance, commission, decimalPrecision, false)
+ 
+ 	// Type assertion to check the concrete implementation
+ 	backtest, ok := tradingSystem.(*BacktestTrading)
+--- a/internal/backtest/engine/engine_v1/backtest_v1.go
++++ b/internal/backtest/engine/engine_v1/backtest_v1.go
+@@ -124,7 +124,7 @@
+ 		commissionFee = commission_fee.NewInteractiveBrokerCommissionFee()
+ 	}
+ 
+-	b.tradingSystem = NewBacktestTrading(b.state, b.config.InitialCapital, commissionFee, b.config.DecimalPrecision)
++	b.tradingSystem = NewBacktestTrading(b.state, b.config.InitialCapital, commissionFee, b.config.DecimalPrecision, b.config.NextBarExecution)
+ 
+ 	return nil
+ }
+--- a/internal/backtest/engine/engine_v1/backtest_v1_test.go
++++ b/internal/backtest/engine/engine_v1/backtest_v1_test.go
+@@ -1572,7 +1572,7 @@
+ 	initialBalance := 10000.0
+ 	commission := commission_fee.NewZeroCommissionFee() // No commission for simplicity
+ 	decimalPrecision := 2
+-	tradingSystem := NewBacktestTrading(state, initialBalance, commission, decimalPrecision)
++	tradingSystem := NewBacktestTrading(state, initialBalance, commission, decimalPrecision, false)
+ 	backtestTrading := tradingSystem.(*BacktestTrading)
+ 
+ 	// Set current market data for symbol "SPY"
+--- a/internal/backtest/engine/engine_v1/config.go
++++ b/internal/backtest/engine/engine_v1/config.go
+@@ -43,6 +43,7 @@
+ 	PortfolioCalculation      PortfolioCalculationStrategy `yaml:"portfolio_calculation" json:"portfolio_calculation" jsonschema:"title=Portfolio Calculation Strategy,description=How individual-trade and cumulative PnL are computed. 'fifo' matches exits against earliest entries; 'average_cost' uses the running weighted-average cost of the currently-open position. Defaults to 'average_cost' when unset.,default=average_cost"`
+ 	RiskFreeRate              float64                      `yaml:"risk_free_rate" json:"risk_free_rate" jsonschema:"title=Risk-Free Rate,description=Annualized risk-free rate (as a decimal fraction; e.g. 0.04 = 4%) used when computing the Sharpe ratio from daily equity returns. Defaults to 0.,default=0"`
+ 	SharpeAnnualizationFactor int                          `yaml:"sharpe_annualization_factor" json:"sharpe_annualization_factor" jsonschema:"title=Sharpe Annualization Factor,description=Number of return periods per year used to annualize the Sharpe ratio (e.g. 252 for daily trading-day returns 365 for calendar-day returns). Set to 0 to disable annualization. Defaults to 252.,minimum=0,default=252"`
++	NextBarExecution          bool                         `yaml:"next_bar_execution" json:"next_bar_execution" jsonschema:"title=Next Bar Execution,description=When true, MARKET orders placed on bar t are queued and fill at bar t+1 Open instead of bar t (High+Low)/2, removing same-bar look-ahead for market orders. LIMIT orders are NOT deferred: they still trigger against the current bar's High/Low. Defaults to false for backward compatibility.,default=false"`
+ }
+ 
+ // UnmarshalYAML implements custom unmarshaling for BacktestEngineV1Config.
+@@ -57,6 +58,7 @@
+ 		PortfolioCalculation      PortfolioCalculationStrategy `yaml:"portfolio_calculation"`
+ 		RiskFreeRate              float64                      `yaml:"risk_free_rate"`
+ 		SharpeAnnualizationFactor int                          `yaml:"sharpe_annualization_factor"`
++		NextBarExecution          bool                         `yaml:"next_bar_execution"`
+ 	}
+ 
+ 	var config Config
+@@ -71,6 +73,7 @@
+ 	c.PortfolioCalculation = config.PortfolioCalculation
+ 	c.RiskFreeRate = config.RiskFreeRate
+ 	c.SharpeAnnualizationFactor = config.SharpeAnnualizationFactor
++	c.NextBarExecution = config.NextBarExecution
+ 
+ 	if config.StartTime != nil {
+ 		c.StartTime = optional.Some(*config.StartTime)
+@@ -98,6 +101,7 @@
+ 		PortfolioCalculation      PortfolioCalculationStrategy `yaml:"portfolio_calculation"`
+ 		RiskFreeRate              float64                      `yaml:"risk_free_rate"`
+ 		SharpeAnnualizationFactor int                          `yaml:"sharpe_annualization_factor"`
++		NextBarExecution          bool                         `yaml:"next_bar_execution"`
+ 	}
+ 
+ 	out := Config{
+@@ -110,6 +114,7 @@
+ 		PortfolioCalculation:      c.PortfolioCalculation,
+ 		RiskFreeRate:              c.RiskFreeRate,
+ 		SharpeAnnualizationFactor: c.SharpeAnnualizationFactor,
++		NextBarExecution:          c.NextBarExecution,
+ 	}
+ 
+ 	if v, err := c.StartTime.Take(); err == nil {
+--- a/internal/indicator/ema.go
++++ b/internal/indicator/ema.go
+@@ -53,9 +53,17 @@
+ 		return types.Signal{}, errors.Wrap(errors.ErrCodeIndicatorCalculation, "failed to calculate EMA", err)
+ 	}
+ 
+-	// Determine signal type (basic example - in a real application you might want different logic)
++	// Determine signal type: price above EMA is an uptrend, below is a downtrend.
+ 	signalType := types.SignalTypeNoAction
+ 	reason := "EMA indicator calculated"
++
++	if marketData.Close > emaValue {
++		signalType = types.SignalTypeBuyLong
++		reason = "close above EMA"
++	} else if marketData.Close < emaValue {
++		signalType = types.SignalTypeSellShort
++		reason = "close below EMA"
++	}
+ 
+ 	// Create signal struct
+ 	signal := types.Signal{
+@@ -122,10 +130,19 @@
+ 		return 0, errors.Newf(errors.ErrCodeInvalidPeriod, "period must be a positive integer, got %d", period)
+ 	}
+ 
+-	// Get historical data
+-	historicalData, err := ctx.DataSource.GetPreviousNumberOfDataPoints(currentTime, symbol, period)
++	// EMA needs a warm-up window. Fetching exactly `period` bars makes the
++	// recursion in calculateExponentialMovingAverage run zero iterations, so
++	// the result silently degenerates to the SMA. Fetch ~3x the period so the
++	// EMA can converge, and fall back to the minimum window when the data
++	// source cannot provide the longer history.
++	historyLen := period * 3
++
++	historicalData, err := ctx.DataSource.GetPreviousNumberOfDataPoints(currentTime, symbol, historyLen)
+ 	if err != nil {
+-		return 0, errors.Wrap(errors.ErrCodeHistoricalDataFailed, "failed to get historical data", err)
++		historicalData, err = ctx.DataSource.GetPreviousNumberOfDataPoints(currentTime, symbol, period)
++		if err != nil {
++			return 0, errors.Wrap(errors.ErrCodeHistoricalDataFailed, "failed to get historical data", err)
++		}
+ 	}
+ 
+ 	if len(historicalData) == 0 {
+--- a/internal/indicator/ema_unit_test.go
++++ b/internal/indicator/ema_unit_test.go
+@@ -2,6 +2,7 @@
+ 
+ import (
+ 	"testing"
++	"time"
+ 
+ 	"github.com/rxtech-lab/argo-trading/internal/types"
+ 	"github.com/stretchr/testify/suite"
+@@ -151,3 +152,37 @@
+ 	// Should return a valid EMA value
+ 	suite.Greater(result, 0.0)
+ }
++
++// TestEMAIsNotDegenerateSMA guards against EMA.RawValue fetching only `period`
++// bars, which makes the EMA recursion a no-op and silently returns the SMA.
++// A step series is used so a real EMA (which lags) differs from the SMA.
++func (suite *EMAUnitTestSuite) TestEMAIsNotDegenerateSMA() {
++	ds := NewMockDataSource()
++	base := time.Date(2022, 1, 1, 0, 0, 0, 0, time.UTC)
++	const n = 60
++
++	for i := 0; i < n; i++ {
++		close := 100.0
++		if i >= 40 {
++			close = 200.0
++		}
++		ds.AddData(types.MarketData{
++			Symbol: "TEST",
++			Time:   base.AddDate(0, 0, i),
++			Close:  close,
++		})
++	}
++
++	ema := NewEMA()
++	suite.NoError(ema.Config(20))
++	ctx := IndicatorContext{DataSource: ds}
++	last := base.AddDate(0, 0, n-1)
++
++	value, err := ema.RawValue("TEST", last, ctx, 20)
++	suite.NoError(err)
++
++	// SMA of the last 20 closes, all 200 after the step.
++	sma := 200.0
++
++	suite.NotEqual(sma, value, "EMA must not degenerate to SMA when enough history exists")
++}
+--- a/internal/indicator/ma.go
++++ b/internal/indicator/ma.go
+@@ -59,9 +59,17 @@
+ 		return types.Signal{}, errors.Wrap(errors.ErrCodeIndicatorCalculation, "failed to calculate MA", err)
+ 	}
+ 
+-	// Determine signal type (basic example - in a real application you might want different logic)
++	// Determine signal type: price above MA is an uptrend, below is a downtrend.
+ 	signalType := types.SignalTypeNoAction
+ 	reason := "MA indicator calculated"
++
++	if marketData.Close > maValue {
++		signalType = types.SignalTypeBuyLong
++		reason = "close above MA"
++	} else if marketData.Close < maValue {
++		signalType = types.SignalTypeSellShort
++		reason = "close below MA"
++	}
+ 
+ 	// Create signal struct
+ 	signal := types.Signal{
+--- a/internal/runtime/go/go_runtime_test.go
++++ b/internal/runtime/go/go_runtime_test.go
+@@ -130,7 +130,7 @@
+ 	suite.Require().NoError(err)
+ 
+ 	// Create real trading system
+-	suite.tradingSystem = engine.NewBacktestTrading(suite.state, 10000.0, suite.commission, 1)
++	suite.tradingSystem = engine.NewBacktestTrading(suite.state, 10000.0, suite.commission, 1, false)
+ 
+ 	// Initialize strategy
+ 	suite.strategy = NewSimpleConsecutiveStrategy(suite.cache, runtime.RuntimeContext{
+--- a/internal/runtime/wasm/strategy_api.go
++++ b/internal/runtime/wasm/strategy_api.go
+@@ -4,6 +4,7 @@
+ 	"context"
+ 	"encoding/json"
+ 	"fmt"
++	"strings"
+ 	"time"
+ 
+ 	"github.com/knqyf263/go-plugin/types/known/emptypb"
+@@ -66,12 +67,31 @@
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	// JSON unmarshal config to any[]
+-	var configArray []any
+-
+-	err = json.Unmarshal([]byte(req.Config), &configArray)
+-	if err != nil {
+-		return nil, err
++	// Decode the JSON config preserving integer types. A plain json.Unmarshal
++	// turns every number into float64, so indicators that assert params[i].(int)
++	// (MACD/RSI/EMA/ATR/...) fail even for a documented config like [12,26,9].
++	// UseNumber + Int64 keeps integer literals as Go int while decimals stay float64.
++	dec := json.NewDecoder(strings.NewReader(req.Config))
++	dec.UseNumber()
++
++	var rawArray []any
++	if err := dec.Decode(&rawArray); err != nil {
++		return nil, err
++	}
++
++	configArray := make([]any, len(rawArray))
++	for j, v := range rawArray {
++		if num, ok := v.(json.Number); ok {
++			if iv, err := num.Int64(); err == nil {
++				configArray[j] = int(iv)
++			} else if fv, err := num.Float64(); err == nil {
++				configArray[j] = fv
++			} else {
++				configArray[j] = v
++			}
++		} else {
++			configArray[j] = v
++		}
+ 	}
+ 
+ 	err = indicator.Config(configArray...)
+--- a/internal/utils/order.go
++++ b/internal/utils/order.go
+@@ -34,7 +34,9 @@
+ func RoundToDecimalPrecision(quantity float64, decimalPrecision int) float64 {
+ 	multiplier := math.Pow10(decimalPrecision)
+ 
+-	return math.Floor(quantity*multiplier) / multiplier
++	// Add a tiny tolerance before flooring so binary float residue such as
++	// 0.08999999999999997 (0.39 - 0.30000000000000004) does not truncate to 0.08.
++	return math.Floor(quantity*multiplier+1e-9) / multiplier
+ }
+ 
+ // CalculateOrderQuantityByPercentage calculates the quantity of an order by the given percentage of the balance.
+--- /dev/null
++++ b/internal/backtest/engine/engine_v1/nextbar_causality_test.go
+@@ -0,0 +1,325 @@
++package engine
++
++import (
++	"testing"
++	"time"
++
++	"github.com/rxtech-lab/argo-trading/internal/backtest/engine/engine_v1/commission_fee"
++	"github.com/rxtech-lab/argo-trading/internal/types"
++	"github.com/rxtech-lab/argo-trading/internal/utils"
++)
++
++// newNextBarTrading builds a BacktestTrading with next-bar execution enabled.
++func newNextBarTrading(t *testing.T, state *BacktestState, commission commission_fee.CommissionFee, balance float64) *BacktestTrading {
++	t.Helper()
++
++	// The state derives trade balances from its initial balance; keep it in sync
++	// with the trading system's starting cash.
++	state.SetInitialBalance(balance)
++
++	return &BacktestTrading{
++		state:            state,
++		balance:          balance,
++		marketData:       types.MarketData{},
++		pendingOrders:    []types.ExecuteOrder{},
++		commission:       commission,
++		decimalPrecision: 2,
++		nextBarExecution: true,
++		lastPrices:       make(map[string]float64),
++	}
++}
++
++func (suite *BacktestTradingTestSuite) freshState() {
++	suite.Require().NoError(suite.state.Cleanup())
++	suite.Require().NoError(suite.state.Initialize())
++}
++
++func bar(symbol string, ts time.Time, open, high, low, close float64) types.MarketData {
++	return types.MarketData{Symbol: symbol, Time: ts, Open: open, High: high, Low: low, Close: close}
++}
++
++func buyOrder(symbol string, qty, price float64) types.ExecuteOrder {
++	return types.ExecuteOrder{
++		Symbol: symbol, Side: types.PurchaseTypeBuy, OrderType: types.OrderTypeMarket,
++		Quantity: qty, Price: price, StrategyName: "test", PositionType: types.PositionTypeLong,
++		Reason: types.Reason{Reason: "test", Message: "next-bar"},
++	}
++}
++
++// t close -> order; must NOT fill on t; must fill at t+1 Open.
++func (suite *BacktestTradingTestSuite) TestNextBarDefersAndFillsAtNextOpen() {
++	suite.freshState()
++	trading := newNextBarTrading(suite.T(), suite.state, commission_fee.NewZeroCommissionFee(), 10000)
++
++	t0 := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
++	t1 := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
++
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t0, 100, 110, 90, 105))
++	suite.Require().NoError(trading.PlaceOrder(buyOrder("BTCUSDT", 10, 105)))
++
++	trades, err := suite.state.GetAllTrades()
++	suite.Require().NoError(err)
++	suite.Len(trades, 0, "must not fill on the signal bar")
++	suite.Len(trading.pendingOrders, 1)
++
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t1, 102, 200, 50, 60))
++
++	trades, err = suite.state.GetAllTrades()
++	suite.Require().NoError(err)
++	suite.Require().Len(trades, 1)
++	suite.Equal(102.0, trades[0].Order.Price, "fill must use next bar Open")
++	suite.Len(trading.pendingOrders, 0)
++}
++
++// Changing t+1 High/Low/Close must not change the Open fill price.
++func (suite *BacktestTradingTestSuite) TestNextBarFillPriceUsesOpenOnly() {
++	t0 := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
++	t1 := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
++	open := 102.0
++
++	prices := []float64{}
++	for _, hlc := range [][3]float64{{200, 90, 60}, {300, 50, 250}, {103, 101, 102}} {
++		suite.freshState()
++		trading := newNextBarTrading(suite.T(), suite.state, commission_fee.NewZeroCommissionFee(), 10000)
++		trading.UpdateCurrentMarketData(bar("BTCUSDT", t0, 100, 110, 90, 105))
++		suite.Require().NoError(trading.PlaceOrder(buyOrder("BTCUSDT", 10, 105)))
++		trading.UpdateCurrentMarketData(bar("BTCUSDT", t1, open, hlc[0], hlc[1], hlc[2]))
++
++		trades, err := suite.state.GetAllTrades()
++		suite.Require().NoError(err)
++		suite.Require().Len(trades, 1)
++		prices = append(prices, trades[0].Order.Price)
++	}
++
++	suite.Equal(prices[0], prices[1])
++	suite.Equal(prices[0], prices[2])
++	suite.Equal(open, prices[0])
++}
++
++// Overnight gap up makes a 45%-styled order unaffordable -> failed order, cash unchanged.
++func (suite *BacktestTradingTestSuite) TestNextBarGapRejectsWhenCashInsufficient() {
++	suite.freshState()
++	trading := newNextBarTrading(suite.T(), suite.state, commission_fee.NewZeroCommissionFee(), 1000)
++
++	t0 := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
++	t1 := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
++
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t0, 100, 110, 90, 100))
++	suite.Require().NoError(trading.PlaceOrder(buyOrder("BTCUSDT", 10, 100)))
++
++	// Gap up to 200: 10*200 = 2000 > 1000.
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t1, 200, 210, 190, 200))
++
++	all, err := suite.state.GetAllOrders()
++	suite.Require().NoError(err)
++	suite.Require().Len(all, 1)
++	suite.Equal(types.OrderStatusFailed, all[0].Status)
++	suite.Equal(types.OrderReasonInsufficientBuyPower, all[0].Reason.Reason)
++	suite.Equal(1000.0, trading.balance, "cash must be unchanged on rejection")
++}
++
++// A buy whose notional alone fits but whose fee overdraws must be rejected.
++func (suite *BacktestTradingTestSuite) TestFeeMakesAffordableOrderUnaffordable() {
++	suite.freshState()
++	trading := newNextBarTrading(suite.T(), suite.state, commission_fee.NewBinanceCommissionFeeWithRate(0.001), 1000)
++
++	t0 := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
++	t1 := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
++
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t0, 100, 110, 90, 100))
++	suite.Require().NoError(trading.PlaceOrder(buyOrder("BTCUSDT", 10, 100)))
++
++	// notional = 1000 == cash; fee = 1.0 pushes it over.
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t1, 100, 100, 100, 100))
++
++	all, err := suite.state.GetAllOrders()
++	suite.Require().NoError(err)
++	suite.Require().Len(all, 1)
++	suite.Equal(types.OrderStatusFailed, all[0].Status)
++	suite.Equal(types.OrderReasonInsufficientBuyPower, all[0].Reason.Reason)
++}
++
++// Equity must be cash + sum(qty * latest price) across symbols.
++func (suite *BacktestTradingTestSuite) TestEquityIsCashPlusPositionValue() {
++	suite.freshState()
++	trading := newNextBarTrading(suite.T(), suite.state, commission_fee.NewZeroCommissionFee(), 10000)
++
++	t0 := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
++	t1 := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
++
++	// queue both buys on t0
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t0, 100, 100, 100, 100))
++	suite.Require().NoError(trading.PlaceOrder(buyOrder("BTCUSDT", 10, 100)))
++	trading.UpdateCurrentMarketData(bar("ETHUSDT", t0, 200, 200, 200, 200))
++	suite.Require().NoError(trading.PlaceOrder(buyOrder("ETHUSDT", 5, 200)))
++
++	// fill on t1 at unchanged prices
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t1, 100, 100, 100, 100))
++	trading.UpdateCurrentMarketData(bar("ETHUSDT", t1, 200, 200, 200, 200))
++
++	acct, err := trading.GetAccountInfo()
++	suite.Require().NoError(err)
++	// cash = 10000 - 1000 - 1000 = 8000; positions = 10*100 + 5*200 = 2000.
++	suite.InDelta(10000.0, acct.Equity, 1e-6)
++	suite.InDelta(8000.0, acct.BuyingPower, 1e-6)
++}
++
++// Two buys queued for the same open: the second must see the cash the first
++// consumed, and one of them must be rejected when the combined cost exceeds cash.
++func (suite *BacktestTradingTestSuite) TestSameOpenConsecutiveBuysUseUpdatedCash() {
++	suite.freshState()
++	trading := newNextBarTrading(suite.T(), suite.state, commission_fee.NewZeroCommissionFee(), 1000)
++
++	t0 := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
++	t1 := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
++
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t0, 100, 100, 100, 100))
++	suite.Require().NoError(trading.PlaceOrder(buyOrder("BTCUSDT", 6, 100))) // 600
++	suite.Require().NoError(trading.PlaceOrder(buyOrder("BTCUSDT", 6, 100))) // 600, only 400 left
++
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t1, 100, 100, 100, 100))
++
++	all, err := suite.state.GetAllOrders()
++	suite.Require().NoError(err)
++
++	failed := 0
++	for _, o := range all {
++		if o.Status == types.OrderStatusFailed {
++			failed++
++		}
++	}
++
++	suite.Equal(1, failed, "second same-open buy must be rejected")
++	suite.InDelta(400.0, trading.balance, 1e-6, "second buy must use cash left by the first")
++}
++
++// After a successful fill, Balance and BuyingPower must equal the real cash.
++func (suite *BacktestTradingTestSuite) TestBalanceMatchesTradeTableAfterFill() {
++	suite.freshState()
++	trading := newNextBarTrading(suite.T(), suite.state, commission_fee.NewZeroCommissionFee(), 1000)
++
++	t0 := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
++	t1 := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
++
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t0, 100, 100, 100, 100))
++	suite.Require().NoError(trading.PlaceOrder(buyOrder("BTCUSDT", 5, 100)))
++	trading.UpdateCurrentMarketData(bar("BTCUSDT", t1, 100, 100, 100, 100))
++
++	trades, err := suite.state.GetAllTrades()
++	suite.Require().NoError(err)
++	suite.Require().Len(trades, 1)
++
++	acct, err := trading.GetAccountInfo()
++	suite.Require().NoError(err)
++	// Start 1000, spend 500, zero commission => 500 cash left.
++	suite.InDelta(500.0, acct.Balance, 1e-6)
++	suite.InDelta(500.0, acct.BuyingPower, 1e-6)
++}
++
++// Float residue in the position (0.39 - 0.30000000000000004) must not truncate
++// the sellable quantity from 0.09 to 0.08.
++func (suite *BacktestTradingTestSuite) TestPositionFloatResidueTruncation() {
++	suite.freshState()
++	trading := newNextBarTrading(suite.T(), suite.state, commission_fee.NewZeroCommissionFee(), 100000)
++	trading.nextBarExecution = false // fill immediately
++
++	now := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
++	trading.UpdateCurrentMarketData(types.MarketData{Symbol: "BTCUSDT", Time: now, Open: 100, High: 100, Low: 100, Close: 100})
++
++	place := func(side types.PurchaseType, qty float64) {
++		suite.Require().NoError(trading.PlaceOrder(types.ExecuteOrder{
++			Symbol: "BTCUSDT", Side: side, OrderType: types.OrderTypeMarket,
++			Quantity: qty, Price: 100, StrategyName: "test", PositionType: types.PositionTypeLong,
++			Reason: types.Reason{Reason: "test", Message: "test"},
++		}))
++	}
++
++	// 0.10*3 + 0.09 buys, then 0.10*3 sells -> float residue ~0.08999999999999997.
++	place(types.PurchaseTypeBuy, 0.10)
++	place(types.PurchaseTypeBuy, 0.10)
++	place(types.PurchaseTypeBuy, 0.10)
++	place(types.PurchaseTypeBuy, 0.09)
++	place(types.PurchaseTypeSell, 0.10)
++	place(types.PurchaseTypeSell, 0.10)
++	place(types.PurchaseTypeSell, 0.10)
++
++	maxQty, err := trading.GetMaxSellQuantity("BTCUSDT")
++	suite.Require().NoError(err)
++	suite.InDelta(0.09, maxQty, 1e-9, "float residue must not truncate 0.09 to 0.08")
++
++	place(types.PurchaseTypeSell, 0.09)
++
++	pos, err := trading.GetPosition("BTCUSDT")
++	suite.Require().NoError(err)
++	suite.InDelta(0.0, pos.TotalLongPositionQuantity, 1e-9)
++}
++
++// Rounding boundaries: float residue must not under-truncate, and genuine
++// values must still floor (no over-sell).
++func (suite *BacktestTradingTestSuite) TestRoundToDecimalPrecisionBoundaries() {
++	cases := []struct {
++		in   float64
++		prec int
++		want float64
++	}{
++		{0.08999999999999997, 2, 0.09}, // float residue -> 0.09, not 0.08
++		{0.0899, 2, 0.08},              // genuine 0.0899 -> 0.08 (no over-sell)
++		{0.001, 1, 0.0},                // below precision -> 0
++		{1.0, 0, 1.0},                  // integer precision
++		{2.519999, 2, 2.51},            // residue at a different scale
++		{0.30000000000000004, 2, 0.3},  // 0.1+0.1+0.1 residue
++	}
++
++	for _, c := range cases {
++		suite.InDelta(c.want, utils.RoundToDecimalPrecision(c.in, c.prec), 1e-9,
++			"in=%v prec=%d", c.in, c.prec)
++	}
++}
++
++// 8/12 decimal precision: a genuine value just below a tick must truncate down
++// (no over-sell), while float residue at the same scale must not under-truncate.
++func (suite *BacktestTradingTestSuite) TestHighPrecisionNoOverSell() {
++	// 8 decimals
++	suite.InDelta(0.12345677, utils.RoundToDecimalPrecision(0.1234567795, 8), 1e-15,
++		"genuine value just below the 8th tick must not round up")
++	suite.InDelta(0.12345678, utils.RoundToDecimalPrecision(0.12345678, 8), 1e-15)
++
++	// 12 decimals
++	suite.InDelta(0.123456789012, utils.RoundToDecimalPrecision(0.123456789012, 12), 1e-15)
++
++	// 12 decimals: a genuine value just below the 12th tick must not round up.
++	suite.InDelta(0.123456789011, utils.RoundToDecimalPrecision(0.1234567890119, 12), 1e-15,
++		"genuine value just below the 12th tick must not round up")
++
++	// 0.1 + 0.2 residue at 8 decimals must resolve to 0.3, not 0.29999999
++	suite.InDelta(0.3, utils.RoundToDecimalPrecision(0.1+0.2, 8), 1e-15)
++}
++
++// A limit buy priced below the bar's Low must stay pending and never execute.
++// This is the isolated reproduction of the failing suite subtest.
++func (suite *BacktestTradingTestSuite) TestLimitBuyOutOfRangeStaysPending() {
++	suite.freshState()
++	trading := &BacktestTrading{
++		state:            suite.state,
++		balance:          10000,
++		marketData:       types.MarketData{},
++		pendingOrders:    []types.ExecuteOrder{},
++		commission:       commission_fee.NewZeroCommissionFee(),
++		decimalPrecision: 0,
++		lastPrices:       make(map[string]float64),
++	}
++
++	now := time.Date(2024, 1, 1, 10, 0, 0, 0, time.UTC)
++	trading.UpdateCurrentMarketData(types.MarketData{Symbol: "AAPL", Time: now, High: 101, Low: 100})
++
++	suite.Require().NoError(trading.PlaceOrder(types.ExecuteOrder{
++		Symbol: "AAPL", Side: types.PurchaseTypeBuy, OrderType: types.OrderTypeLimit,
++		Quantity: 10, Price: 95, StrategyName: "test_strategy", PositionType: types.PositionTypeLong,
++		Reason: types.Reason{Reason: "test", Message: "reason"},
++	}))
++
++	all, err := suite.state.GetAllOrders()
++	suite.Require().NoError(err)
++	suite.Len(all, 0, "limit buy at 95 with Low 100 must not execute")
++	suite.Len(trading.pendingOrders, 1, "limit buy must stay pending")
++}

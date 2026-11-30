@@ -1,0 +1,504 @@
+{
+  "method": {
+    "annual": "Previous year final close as denominator; initial capital for first year; 2026 ends Oct 31.",
+    "concentration": "Top profitable closed round trips ranked by net P&L, including entry and exit fees.",
+    "counterfactual": "No trades are deleted or strategy rerun; remainder is accounting P&L, not a return.",
+    "period_slice": "Existing NAV path rebased at end-2022; not a fresh-start backtest or unseen holdout.",
+    "limitation": "Descriptive historical diagnostics; no risk-adjusted alpha or future efficacy claim."
+  },
+  "script_sha256": "ebe8313b56c320ef2b52c60ca1c2ac35c3fd637eb00eff587e69d8add2fae65c",
+  "cases": [
+    {
+      "case": "ma60",
+      "start": "2022-01-01",
+      "end": "2026-10-31",
+      "total_return": 1.1428068688200002,
+      "benchmark_return": 0.14497038084274005,
+      "max_drawdown": -0.3147815519593289,
+      "annual": [
+        {
+          "year": 2022,
+          "strategy": -0.26835057956999997,
+          "benchmark": -0.65869181821853,
+          "difference_pp": 39.034123864853,
+          "partial_year": false
+        },
+        {
+          "year": 2023,
+          "strategy": 0.6051791752391098,
+          "benchmark": 1.2473393552304617,
+          "difference_pp": -64.21601799913519,
+          "partial_year": false
+        },
+        {
+          "year": 2024,
+          "strategy": 0.3017313975650273,
+          "benchmark": 0.9097692623598375,
+          "difference_pp": -60.80378647948101,
+          "partial_year": false
+        },
+        {
+          "year": 2025,
+          "strategy": 0.26154660833560284,
+          "benchmark": -0.07769653548194444,
+          "difference_pp": 33.924314381754726,
+          "partial_year": false
+        },
+        {
+          "year": 2026,
+          "strategy": 0.11104538490211247,
+          "benchmark": -0.1525303450231862,
+          "difference_pp": 26.357572992529864,
+          "partial_year": true
+        }
+      ],
+      "closed_round_trips": 84,
+      "winning_round_trips": 22,
+      "win_rate": 0.2619047619047619,
+      "closed_net_profit": 11428.068688200005,
+      "open_position_pnl": 0,
+      "gross_winning_profit": 21938.966782800002,
+      "gross_losing_pnl": -10510.898094599997,
+      "top_winners": [
+        {
+          "n": 1,
+          "net_pnl": 2676.1523249999996,
+          "share_of_closed_net_profit": 0.23417362968453692,
+          "share_of_gross_winning_profit": 0.12198169364557698,
+          "other_closed_trade_pnl": 8751.916363200005
+        },
+        {
+          "n": 3,
+          "net_pnl": 7656.321086800001,
+          "share_of_closed_net_profit": 0.6699575663826292,
+          "share_of_gross_winning_profit": 0.34898275577874993,
+          "other_closed_trade_pnl": 3771.747601400004
+        },
+        {
+          "n": 5,
+          "net_pnl": 11792.5454914,
+          "share_of_closed_net_profit": 1.0318931232515547,
+          "share_of_gross_winning_profit": 0.5375159918946263,
+          "other_closed_trade_pnl": -364.47680319999563
+        },
+        {
+          "n": 10,
+          "net_pnl": 17473.7311537,
+          "share_of_closed_net_profit": 1.529018737150435,
+          "share_of_gross_winning_profit": 0.7964701039339411,
+          "other_closed_trade_pnl": -6045.662465499994
+        }
+      ],
+      "top_trades": [
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2025-07-03",
+          "exit_day": "2025-09-23",
+          "days": 82,
+          "net_pnl": 2676.1523249999996
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2024-10-12",
+          "exit_day": "2025-01-09",
+          "days": 89,
+          "net_pnl": 2589.041552
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2026-07-15",
+          "exit_day": "2026-10-13",
+          "days": 90,
+          "net_pnl": 2391.127209800001
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2024-02-07",
+          "exit_day": "2024-04-14",
+          "days": 67,
+          "net_pnl": 2279.0390171999998
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2023-10-02",
+          "exit_day": "2024-01-19",
+          "days": 109,
+          "net_pnl": 1857.1853873999999
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2024-02-07",
+          "exit_day": "2024-04-13",
+          "days": 66,
+          "net_pnl": 1838.6450930000003
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2025-05-06",
+          "exit_day": "2025-06-22",
+          "days": 47,
+          "net_pnl": 1013.5402934999994
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2025-04-22",
+          "exit_day": "2025-06-22",
+          "days": 61,
+          "net_pnl": 1008.9914631999999
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2026-08-18",
+          "exit_day": "2026-10-24",
+          "days": 67,
+          "net_pnl": 990.6965070000003
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2023-10-22",
+          "exit_day": "2024-01-24",
+          "days": 94,
+          "net_pnl": 829.3123056000002
+        }
+      ],
+      "average_close_exposure": 0.3784882703139377,
+      "flat_close_days": 759,
+      "total_days": 1765,
+      "total_fees": 797.6419118,
+      "post2022_wealth_slice": {
+        "strategy": 1.9287344580422743,
+        "benchmark": 2.354652604184661
+      },
+      "audit_sha256": "21b7bcacac1a86622fd4e3867afec13f2346d13bef6aa34aba02d2201dddfcc5",
+      "daily_sha256": "04e9590e0c6ed1d466a46bc6b15dbae60a40d175bed045bd96bd8272bbdd787a"
+    },
+    {
+      "case": "ema20",
+      "start": "2022-01-01",
+      "end": "2026-10-31",
+      "total_return": 0.8926838157599999,
+      "benchmark_return": 0.14497038084274005,
+      "max_drawdown": -0.2800217337475679,
+      "annual": [
+        {
+          "year": 2022,
+          "strategy": -0.22394938663000008,
+          "benchmark": -0.65869181821853,
+          "difference_pp": 43.474243158852985,
+          "partial_year": false
+        },
+        {
+          "year": 2023,
+          "strategy": 0.39307827701511133,
+          "benchmark": 1.2473393552304617,
+          "difference_pp": -85.42610782153504,
+          "partial_year": false
+        },
+        {
+          "year": 2024,
+          "strategy": 0.44727938712026005,
+          "benchmark": 0.9097692623598375,
+          "difference_pp": -46.24898752395774,
+          "partial_year": false
+        },
+        {
+          "year": 2025,
+          "strategy": 0.030151145048647132,
+          "benchmark": -0.07769653548194444,
+          "difference_pp": 10.784768053059157,
+          "partial_year": false
+        },
+        {
+          "year": 2026,
+          "strategy": 0.17424623289144825,
+          "benchmark": -0.1525303450231862,
+          "difference_pp": 32.677657791463446,
+          "partial_year": true
+        }
+      ],
+      "closed_round_trips": 195,
+      "winning_round_trips": 44,
+      "win_rate": 0.22564102564102564,
+      "closed_net_profit": 8926.838157600005,
+      "open_position_pnl": 0,
+      "gross_winning_profit": 29482.842003100006,
+      "gross_losing_pnl": -20556.003845500003,
+      "top_winners": [
+        {
+          "n": 1,
+          "net_pnl": 2537.9847602999994,
+          "share_of_closed_net_profit": 0.28430948511587456,
+          "share_of_gross_winning_profit": 0.08608345016512113,
+          "other_closed_trade_pnl": 6388.853397300005
+        },
+        {
+          "n": 3,
+          "net_pnl": 7151.471052499999,
+          "share_of_closed_net_profit": 0.8011202764342134,
+          "share_of_gross_winning_profit": 0.24256382921795835,
+          "other_closed_trade_pnl": 1775.3671051000056
+        },
+        {
+          "n": 5,
+          "net_pnl": 10263.478406600001,
+          "share_of_closed_net_profit": 1.1497327749648991,
+          "share_of_gross_winning_profit": 0.3481169965066745,
+          "other_closed_trade_pnl": -1336.6402489999964
+        },
+        {
+          "n": 10,
+          "net_pnl": 16468.727690400003,
+          "share_of_closed_net_profit": 1.8448556364135593,
+          "share_of_gross_winning_profit": 0.5585868448051372,
+          "other_closed_trade_pnl": -7541.889532799998
+        }
+      ],
+      "top_trades": [
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2024-01-28",
+          "exit_day": "2024-03-17",
+          "days": 49,
+          "net_pnl": 2537.9847602999994
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2025-07-03",
+          "exit_day": "2025-08-02",
+          "days": 30,
+          "net_pnl": 2379.6450017999996
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2024-11-06",
+          "exit_day": "2024-12-20",
+          "days": 44,
+          "net_pnl": 2233.8412904
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2026-08-18",
+          "exit_day": "2026-09-16",
+          "days": 29,
+          "net_pnl": 1791.7358995000018
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2025-04-23",
+          "exit_day": "2025-06-06",
+          "days": 44,
+          "net_pnl": 1320.2714546
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2026-08-18",
+          "exit_day": "2026-09-11",
+          "days": 24,
+          "net_pnl": 1308.5071075999992
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2024-02-07",
+          "exit_day": "2024-03-17",
+          "days": 39,
+          "net_pnl": 1259.0207079999998
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2025-04-12",
+          "exit_day": "2025-05-31",
+          "days": 49,
+          "net_pnl": 1222.4538420000003
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2022-07-15",
+          "exit_day": "2022-08-20",
+          "days": 36,
+          "net_pnl": 1221.8216368000003
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2023-10-16",
+          "exit_day": "2023-11-22",
+          "days": 37,
+          "net_pnl": 1193.4459894000006
+        }
+      ],
+      "average_close_exposure": 0.38153367656334275,
+      "flat_close_days": 793,
+      "total_days": 1765,
+      "total_fees": 1854.8188424,
+      "post2022_wealth_slice": {
+        "strategy": 1.4388664645737732,
+        "benchmark": 2.354652604184661
+      },
+      "audit_sha256": "e3512064f0070b73c6d8ca493084cf561e0a3e56c74f3fec002085a3d5a43d2a",
+      "daily_sha256": "234c1f113e3f5c799552dc81d976bb0a6fd3f497934c12e082dc379a0222e3d9"
+    },
+    {
+      "case": "williams14",
+      "start": "2022-01-01",
+      "end": "2026-10-31",
+      "total_return": 0.5408957559900001,
+      "benchmark_return": 0.14497038084274005,
+      "max_drawdown": -0.40298813699661384,
+      "annual": [
+        {
+          "year": 2022,
+          "strategy": 0.02336932285000004,
+          "benchmark": -0.65869181821853,
+          "difference_pp": 68.206114106853,
+          "partial_year": false
+        },
+        {
+          "year": 2023,
+          "strategy": 0.35876627910588144,
+          "benchmark": 1.2473393552304617,
+          "difference_pp": -88.85730761245803,
+          "partial_year": false
+        },
+        {
+          "year": 2024,
+          "strategy": 0.3904256828897308,
+          "benchmark": 0.9097692623598375,
+          "difference_pp": -51.93435794701067,
+          "partial_year": false
+        },
+        {
+          "year": 2025,
+          "strategy": -0.0015917888808663072,
+          "benchmark": -0.07769653548194444,
+          "difference_pp": 7.610474660107814,
+          "partial_year": false
+        },
+        {
+          "year": 2026,
+          "strategy": -0.20174769857534858,
+          "benchmark": -0.1525303450231862,
+          "difference_pp": -4.921735355216239,
+          "partial_year": true
+        }
+      ],
+      "closed_round_trips": 85,
+      "winning_round_trips": 63,
+      "win_rate": 0.7411764705882353,
+      "closed_net_profit": 6459.812233399997,
+      "open_position_pnl": -1050.8546735000002,
+      "gross_winning_profit": 26090.5225879,
+      "gross_losing_pnl": -19630.710354500003,
+      "top_winners": [
+        {
+          "n": 1,
+          "net_pnl": 1490.4764599999996,
+          "share_of_closed_net_profit": 0.23073061664139363,
+          "share_of_gross_winning_profit": 0.057127121734665366,
+          "other_closed_trade_pnl": 4969.335773399997
+        },
+        {
+          "n": 3,
+          "net_pnl": 3793.899558199999,
+          "share_of_closed_net_profit": 0.5873080239985788,
+          "share_of_gross_winning_profit": 0.14541293856488316,
+          "other_closed_trade_pnl": 2665.9126751999984
+        },
+        {
+          "n": 5,
+          "net_pnl": 5737.7572391,
+          "share_of_closed_net_profit": 0.8882235321691452,
+          "share_of_gross_winning_profit": 0.21991729831279808,
+          "other_closed_trade_pnl": 722.0549942999969
+        },
+        {
+          "n": 10,
+          "net_pnl": 9593.3081223,
+          "share_of_closed_net_profit": 1.48507538233054,
+          "share_of_gross_winning_profit": 0.36769321465216986,
+          "other_closed_trade_pnl": -3133.4958889000036
+        }
+      ],
+      "top_trades": [
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2024-05-11",
+          "exit_day": "2024-05-21",
+          "days": 10,
+          "net_pnl": 1490.4764599999996
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2026-08-01",
+          "exit_day": "2026-08-20",
+          "days": 19,
+          "net_pnl": 1289.5559305999993
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2022-07-13",
+          "exit_day": "2022-07-17",
+          "days": 4,
+          "net_pnl": 1013.8671676
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2024-10-26",
+          "exit_day": "2024-11-07",
+          "days": 12,
+          "net_pnl": 974.5888397000006
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2024-03-20",
+          "exit_day": "2024-04-01",
+          "days": 12,
+          "net_pnl": 969.2688412000008
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2024-10-03",
+          "exit_day": "2024-10-15",
+          "days": 12,
+          "net_pnl": 873.3655019999997
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2024-03-20",
+          "exit_day": "2024-03-29",
+          "days": 9,
+          "net_pnl": 871.0471990000005
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2025-06-06",
+          "exit_day": "2025-06-11",
+          "days": 5,
+          "net_pnl": 714.8872259999999
+        },
+        {
+          "symbol": "ETHUSDT",
+          "entry_day": "2022-11-10",
+          "exit_day": "2022-12-01",
+          "days": 21,
+          "net_pnl": 706.2113813000002
+        },
+        {
+          "symbol": "BTCUSDT",
+          "entry_day": "2024-10-03",
+          "exit_day": "2024-10-15",
+          "days": 12,
+          "net_pnl": 690.0395748999996
+        }
+      ],
+      "average_close_exposure": 0.36208110378249286,
+      "flat_close_days": 780,
+      "total_days": 1765,
+      "total_fees": 999.7537401,
+      "post2022_wealth_slice": {
+        "strategy": 0.5057083709512917,
+        "benchmark": 2.354652604184661
+      },
+      "audit_sha256": "a6ab543ef77a0ab6066ed76e85e85ab8e95aa9bbd55b1d17bb9e10ddb7fd8fa5",
+      "daily_sha256": "76468672eb376801ff6d1e9a2e1f5747b526e6a49b9792adea7033aa60b6a3e8"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+=== RUN   TestObservedCloseSignalExecution
+    nextbar_causality_test.go:25: SIGNAL close=108 high=110 low=90; immediate fills=0
+    nextbar_causality_test.go:31: FILL date=2024-01-02 price=108.10
+--- PASS: TestObservedCloseSignalExecution (0.03s)
+PASS
+ok  	github.com/rxtech-lab/argo-trading/internal/backtest/engine/engine_v1	0.041s

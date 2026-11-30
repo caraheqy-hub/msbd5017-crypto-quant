@@ -1,0 +1,67 @@
+{
+  "baseline_commit": "5000407e138e3d38bfa98f3318e02dd4fdbcaa17",
+  "source": "Current Windows source snapshot; not a claim that historical commit 23f1418 is available upstream.",
+  "new_build_verified": false,
+  "files": [
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_trading.go",
+      "change": "modified",
+      "sha256": "603cdafa8df5ec5ed7473b96af2a16a58fc0eb9a4b8ed4a6c4402ee4ffaac7e4"
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_trading_test.go",
+      "change": "modified",
+      "sha256": "101eda72c2cd2f1ce3c653b85a2896f49b7fece54e638a75956e9a6601e5dbe1"
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_v1.go",
+      "change": "modified",
+      "sha256": "e369f5b48d075564816846b8d82703fdbe279e8760dfdc9c9e3abee7d8423e23"
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_v1_test.go",
+      "change": "modified",
+      "sha256": "279c274cda6c608ed546de72be5d06488f27dc233f12d370177a74d03ad507e7"
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/config.go",
+      "change": "modified",
+      "sha256": "ccee381e7352f1da639e99a936fb548e6955f61933b23153a7ef6df96fd8cceb"
+    },
+    {
+      "path": "internal/indicator/ema.go",
+      "change": "modified",
+      "sha256": "816b8125787a1bd68c39d7ff7b725d10912961870261ef7ffeaafb5ca24d1732"
+    },
+    {
+      "path": "internal/indicator/ema_unit_test.go",
+      "change": "modified",
+      "sha256": "a01a413f2d4d19942bb3a34785704e5c4698d2445fdaa3335dec50e787f732a0"
+    },
+    {
+      "path": "internal/indicator/ma.go",
+      "change": "modified",
+      "sha256": "55bef3bb541ba17ba3c69f1825546f03f4ddd0dad92fd9aa7b73048869de1cca"
+    },
+    {
+      "path": "internal/runtime/go/go_runtime_test.go",
+      "change": "modified",
+      "sha256": "68ed03cba9423d18ea4dd55aec21e7e9d8fde4a2c8dbf3e7b1e56ee685f9b9e8"
+    },
+    {
+      "path": "internal/runtime/wasm/strategy_api.go",
+      "change": "modified",
+      "sha256": "6e7da57a770d0cf6d44c7968b533fbda1577cca4cf8b298687d7c8a24d81ee83"
+    },
+    {
+      "path": "internal/utils/order.go",
+      "change": "modified",
+      "sha256": "ccb51d91a6cd4e7843ae80dba5ba0ced3c88368ad4508126f03a68418160c496"
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/nextbar_causality_test.go",
+      "change": "added",
+      "sha256": "78c96698718239f7c92cc04716bdcdbf6fa1db5c9069d0f4687997547c065f14"
+    }
+  ]
+}
