@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-30T02:41:35.643383+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.9",
+  "script_sha256": "7a9076a0fe7cff98ed902fe7bba23693bf7e9b1414a4a8021ac78a6ffd6b5146",
+  "versions": {
+    "vectorbt": "1.2.2",
+    "numba": "0.68.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "plotly": "7.2.0"
+  },
+  "method": {
+    "source": "final_project/input/btc_eth_daily.parquet",
+    "data_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+    "start": "2022-03-17 00:00:00+00:00",
+    "end": "2026-10-31 00:00:00+00:00",
+    "days": 1690,
+    "periods": [
+      54,
+      60,
+      66,
+      75
+    ],
+    "initial_capital_per_group": 10000,
+    "cash_shared_between": "BTCUSDT and ETHUSDT within each period only",
+    "execution": "Close-derived signals shifted one full bar; execute at next bar open; mark at daily close.",
+    "sizing": "45% of available cash at execution, including fees per native percent sizing.",
+    "fees": 0.001,
+    "quantity_granularity": "Native continuous quantity; no exchange lot rules",
+    "engine": "numba",
+    "call_sequence": "BTC then ETH",
+    "force_close_final": false
+  },
+  "cases": [
+    {
+      "period": 54,
+      "total_return": 1.4744884988195517,
+      "max_drawdown": -0.274890863342082,
+      "orders": 156,
+      "fees": 897.6995753234099,
+      "mean_close_exposure": 0.3806567191632963,
+      "flat_close_days": 705,
+      "return_difference_pp": 112.57376182842813
+    },
+    {
+      "period": 60,
+      "total_return": 1.347496033185338,
+      "max_drawdown": -0.2914689686897237,
+      "orders": 162,
+      "fees": 818.1313792548033,
+      "mean_close_exposure": 0.3867664529838534,
+      "flat_close_days": 688,
+      "return_difference_pp": 99.87451526500676
+    },
+    {
+      "period": 66,
+      "total_return": 0.9778674507517644,
+      "max_drawdown": -0.3029365189624722,
+      "orders": 160,
+      "fees": 760.1148460361734,
+      "mean_close_exposure": 0.38929100971404845,
+      "flat_close_days": 673,
+      "return_difference_pp": 62.911657021649404
+    },
+    {
+      "period": 75,
+      "total_return": 0.7058678852301019,
+      "max_drawdown": -0.367684664157106,
+      "orders": 150,
+      "fees": 624.5574257795762,
+      "mean_close_exposure": 0.3957284725899337,
+      "flat_close_days": 662,
+      "return_difference_pp": 35.71170046948316
+    }
+  ],
+  "benchmark": {
+    "total_return": 0.3487508805352703,
+    "definition": "Our explicit 50/50 buy-and-hold in native engine, same first open and final close, entry fee included; not default benchmark or alpha."
+  },
+  "accounting_check": {
+    "status": "pass",
+    "max_nav_error": 7.275957614183426e-12,
+    "max_cash_error": 4.092726157978177e-12,
+    "scope": "Given native fills only; not independent signal validation."
+  },
+  "timing_example": {
+    "signal_known": "2026-01-02 completed daily close = 110, MA2 = 100",
+    "orders": [
+      {
+        "model": "unshifted",
+        "date": "2026-01-02 00:00:00+00:00",
+        "price": 100.0
+      },
+      {
+        "model": "shifted",
+        "date": "2026-01-03 00:00:00+00:00",
+        "price": 120.0
+      }
+    ],
+    "explanation": "Unshifted close-derived signal at that day open is not causal; shifting is the caller responsibility, not an engine bug."
+  },
+  "order_sequence": {
+    "btc_first": 1.347496033185338,
+    "eth_first": 1.2352254813900774,
+    "explanation": "Same signals and cash pool; fixed 45% of available cash makes processing order affect allocations."
+  },
+  "costs": [
+    {
+      "fee_per_side": 0.001,
+      "total_return": 1.347496033185338
+    },
+    {
+      "fee_per_side": 0.002,
+      "total_return": 1.2183029048432463
+    },
+    {
+      "fee_per_side": 0.004,
+      "total_return": 0.9811365157761979
+    }
+  ],
+  "execution_seconds": {
+    "first_call": 10.799147799960338,
+    "warm_call": 0.06688270007725805,
+    "scope": "Same Python process, existing caches possible; excludes import and analysis; not a cross-platform speed ranking."
+  },
+  "save_load": "pass",
+  "native_plot": "build/vectorbt-study/ma60-native.html",
+  "limitations": [
+    "Historical exploration, not out-of-sample selection.",
+    "No exchange liquidity, lot limits or slippage.",
+    "No Argo signal parity; start date and sizing convention differ.",
+    "Shared cash only within each parameter group; groups are separate experiments.",
+    "Native exposure measured at close, not opening exposure or risk-adjusted alpha.",
+    "Pickle save/load is not a trusted-delivery or blockchain verification mechanism."
+  ]
+}

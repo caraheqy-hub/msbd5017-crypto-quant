@@ -1,0 +1,29 @@
+,54
+Start,2022-03-17 00:00:00+00:00
+End,2026-10-31 00:00:00+00:00
+Period,1690 days 00:00:00
+Start Value,10000.0
+End Value,24744.884988195518
+Total Return [%],147.44884988195517
+Benchmark Return [%],34.91094841379616
+Max Gross Exposure [%],79.64744487035405
+Total Fees Paid,897.6995753234099
+Max Drawdown [%],27.489086334208213
+Max Drawdown Duration,402 days 00:00:00
+Total Trades,78
+Total Closed Trades,78
+Total Open Trades,0
+Open Trade PnL,0.0
+Win Rate [%],26.923076923076923
+Best Trade [%],63.10310113408681
+Worst Trade [%],-10.110938030241869
+Avg Winning Trade [%],25.532066984632547
+Avg Losing Trade [%],-3.8722453508434627
+Avg Winning Trade Duration,59 days 09:08:34.285714286
+Avg Losing Trade Duration,8 days 07:34:44.210526315
+Profit Factor,2.294389451891126
+Expectancy,189.03698702814762
+Sharpe Ratio,0.8869300116212397
+Calmar Ratio,0.7862753585116053
+Omega Ratio,1.1955445075593871
+Sortino Ratio,1.3671481714236564
