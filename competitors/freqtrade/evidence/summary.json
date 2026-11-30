@@ -1,0 +1,508 @@
+{
+  "study": {
+    "date": "2026-11-30T02:22:58.252526+00:00",
+    "python": "3.13.9",
+    "versions": {
+      "freqtrade": "2026.10",
+      "ccxt": "4.5.94",
+      "pandas": "3.1.1",
+      "numpy": "2.5.5"
+    },
+    "input": {
+      "source": "final_project/input/btc_eth_daily.parquet",
+      "sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+      "files": [
+        {
+          "file": "BTC_USDT-1d.feather",
+          "rows": 1765,
+          "start": "2022-01-01 00:00:00+00:00",
+          "end": "2026-10-31 00:00:00+00:00"
+        },
+        {
+          "file": "ETH_USDT-1d.feather",
+          "rows": 1765,
+          "start": "2022-01-01 00:00:00+00:00",
+          "end": "2026-10-31 00:00:00+00:00"
+        }
+      ],
+      "scope": "Native Freqtrade workflow exercise; not execution parity with Argo."
+    },
+    "previous_failed_tasks": [
+      {
+        "task": "lookahead",
+        "command": [
+          "python",
+          "-m",
+          "freqtrade",
+          "lookahead-analysis",
+          "--config",
+          "build/freqtrade-study/config.json",
+          "--userdir",
+          "build/freqtrade-study",
+          "--no-color",
+          "--strategy-path",
+          "competitors/freqtrade",
+          "--datadir",
+          "build/freqtrade-study/data/binance",
+          "--strategy",
+          "ResearchMA60",
+          "--timerange",
+          "20220302-20261101",
+          "--minimum-trade-amount",
+          "5",
+          "--targeted-trade-amount",
+          "10",
+          "--lookahead-analysis-exportfilename",
+          "build/freqtrade-study/lookahead.csv"
+        ],
+        "exit_code": 1,
+        "seconds": 18.887,
+        "logged_error": true,
+        "artifact_check": true,
+        "status": "fail"
+      }
+    ],
+    "tasks": [
+      {
+        "task": "backtest",
+        "command": [
+          "python",
+          "-m",
+          "freqtrade",
+          "backtesting",
+          "--config",
+          "build/freqtrade-study/config.json",
+          "--userdir",
+          "build/freqtrade-study",
+          "--no-color",
+          "--strategy-path",
+          "competitors/freqtrade",
+          "--datadir",
+          "build/freqtrade-study/data/binance",
+          "--strategy-list",
+          "ResearchMA60",
+          "ResearchMA20",
+          "ResearchEMA20",
+          "--timerange",
+          "20220302-20261101",
+          "--cache",
+          "none",
+          "--export",
+          "signals",
+          "--breakdown",
+          "year",
+          "--notes",
+          "Group27 native workflow test; not Argo execution parity"
+        ],
+        "exit_code": 0,
+        "seconds": 30.666,
+        "logged_error": false,
+        "artifact_check": true,
+        "status": "pass"
+      },
+      {
+        "task": "backtest_ma60",
+        "command": [
+          "python",
+          "-m",
+          "freqtrade",
+          "backtesting",
+          "--config",
+          "build/freqtrade-study/config.json",
+          "--userdir",
+          "build/freqtrade-study",
+          "--no-color",
+          "--strategy-path",
+          "competitors/freqtrade",
+          "--datadir",
+          "build/freqtrade-study/data/binance",
+          "--strategy",
+          "ResearchMA60",
+          "--timerange",
+          "20220302-20261101",
+          "--cache",
+          "none",
+          "--export",
+          "signals",
+          "--breakdown",
+          "year",
+          "--notes",
+          "MA60 only: preserve unambiguous signal CSV"
+        ],
+        "exit_code": 0,
+        "seconds": 20.614,
+        "logged_error": false,
+        "artifact_check": true,
+        "status": "pass"
+      },
+      {
+        "task": "analysis",
+        "command": [
+          "python",
+          "-m",
+          "freqtrade",
+          "backtesting-analysis",
+          "--config",
+          "build/freqtrade-study/config.json",
+          "--userdir",
+          "build/freqtrade-study",
+          "--no-color",
+          "--analysis-groups",
+          "0",
+          "2",
+          "4",
+          "--indicator-list",
+          "ma",
+          "close",
+          "volume",
+          "--analysis-to-csv"
+        ],
+        "exit_code": 0,
+        "seconds": 5.274,
+        "logged_error": false,
+        "artifact_check": true,
+        "status": "pass"
+      },
+      {
+        "task": "show",
+        "command": [
+          "python",
+          "-m",
+          "freqtrade",
+          "backtesting-show",
+          "--config",
+          "build/freqtrade-study/config.json",
+          "--userdir",
+          "build/freqtrade-study",
+          "--no-color",
+          "--breakdown",
+          "year"
+        ],
+        "exit_code": 0,
+        "seconds": 6.553,
+        "logged_error": false,
+        "artifact_check": true,
+        "status": "pass"
+      },
+      {
+        "task": "lookahead",
+        "command": [
+          "python",
+          "-m",
+          "freqtrade",
+          "lookahead-analysis",
+          "--config",
+          "build/freqtrade-study/config.json",
+          "--userdir",
+          "build/freqtrade-study",
+          "--no-color",
+          "--strategy-path",
+          "competitors/freqtrade",
+          "--datadir",
+          "build/freqtrade-study/data/binance",
+          "--strategy",
+          "ResearchMA60",
+          "--timerange",
+          "20220302-20261101",
+          "--minimum-trade-amount",
+          "5",
+          "--targeted-trade-amount",
+          "10",
+          "--lookahead-analysis-exportfilename",
+          "build/freqtrade-study/lookahead-f041739771924f9fb53b0cae7e26a7fc.csv"
+        ],
+        "exit_code": 0,
+        "seconds": 19.505,
+        "logged_error": false,
+        "artifact_check": true,
+        "status": "pass"
+      },
+      {
+        "task": "recursive",
+        "command": [
+          "python",
+          "-m",
+          "freqtrade",
+          "recursive-analysis",
+          "--config",
+          "build/freqtrade-study/config.json",
+          "--userdir",
+          "build/freqtrade-study",
+          "--no-color",
+          "--strategy-path",
+          "competitors/freqtrade",
+          "--datadir",
+          "build/freqtrade-study/data/binance",
+          "--strategy",
+          "ResearchEMA20",
+          "--timerange",
+          "20220101-20261101",
+          "--startup-candle",
+          "20",
+          "60",
+          "120",
+          "240"
+        ],
+        "exit_code": 0,
+        "seconds": 16.703,
+        "logged_error": false,
+        "artifact_check": true,
+        "status": "pass"
+      }
+    ],
+    "limitations": [
+      "No Argo/Freqtrade P&L ranking: sizing time, precision, warmup and forced final exits differ.",
+      "Exchange trading limits are fetched now, not reconstructed historically.",
+      "Lookahead task targets ten trades, not exhaustive proof.",
+      "CLI tasks only; native web UI not tested here."
+    ]
+  },
+  "native_result": {
+    "filename": "backtest-result-2026-11-30_02-20-21.zip",
+    "sha256": "0afd6ae139e73b9792c84243e3e21c6e36a4b4aa0ae33d71ecbc118c17f39cf9",
+    "contents": [
+      "backtest-result-2026-11-30_02-20-21.json",
+      "backtest-result-2026-11-30_02-20-21_config.json",
+      "backtest-result-2026-11-30_02-20-21_ResearchMA60.py",
+      "backtest-result-2026-11-30_02-20-21_ResearchMA20.py",
+      "backtest-result-2026-11-30_02-20-21_ResearchEMA20.py",
+      "backtest-result-2026-11-30_02-20-21_market_change.feather",
+      "backtest-result-2026-11-30_02-20-21_ResearchMA60_wallet.feather",
+      "backtest-result-2026-11-30_02-20-21_ResearchMA20_wallet.feather",
+      "backtest-result-2026-11-30_02-20-21_ResearchEMA20_wallet.feather",
+      "backtest-result-2026-11-30_02-20-21_signals.pkl",
+      "backtest-result-2026-11-30_02-20-21_rejected.pkl",
+      "backtest-result-2026-11-30_02-20-21_exited.pkl"
+    ]
+  },
+  "cases": [
+    {
+      "strategy": "ResearchMA60",
+      "round_trips": 83,
+      "total_return": 1.17053947257,
+      "final_balance": 21705.3947257,
+      "market_change": 0.26642890774249356,
+      "native_closed_trade_drawdown": 0.21204192674130246,
+      "native_wallet_drawdown": 0.2920159319669922,
+      "native_closed_trade_sharpe": 0.19060122910367538,
+      "native_wallet_sharpe": 0.769643997352189,
+      "native_run_id": "eb8f30fbd696a00eb6bd2436b1aa8f0b9e8dee0c",
+      "notes": "Group27 native workflow test; not Argo execution parity",
+      "annual_closed_pnl": [
+        {
+          "date": "31/12/2022",
+          "date_ts": 1672444800000,
+          "profit_abs": -2489.87947814,
+          "wins": 2,
+          "draws": 0,
+          "losses": 12,
+          "trades": 14,
+          "profit_factor": 0.04533085
+        },
+        {
+          "date": "31/12/2023",
+          "date_ts": 1703980800000,
+          "profit_abs": 1557.47543908,
+          "wins": 5,
+          "draws": 0,
+          "losses": 10,
+          "trades": 15,
+          "profit_factor": 3.10062441
+        },
+        {
+          "date": "31/12/2024",
+          "date_ts": 1735603200000,
+          "profit_abs": 3467.73327743,
+          "wins": 5,
+          "draws": 0,
+          "losses": 20,
+          "trades": 25,
+          "profit_factor": 1.98632999
+        },
+        {
+          "date": "31/12/2025",
+          "date_ts": 1767139200000,
+          "profit_abs": 6637.52071482,
+          "wins": 6,
+          "draws": 0,
+          "losses": 10,
+          "trades": 16,
+          "profit_factor": 5.73266382
+        },
+        {
+          "date": "31/12/2026",
+          "date_ts": 1798675200000,
+          "profit_abs": 2532.54477251,
+          "wins": 4,
+          "draws": 0,
+          "losses": 9,
+          "trades": 13,
+          "profit_factor": 2.42165017
+        }
+      ],
+      "supplemental_by_group27": {
+        "top5_net_pnl": 12332.70352542,
+        "top5_share_of_total_net_pnl": 1.053591426382461,
+        "remainder_net_pnl": -627.30879972
+      }
+    },
+    {
+      "strategy": "ResearchMA20",
+      "round_trips": 189,
+      "total_return": 0.3023108281119999,
+      "final_balance": 13023.108281120001,
+      "market_change": 0.26642890774249356,
+      "native_closed_trade_drawdown": 0.22931994937814154,
+      "native_wallet_drawdown": 0.26727696343717383,
+      "native_closed_trade_sharpe": 0.09328900704043784,
+      "native_wallet_sharpe": 0.34798909293781544,
+      "native_run_id": "5fb00b8024e2c5972e8a507deaba1eb9166d4f24",
+      "notes": "Group27 native workflow test; not Argo execution parity",
+      "annual_closed_pnl": [
+        {
+          "date": "31/12/2022",
+          "date_ts": 1672444800000,
+          "profit_abs": -2698.90638894,
+          "wins": 5,
+          "draws": 0,
+          "losses": 29,
+          "trades": 34,
+          "profit_factor": 0.3331857
+        },
+        {
+          "date": "31/12/2023",
+          "date_ts": 1703980800000,
+          "profit_abs": 1999.71707272,
+          "wins": 13,
+          "draws": 0,
+          "losses": 34,
+          "trades": 47,
+          "profit_factor": 1.71248051
+        },
+        {
+          "date": "31/12/2024",
+          "date_ts": 1735603200000,
+          "profit_abs": 3356.48698318,
+          "wins": 9,
+          "draws": 0,
+          "losses": 24,
+          "trades": 33,
+          "profit_factor": 1.94507466
+        },
+        {
+          "date": "31/12/2025",
+          "date_ts": 1767139200000,
+          "profit_abs": -640.2756501,
+          "wins": 8,
+          "draws": 0,
+          "losses": 33,
+          "trades": 41,
+          "profit_factor": 0.89085301
+        },
+        {
+          "date": "31/12/2026",
+          "date_ts": 1798675200000,
+          "profit_abs": 1006.08626426,
+          "wins": 9,
+          "draws": 0,
+          "losses": 25,
+          "trades": 34,
+          "profit_factor": 1.3663283
+        }
+      ],
+      "supplemental_by_group27": {
+        "top5_net_pnl": 7225.0198480399995,
+        "top5_share_of_total_net_pnl": 2.389930884435035,
+        "remainder_net_pnl": -4201.91156692
+      }
+    },
+    {
+      "strategy": "ResearchEMA20",
+      "round_trips": 194,
+      "total_return": 0.689835330159,
+      "final_balance": 16898.353301590003,
+      "market_change": 0.26642890774249356,
+      "native_closed_trade_drawdown": 0.18318603278586826,
+      "native_wallet_drawdown": 0.25294304365044495,
+      "native_closed_trade_sharpe": 0.1854297299416041,
+      "native_wallet_sharpe": 0.5688757398614271,
+      "native_run_id": "d336e5969791f831cda36191597b424210f73b5d",
+      "notes": "Group27 native workflow test; not Argo execution parity",
+      "annual_closed_pnl": [
+        {
+          "date": "31/12/2022",
+          "date_ts": 1672444800000,
+          "profit_abs": -2177.55758169,
+          "wins": 4,
+          "draws": 0,
+          "losses": 31,
+          "trades": 35,
+          "profit_factor": 0.45059091
+        },
+        {
+          "date": "31/12/2023",
+          "date_ts": 1703980800000,
+          "profit_abs": 2766.55168865,
+          "wins": 10,
+          "draws": 0,
+          "losses": 34,
+          "trades": 44,
+          "profit_factor": 1.99165859
+        },
+        {
+          "date": "31/12/2024",
+          "date_ts": 1735603200000,
+          "profit_abs": 4639.25410652,
+          "wins": 11,
+          "draws": 0,
+          "losses": 27,
+          "trades": 38,
+          "profit_factor": 2.19857118
+        },
+        {
+          "date": "31/12/2025",
+          "date_ts": 1767139200000,
+          "profit_abs": -22.47720284,
+          "wins": 10,
+          "draws": 0,
+          "losses": 33,
+          "trades": 43,
+          "profit_factor": 0.99581531
+        },
+        {
+          "date": "31/12/2026",
+          "date_ts": 1798675200000,
+          "profit_abs": 1692.58229095,
+          "wins": 8,
+          "draws": 0,
+          "losses": 26,
+          "trades": 34,
+          "profit_factor": 1.59348757
+        }
+      ],
+      "supplemental_by_group27": {
+        "top5_net_pnl": 8650.18147574,
+        "top5_share_of_total_net_pnl": 1.2539487465430659,
+        "remainder_net_pnl": -1751.8281741500005
+      }
+    }
+  ],
+  "signal_csv_rows": 83,
+  "lookahead": [
+    {
+      "filename": "ResearchMA.py",
+      "strategy": "ResearchMA60",
+      "has_bias": false,
+      "total_signals": 10,
+      "biased_entry_signals": 0,
+      "biased_exit_signals": 0,
+      "biased_indicators": null
+    }
+  ],
+  "caveats": [
+    "Native year breakdown is P&L of trades closed that year, not mark-to-market annual return.",
+    "Native market_change is not our fee-adjusted shared-account buy-and-hold benchmark.",
+    "Native closed-trade and wallet drawdowns differ; neither is labelled Argo daily-NAV MDD.",
+    "Top-5 concentration here is our calculation from native exported trades."
+  ]
+}

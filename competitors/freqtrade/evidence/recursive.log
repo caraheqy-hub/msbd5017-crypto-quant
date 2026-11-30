@@ -1,0 +1,95 @@
+2026-11-30 10:21:15,070 - freqtrade - INFO - freqtrade 2026.10
+2026-11-30 10:21:15,942 - numexpr.utils - INFO - NumExpr defaulting to 16 threads.
+2026-11-30 10:21:20,890 - freqtrade.configuration.load_config - INFO - Using config: build/freqtrade-study/config.json ...
+2026-11-30 10:21:20,891 - freqtrade.configuration.configuration - INFO - Parameter --no-color detected ...
+2026-11-30 10:21:20,895 - freqtrade.loggers - INFO - Logfile configured
+2026-11-30 10:21:20,896 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-11-30 10:21:20,897 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: competitors/freqtrade
+2026-11-30 10:21:20,898 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20220101-20261101 ...
+2026-11-30 10:21:20,899 - freqtrade.configuration.configuration - INFO - Using user-data directory: build\freqtrade-study ...
+2026-11-30 10:21:20,900 - freqtrade.configuration.configuration - INFO - Using data directory: build\freqtrade-study\data\binance ...
+2026-11-30 10:21:20,900 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20220101-20261101
+2026-11-30 10:21:20,901 - freqtrade.configuration.configuration - INFO - Startup candle to be used on recursive analysis: ['20', '60', '120', '240']
+2026-11-30 10:21:20,905 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-11-30 10:21:20,923 - freqtrade.exchange.check_exchange - INFO - Exchange "binance" is officially supported by the Freqtrade development team.
+2026-11-30 10:21:20,924 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-11-30 10:21:20,925 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-11-30 10:21:20,966 - freqtrade.optimize.analysis.recursive_helpers - INFO - Recursive test of ResearchMA.py started.
+2026-11-30 10:21:20,970 - freqtrade.exchange.exchange - INFO - Instance is running with dry_run enabled
+2026-11-30 10:21:20,971 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.94
+2026-11-30 10:21:20,972 - freqtrade.exchange.exchange - INFO - Applying additional ccxt config: {'timeout': 20000, 'options': {'fetchMarkets': {'types': ['spot']}}, 'urls': {'api': {'public': 
+'https://data-api.binance.vision/api/v3'}}}
+2026-11-30 10:21:20,979 - freqtrade.exchange.exchange - INFO - Applying additional ccxt config: {'timeout': 20000, 'options': {'fetchMarkets': {'types': ['spot']}}, 'urls': {'api': {'public': 
+'https://data-api.binance.vision/api/v3'}}}
+2026-11-30 10:21:20,988 - freqtrade.exchange.exchange - INFO - Using Exchange "Binance"
+2026-11-30 10:21:29,505 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange class 'Binance' ...
+2026-11-30 10:21:29,510 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy ResearchEMA20 from 'D:\Desktop\hkust_sem1\5017\crypto_project\competitors\freqtrade\ResearchMA.py'...
+2026-11-30 10:21:29,512 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2026-11-30 10:21:29,514 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 1d.
+2026-11-30 10:21:29,514 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2026-11-30 10:21:29,515 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: unlimited.
+2026-11-30 10:21:29,515 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-11-30 10:21:29,517 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 2.
+2026-11-30 10:21:29,517 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {}
+2026-11-30 10:21:29,518 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 1d
+2026-11-30 10:21:29,519 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.99
+2026-11-30 10:21:29,519 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-11-30 10:21:29,520 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.0
+2026-11-30 10:21:29,521 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-11-30 10:21:29,521 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: False
+2026-11-30 10:21:29,522 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-11-30 10:21:29,522 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'market', 'exit': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False}
+2026-11-30 10:21:29,523 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-11-30 10:21:29,524 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2026-11-30 10:21:29,524 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: unlimited
+2026-11-30 10:21:29,525 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 60
+2026-11-30 10:21:29,525 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-11-30 10:21:29,526 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2026-11-30 10:21:29,526 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False
+2026-11-30 10:21:29,527 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: False
+2026-11-30 10:21:29,528 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-11-30 10:21:29,530 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-11-30 10:21:29,531 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-11-30 10:21:29,532 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2026-11-30 10:21:29,533 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2026-11-30 10:21:29,533 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 2
+2026-11-30 10:21:29,534 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-11-30 10:21:29,553 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from 
+'D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\freqtrade\plugins\pairlist\StaticPairList.py'...
+2026-11-30 10:21:29,565 - freqtrade.optimize.backtesting - INFO - Using fee 0.1000% from config.
+2026-11-30 10:21:29,566 - freqtrade.optimize.analysis.recursive - INFO - Using pair BTC/USDT only for recursive analysis. Replacing whitelist.
+2026-11-30 10:21:29,638 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2022-01-01 00:00:00
+2026-11-30 10:21:29,640 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-10-31 00:00:00
+2026-11-30 10:21:29,660 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2026-10-31 00:00:00 (1764 days).
+2026-11-30 10:21:29,661 - freqtrade.configuration.timerange - WARNING - Moving start-date by 60 candles to account for startup time.
+2026-11-30 10:21:29,700 - freqtrade.loggers.set_log_levels - INFO - Reducing verbosity for bias tester.
+2026-11-30 10:21:29,701 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators to test lookahead on indicators.
+2026-11-30 10:21:29,742 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2022-01-01 00:00:00
+2026-11-30 10:21:29,763 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-01-11 00:00:00 (10 days).
+2026-11-30 10:21:29,764 - freqtrade.configuration.timerange - WARNING - Moving start-date by 60 candles to account for startup time.
+2026-11-30 10:21:29,782 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 20.
+2026-11-30 10:21:29,822 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-10-31 00:00:00
+2026-11-30 10:21:29,839 - freqtrade.optimize.backtesting - INFO - Loading data from 2026-10-11 00:00:00 up to 2026-10-31 00:00:00 (20 days).
+2026-11-30 10:21:29,850 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 60.
+2026-11-30 10:21:29,895 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-10-31 00:00:00
+2026-11-30 10:21:29,913 - freqtrade.optimize.backtesting - INFO - Loading data from 2026-09-01 00:00:00 up to 2026-10-31 00:00:00 (60 days).
+2026-11-30 10:21:29,925 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 120.
+2026-11-30 10:21:29,969 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-10-31 00:00:00
+2026-11-30 10:21:29,987 - freqtrade.optimize.backtesting - INFO - Loading data from 2026-07-03 00:00:00 up to 2026-10-31 00:00:00 (120 days).
+2026-11-30 10:21:30,003 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 240.
+2026-11-30 10:21:30,046 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-10-31 00:00:00
+2026-11-30 10:21:30,065 - freqtrade.optimize.backtesting - INFO - Loading data from 2026-03-05 00:00:00 up to 2026-10-31 00:00:00 (240 days).
+2026-11-30 10:21:30,080 - freqtrade.loggers.set_log_levels - INFO - Restoring log verbosity.
+2026-11-30 10:21:30,081 - freqtrade.optimize.analysis.recursive - INFO - Start checking for recursive bias
+2026-11-30 10:21:30,094 - freqtrade.optimize.analysis.recursive - INFO - Start checking for lookahead bias on indicators only
+2026-11-30 10:21:30,096 - freqtrade.optimize.analysis.recursive - INFO - Check indicators at 2022-01-11T00:00:00
+2026-11-30 10:21:30,099 - freqtrade.optimize.analysis.recursive - INFO - No lookahead bias on indicators found.
+2026-11-30 10:21:30,100 - freqtrade.optimize.analysis.recursive_helpers - INFO - Checking recursive and indicator-only lookahead bias of indicators of ResearchMA.py took 9 seconds.
+Startup candle 240 -------------------------------------------------------------------------------------------------------------------------------------------------------- 4/4 100% • 0:00:00 • 0:00:00
+                      Recursive Analysis                       
+┌────────────┬────────┬────────────────────┬─────────┬────────┐
+│ Indicators │     20 │ 60 (from strategy) │     120 │    240 │
+├────────────┼────────┼────────────────────┼─────────┼────────┤
+│         ma │ 0.420% │             0.010% │ -0.000% │ 0.000% │
+└────────────┴────────┴────────────────────┴─────────┴────────┘

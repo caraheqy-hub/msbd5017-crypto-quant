@@ -22,3 +22,6 @@
 /proofs/** text=auto eol=lf
 /requirements*.txt text eol=lf
 /.github/** text=auto eol=lf
+/competitors/** text=auto eol=lf
+# Keep native CLI table padding in captured evidence.
+/competitors/freqtrade/evidence/*.log whitespace=-blank-at-eol

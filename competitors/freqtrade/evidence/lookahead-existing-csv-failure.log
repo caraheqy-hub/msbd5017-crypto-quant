@@ -1,0 +1,164 @@
+2026-11-30 10:20:56,196 - freqtrade - INFO - freqtrade 2026.10
+2026-11-30 10:20:56,865 - numexpr.utils - INFO - NumExpr defaulting to 16 threads.
+2026-11-30 10:21:01,395 - freqtrade.configuration.load_config - INFO - Using config: build/freqtrade-study/config.json ...
+2026-11-30 10:21:01,397 - freqtrade.configuration.configuration - INFO - Parameter --no-color detected ...
+2026-11-30 10:21:01,400 - freqtrade.loggers - INFO - Logfile configured
+2026-11-30 10:21:01,401 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-11-30 10:21:01,402 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: competitors/freqtrade
+2026-11-30 10:21:01,402 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20220302-20261101 ...
+2026-11-30 10:21:01,403 - freqtrade.configuration.configuration - INFO - Using user-data directory: build\freqtrade-study ...
+2026-11-30 10:21:01,404 - freqtrade.configuration.configuration - INFO - Using data directory: build\freqtrade-study\data\binance ...
+2026-11-30 10:21:01,404 - freqtrade.configuration.configuration - INFO - Saving lookahead analysis results into build/freqtrade-study/lookahead.csv ...
+2026-11-30 10:21:01,405 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20220302-20261101
+2026-11-30 10:21:01,406 - freqtrade.configuration.configuration - INFO - Targeted Trade amount: 10
+2026-11-30 10:21:01,407 - freqtrade.configuration.configuration - INFO - Minimum Trade amount: 5
+2026-11-30 10:21:01,408 - freqtrade.configuration.configuration - INFO - Path to store lookahead-analysis-results: build/freqtrade-study/lookahead.csv
+2026-11-30 10:21:01,411 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-11-30 10:21:01,428 - freqtrade.exchange.check_exchange - INFO - Exchange "binance" is officially supported by the Freqtrade development team.
+2026-11-30 10:21:01,430 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-11-30 10:21:01,430 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-11-30 10:21:01,434 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Forced order_types to market orders.
+2026-11-30 10:21:01,434 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Forced max_open_trades to -1 (same amount as there are pairs)
+2026-11-30 10:21:01,435 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Dry run wallet was not set to 1 billion, pushing it up there just to avoid false positives
+2026-11-30 10:21:01,435 - freqtrade.optimize.analysis.lookahead_helpers - INFO - fixing stake_amount to 10k
+2026-11-30 10:21:01,479 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Bias test of ResearchMA.py started.
+2026-11-30 10:21:01,483 - freqtrade.exchange.exchange - INFO - Instance is running with dry_run enabled
+2026-11-30 10:21:01,484 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.94
+2026-11-30 10:21:01,485 - freqtrade.exchange.exchange - INFO - Applying additional ccxt config: {'timeout': 20000, 'options': {'fetchMarkets': {'types': ['spot']}}, 'urls': {'api': {'public': 
+'https://data-api.binance.vision/api/v3'}}}
+2026-11-30 10:21:01,492 - freqtrade.exchange.exchange - INFO - Applying additional ccxt config: {'timeout': 20000, 'options': {'fetchMarkets': {'types': ['spot']}}, 'urls': {'api': {'public': 
+'https://data-api.binance.vision/api/v3'}}}
+2026-11-30 10:21:01,502 - freqtrade.exchange.exchange - INFO - Using Exchange "Binance"
+2026-11-30 10:21:09,953 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange class 'Binance' ...
+2026-11-30 10:21:09,958 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy ResearchMA60 from 'D:\Desktop\hkust_sem1\5017\crypto_project\competitors\freqtrade\ResearchMA.py'...
+2026-11-30 10:21:09,959 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2026-11-30 10:21:09,960 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 1d.
+2026-11-30 10:21:09,961 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'market', 'exit': 'market', 'stoploss': 'market', 
+'stoploss_on_exchange': False}.
+2026-11-30 10:21:09,962 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2026-11-30 10:21:09,964 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 10000.
+2026-11-30 10:21:09,966 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-11-30 10:21:09,967 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: -1.
+2026-11-30 10:21:09,967 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {}
+2026-11-30 10:21:09,968 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 1d
+2026-11-30 10:21:09,969 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.99
+2026-11-30 10:21:09,969 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-11-30 10:21:09,970 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.0
+2026-11-30 10:21:09,970 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-11-30 10:21:09,971 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: False
+2026-11-30 10:21:09,971 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-11-30 10:21:09,972 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'market', 'exit': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False}
+2026-11-30 10:21:09,972 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-11-30 10:21:09,973 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2026-11-30 10:21:09,973 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 10000
+2026-11-30 10:21:09,974 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 60
+2026-11-30 10:21:09,975 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-11-30 10:21:09,975 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2026-11-30 10:21:09,976 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False
+2026-11-30 10:21:09,976 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: False
+2026-11-30 10:21:09,977 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-11-30 10:21:09,977 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-11-30 10:21:09,978 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-11-30 10:21:09,979 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2026-11-30 10:21:09,980 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2026-11-30 10:21:09,981 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: -1
+2026-11-30 10:21:09,982 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-11-30 10:21:10,003 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from 
+'D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\freqtrade\plugins\pairlist\StaticPairList.py'...
+2026-11-30 10:21:10,014 - freqtrade.optimize.backtesting - INFO - Using fee 0.1000% from config.
+2026-11-30 10:21:10,088 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-10-31 00:00:00
+2026-11-30 10:21:10,117 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data ends at 2026-10-31 00:00:00
+2026-11-30 10:21:10,147 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2026-10-31 00:00:00 (1764 days).
+2026-11-30 10:21:10,682 - freqtrade.loggers.set_log_levels - INFO - Reducing verbosity for bias tester.
+2026-11-30 10:21:10,683 - freqtrade.optimize.analysis.lookahead - INFO - Found 84 trades, calculating 10 trades.
+2026-11-30 10:21:10,749 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-03-04 00:00:00 (62 days).
+2026-11-30 10:21:10,860 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-03-06 00:00:00 (64 days).
+2026-11-30 10:21:10,997 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-03-11 00:00:00 (69 days).
+2026-11-30 10:21:11,106 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-03-12 00:00:00 (70 days).
+2026-11-30 10:21:11,235 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-03-18 00:00:00 (76 days).
+2026-11-30 10:21:11,351 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-04-13 00:00:00 (102 days).
+2026-11-30 10:21:11,492 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-03-19 00:00:00 (77 days).
+2026-11-30 10:21:11,607 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-04-24 00:00:00 (113 days).
+2026-11-30 10:21:11,748 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-04-27 00:00:00 (116 days).
+2026-11-30 10:21:11,856 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-04-28 00:00:00 (117 days).
+2026-11-30 10:21:12,002 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-07-30 00:00:00 (210 days).
+2026-11-30 10:21:12,118 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-08-21 00:00:00 (232 days).
+2026-11-30 10:21:12,268 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-07-20 00:00:00 (200 days).
+2026-11-30 10:21:12,385 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-08-28 00:00:00 (239 days).
+2026-11-30 10:21:12,546 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-08-31 00:00:00 (242 days).
+2026-11-30 10:21:12,703 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-09-01 00:00:00 (243 days).
+2026-11-30 10:21:12,861 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-09-02 00:00:00 (244 days).
+2026-11-30 10:21:12,994 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-09-05 00:00:00 (247 days).
+2026-11-30 10:21:13,150 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-09-06 00:00:00 (248 days).
+2026-11-30 10:21:13,278 - freqtrade.optimize.backtesting - INFO - Loading data from 2022-01-01 00:00:00 up to 2022-09-08 00:00:00 (250 days).
+2026-11-30 10:21:13,377 - freqtrade.optimize.analysis.lookahead - INFO - Found targeted trade amount = 10 signals.
+2026-11-30 10:21:13,378 - freqtrade.loggers.set_log_levels - INFO - Restoring log verbosity.
+2026-11-30 10:21:13,379 - freqtrade.optimize.analysis.lookahead - INFO - ResearchMA60: no bias detected
+2026-11-30 10:21:13,380 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Checking look ahead bias via backtests of ResearchMA.py took 12 seconds.
+Analyzing trades -------------------------------------------------------------------------------------------------------------------------------------------------------- 10/10 100% • 0:00:02 • 0:00:00
+                                                     Lookahead Analysis                                                     
+┌───────────────┬──────────────┬──────────┬───────────────┬──────────────────────┬─────────────────────┬───────────────────┐
+│      filename │     strategy │ has_bias │ total_signals │ biased_entry_signals │ biased_exit_signals │ biased_indicators │
+├───────────────┼──────────────┼──────────┼───────────────┼──────────────────────┼─────────────────────┼───────────────────┤
+│ ResearchMA.py │ ResearchMA60 │       No │            10 │                    0 │                   0 │                   │
+└───────────────┴──────────────┴──────────┴───────────────┴──────────────────────┴─────────────────────┴───────────────────┘
+2026-11-30 10:21:13,412 - freqtrade - ERROR - Fatal exception!
+Traceback (most recent call last):
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\internals\blocks.py", line 1179, in setitem
+    casted = np_can_hold_element(values.dtype, value)
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\dtypes\cast.py", line 1830, in np_can_hold_element
+    raise LossySetitemError
+pandas.errors.LossySetitemError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\freqtrade\main.py", line 52, in main
+    return_code = args["func"](args)
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\freqtrade\commands\optimize_commands.py", line 187, in start_lookahead_analysis
+    LookaheadAnalysisSubFunctions.start(config)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\freqtrade\optimize\analysis\lookahead_helpers.py", line 289, in start
+    LookaheadAnalysisSubFunctions.export_to_csv(config, lookaheadAnalysis_instances)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\freqtrade\optimize\analysis\lookahead_helpers.py", line 133, in export_to_csv
+    csv_df = add_or_update_row(csv_df, new_row_data)
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\freqtrade\optimize\analysis\lookahead_helpers.py", line 90, in add_or_update_row
+    df.loc[
+    ~~~~~~^
+        (df["filename"] == row_data["filename"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        & (df["strategy"] == row_data["strategy"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ] = pd_series
+    ^
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\indexing.py", line 1010, in __setitem__
+    iloc._setitem_with_indexer(indexer, value, self.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\indexing.py", line 2651, in _setitem_with_indexer
+    self._setitem_with_indexer_split_path(indexer, value, name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\indexing.py", line 2686, in _setitem_with_indexer_split_path
+    self._setitem_with_indexer_frame_value(indexer, value, name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\indexing.py", line 2834, in _setitem_with_indexer_frame_value
+    self._setitem_single_column(loc, val, pi)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\indexing.py", line 2898, in _setitem_single_column
+    self.obj._mgr.column_setitem(loc, plane_indexer, value)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\internals\managers.py", line 1568, in column_setitem
+    new_mgr = col_mgr.setitem((idx,), value)
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\internals\managers.py", line 625, in setitem
+    return self.apply("setitem", indexer=indexer, value=value)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\internals\managers.py", line 456, in apply
+    applied = getattr(b, f)(**kwargs)
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\internals\blocks.py", line 1182, in setitem
+    nb = self.coerce_to_target_dtype(value, raise_on_upcast=True)
+  File "D:\Desktop\hkust_sem1\5017\crypto_project\build\freqtrade-env\Lib\site-packages\pandas\core\internals\blocks.py", line 484, in coerce_to_target_dtype
+    raise TypeError(f"Invalid value '{other}' for dtype '{self.values.dtype}'")
+TypeError: Invalid value '<ArrowStringArray>
+['']
+Length: 1, dtype: str' for dtype 'float64'

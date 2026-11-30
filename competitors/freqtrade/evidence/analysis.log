@@ -1,0 +1,30 @@
+2026-11-30 10:20:44,366 - freqtrade - INFO - freqtrade 2026.10
+2026-11-30 10:20:45,047 - numexpr.utils - INFO - NumExpr defaulting to 16 threads.
+2026-11-30 10:20:47,755 - freqtrade.configuration.load_config - INFO - Using config: build/freqtrade-study/config.json ...
+2026-11-30 10:20:47,758 - freqtrade.configuration.configuration - INFO - Parameter --no-color detected ...
+2026-11-30 10:20:47,761 - freqtrade.loggers - INFO - Logfile configured
+2026-11-30 10:20:47,762 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-11-30 10:20:47,764 - freqtrade.configuration.configuration - INFO - Using user-data directory: build\freqtrade-study ...
+2026-11-30 10:20:47,765 - freqtrade.configuration.configuration - INFO - Using data directory: build\freqtrade-study\data\binance ...
+2026-11-30 10:20:47,766 - freqtrade.configuration.configuration - INFO - Analysis reason groups: ['0', '2', '4']
+2026-11-30 10:20:47,766 - freqtrade.configuration.configuration - INFO - Analysis enter tag list: ['all']
+2026-11-30 10:20:47,767 - freqtrade.configuration.configuration - INFO - Analysis exit tag list: ['all']
+2026-11-30 10:20:47,767 - freqtrade.configuration.configuration - INFO - Analysis indicator list: ['ma', 'close', 'volume']
+2026-11-30 10:20:47,768 - freqtrade.configuration.configuration - INFO - Store analysis tables to CSV: True
+2026-11-30 10:20:47,769 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-11-30 10:20:47,783 - freqtrade.exchange.check_exchange - INFO - Exchange "binance" is officially supported by the Freqtrade development team.
+2026-11-30 10:20:47,785 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-11-30 10:20:47,785 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-11-30 10:20:47,789 - freqtrade.commands.analyze_commands - INFO - Starting freqtrade in analysis mode
+2026-11-30 10:20:47,801 - freqtrade.data.btanalysis.bt_fileutils - INFO - Loading backtest result from build\freqtrade-study\backtest_results\backtest-result-2026-11-30_02-20-42.zip
+2026-11-30 10:20:47,843 - freqtrade.data.btanalysis.bt_fileutils - INFO - Loading backtest result from build\freqtrade-study\backtest_results\backtest-result-2026-11-30_02-20-42.zip
+2026-11-30 10:20:47,994 - freqtrade.data.btanalysis.bt_fileutils - INFO - Loaded signals candles from zip: 
+build\freqtrade-study\backtest_results\backtest-result-2026-11-30_02-20-42.zip:backtest-result-2026-11-30_02-20-42_signals.pkl
+2026-11-30 10:20:48,000 - freqtrade.data.btanalysis.bt_fileutils - INFO - Loaded exited candles from zip: 
+build\freqtrade-study\backtest_results\backtest-result-2026-11-30_02-20-42.zip:backtest-result-2026-11-30_02-20-42_exited.pkl
+2026-11-30 10:20:48,001 - freqtrade.data.entryexitanalysis - INFO - Processing ResearchMA60 : 2 pairs
+2026-11-30 10:20:48,233 - freqtrade.data.entryexitanalysis - INFO - Processing ResearchMA60 : 2 pairs
+Saved Group 0: to build\freqtrade-study\backtest_results\group_0.csv
+Saved Group 2: to build\freqtrade-study\backtest_results\group_2.csv
+Saved Group 4: to build\freqtrade-study\backtest_results\group_4.csv
+Saved Indicators: to build\freqtrade-study\backtest_results\indicators.csv
