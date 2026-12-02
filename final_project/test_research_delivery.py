@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -93,5 +94,38 @@ class DeliveryTests(unittest.TestCase):
     def test_invalid_delivery_identifier(self):
         for value in ['../secret','delivery-123','C:/x']:
             with self.assertRaises(ValueError):d.valid_id(value)
+
+class SourceCaptureTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.repo=Path(self.temp.name)/'argo';self.repo.mkdir()
+        self.destination=Path(self.temp.name)/'snapshot'
+        subprocess.run(['git','init','--quiet',str(self.repo)],check=True)
+        (self.repo/'cmd').mkdir()
+        (self.repo/'cmd/main.go').write_bytes(b'package main\r\n')
+        (self.repo/'go.mod').write_bytes(b'module example\n')
+        subprocess.run(['git','add','--','cmd/main.go','go.mod'],cwd=self.repo,check=True)
+        (self.repo/'extra.go').write_bytes(b'package extra\n')
+        (self.repo/'personal.txt').write_text('not a build source')
+
+    def test_snapshot_copies_actual_bytes_and_keeps_source_inventory(self):
+        before=d.capture_sources(self.repo)
+        captured=d.capture_sources(self.repo,self.destination)
+        self.assertEqual(captured,before)
+        self.assertEqual({x['path'] for x in captured},{'cmd/main.go','go.mod','extra.go'})
+        for entry in captured:
+            copied=self.destination/entry['path']
+            self.assertEqual(copied.read_bytes(),(self.repo/entry['path']).read_bytes())
+            self.assertEqual(sha(copied),entry['sha256'])
+        self.assertFalse((self.destination/'personal.txt').exists())
+        self.assertEqual(d.capture_sources(self.repo),before)
+
+    def test_changed_copy_is_rejected(self):
+        copy=shutil.copyfile
+        def corrupt(source,target):
+            copy(source,target);Path(target).write_bytes(b'changed')
+        with patch.object(d.shutil,'copyfile',side_effect=corrupt):
+            with self.assertRaisesRegex(ValueError,'Source changed during copy'):
+                d.capture_sources(self.repo,self.destination)
 
 if __name__=='__main__':unittest.main()

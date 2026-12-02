@@ -1,0 +1,63 @@
+{
+  "runs": [
+    {
+      "run_id": "run-6528ba5e31f248c9b2bac2aa30ffe261",
+      "native_run_id": "dbf2a717-05b8-4cd6-b9af-3cf7c53f065e",
+      "strategy": {
+        "metadata": {
+          "id": "com.argo-trading.examples.search",
+          "name": "Search",
+          "version": "v1.24.0"
+        },
+        "name": "Search",
+        "parameters": {
+          "kind": "williams",
+          "overbought": -20,
+          "oversold": -80,
+          "period": 14
+        },
+        "type": "williams"
+      },
+      "imported_at": "2026-12-02T12:09:33.860955+00:00",
+      "snapshot_integrity": "match"
+    },
+    {
+      "run_id": "run-963eb6dd82a14b26851a3adad6d06bed",
+      "native_run_id": "6dbb763e-50c0-4e98-a3e0-651a97c5bb96",
+      "strategy": {
+        "metadata": {
+          "id": "com.argo-trading.examples.search",
+          "name": "Search",
+          "version": "v1.24.0"
+        },
+        "name": "Search",
+        "parameters": {
+          "kind": "ma",
+          "period": 60
+        },
+        "type": "ma"
+      },
+      "imported_at": "2026-12-02T12:09:30.286892+00:00",
+      "snapshot_integrity": "match"
+    },
+    {
+      "run_id": "run-d012c651b1b14bcb8f3df818eefbec41",
+      "native_run_id": "33dc2f86-4cda-49fc-ab97-cc3bca52f74d",
+      "strategy": {
+        "metadata": {
+          "id": "com.argo-trading.examples.search",
+          "name": "Search",
+          "version": "v1.24.0"
+        },
+        "name": "Search",
+        "parameters": {
+          "kind": "ema",
+          "period": 20
+        },
+        "type": "ema"
+      },
+      "imported_at": "2026-12-02T12:09:32.168412+00:00",
+      "snapshot_integrity": "match"
+    }
+  ]
+}

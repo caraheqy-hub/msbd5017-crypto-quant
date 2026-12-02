@@ -96,7 +96,7 @@ def capture_sources(argo,destination=None):
         if source.is_symlink():raise ValueError('Source links not supported')
         digest=sha(source);result.append(dict(path=rel,sha256=digest))
         if destination:
-            target=staging/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
+            target=destination/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
             if sha(target)!=digest:raise ValueError('Source changed during copy')
     return result
 

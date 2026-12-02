@@ -1,0 +1,85 @@
+[
+  {
+    "example": "ma60",
+    "run_id": "run-963eb6dd82a14b26851a3adad6d06bed",
+    "native_run_id": "6dbb763e-50c0-4e98-a3e0-651a97c5bb96",
+    "strategy": {
+      "metadata": {
+        "id": "com.argo-trading.examples.search",
+        "version": "v1.24.0",
+        "name": "Search"
+      },
+      "name": "Search",
+      "type": "ma",
+      "parameters": {
+        "kind": "ma",
+        "period": 60
+      }
+    },
+    "trade_rows": 168,
+    "source_identity": {
+      "source_identity": "unverified",
+      "build_identity": "unknown",
+      "runtime_input_identity": "unverified",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication"
+    },
+    "snapshot_integrity": "match",
+    "isolated_input_directory": "build/step5a/single-run-inputs/ma60"
+  },
+  {
+    "example": "ema20",
+    "run_id": "run-d012c651b1b14bcb8f3df818eefbec41",
+    "native_run_id": "33dc2f86-4cda-49fc-ab97-cc3bca52f74d",
+    "strategy": {
+      "metadata": {
+        "id": "com.argo-trading.examples.search",
+        "version": "v1.24.0",
+        "name": "Search"
+      },
+      "name": "Search",
+      "type": "ema",
+      "parameters": {
+        "kind": "ema",
+        "period": 20
+      }
+    },
+    "trade_rows": 390,
+    "source_identity": {
+      "source_identity": "unverified",
+      "build_identity": "unknown",
+      "runtime_input_identity": "unverified",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication"
+    },
+    "snapshot_integrity": "match",
+    "isolated_input_directory": "build/step5a/single-run-inputs/ema20"
+  },
+  {
+    "example": "williams14",
+    "run_id": "run-6528ba5e31f248c9b2bac2aa30ffe261",
+    "native_run_id": "dbf2a717-05b8-4cd6-b9af-3cf7c53f065e",
+    "strategy": {
+      "metadata": {
+        "id": "com.argo-trading.examples.search",
+        "version": "v1.24.0",
+        "name": "Search"
+      },
+      "name": "Search",
+      "type": "williams",
+      "parameters": {
+        "kind": "williams",
+        "period": 14,
+        "overbought": -20,
+        "oversold": -80
+      }
+    },
+    "trade_rows": 172,
+    "source_identity": {
+      "source_identity": "unverified",
+      "build_identity": "unknown",
+      "runtime_input_identity": "unverified",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication"
+    },
+    "snapshot_integrity": "match",
+    "isolated_input_directory": "build/step5a/single-run-inputs/williams14"
+  }
+]

@@ -1,0 +1,2291 @@
+{
+  "schema_version": "group27.imported-run.v1",
+  "run_id": "run-6528ba5e31f248c9b2bac2aa30ffe261",
+  "native_run_id": "dbf2a717-05b8-4cd6-b9af-3cf7c53f065e",
+  "imported_at": "2026-12-02T12:09:33.860955+00:00",
+  "original_results_directory": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\step5a\\single-run-inputs\\williams14",
+  "execution_timestamps": [
+    "2026-12-02T19:44:14.529753+08:00",
+    "2026-12-02T19:44:14.548123+08:00"
+  ],
+  "strategy": {
+    "metadata": {
+      "id": "com.argo-trading.examples.search",
+      "version": "v1.24.0",
+      "name": "Search"
+    },
+    "name": "Search",
+    "type": "williams",
+    "parameters": {
+      "kind": "williams",
+      "period": 14,
+      "overbought": -20,
+      "oversold": -80
+    }
+  },
+  "execution_config": {
+    "initial_capital": 10000,
+    "broker": "binance",
+    "decimal_precision": 2,
+    "market_data_cache_size": 1000,
+    "portfolio_calculation": "average_cost",
+    "risk_free_rate": 0,
+    "sharpe_annualization_factor": 365,
+    "next_bar_execution": true
+  },
+  "initial_balance": 10000,
+  "portfolio_calculation": "average_cost",
+  "statistics": [
+    {
+      "id": "dbf2a717-05b8-4cd6-b9af-3cf7c53f065e",
+      "timestamp": "2026-12-02T19:44:14.529753+08:00",
+      "symbol": "BTCUSDT",
+      "trade_result": {
+        "number_of_trades": 89,
+        "number_of_trading_pairs": 44,
+        "number_of_winning_trades": 35,
+        "number_of_losing_trades": 9,
+        "win_rate": 0.7954545454545454,
+        "max_drawdown": 1975.485772,
+        "sharpe_ratio": 2.6391106643408366
+      },
+      "total_fees": 501.9545347,
+      "trade_holding_time": {
+        "min": 432000,
+        "max": 5011200,
+        "avg": 1582080,
+        "median": 1209600,
+        "percentiles": {
+          "p25": 777600,
+          "p50": 1209600.0,
+          "p75": 1814400.0,
+          "p90": 3231360.000000001,
+          "p95": 4371839.999999999,
+          "p99": 4859136.000000001
+        }
+      },
+      "trade_pnl": {
+        "realized_pnl": 2297.736936063066,
+        "unrealized_pnl": 1520.0058292368365,
+        "total_pnl": 3817.742765299902,
+        "maximum_loss": -1975.485772,
+        "maximum_profit": 871.047199,
+        "median_pnl": 249.44895815,
+        "percentiles": {
+          "p25": 66.125226875,
+          "p50": 249.44895815,
+          "p75": 389.102025925,
+          "p90": 564.52508322,
+          "p95": 628.5289597,
+          "p99": 793.213920637
+        },
+        "total_investment": 250756.9692,
+        "pnl_percentage": 0.015224872024413917
+      },
+      "buy_and_hold_pnl": 4936.4052,
+      "trades_file_path": "raw\\williams14\\20261202_194411\\williams14\\btc_eth_daily\\state.db\\trades.parquet",
+      "orders_file_path": "raw\\williams14\\20261202_194411\\williams14\\btc_eth_daily\\state.db\\orders.parquet",
+      "marks_file_path": "raw\\williams14\\20261202_194411\\williams14\\btc_eth_daily\\marks.parquet",
+      "logs_file_path": "raw\\williams14\\20261202_194411\\williams14\\btc_eth_daily\\logs.parquet",
+      "strategy": {
+        "id": "com.argo-trading.examples.search",
+        "version": "v1.24.0",
+        "name": "Search"
+      },
+      "strategy_path": "",
+      "data_path": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\research-runs\\delivery-c75c0ecf43914050b6d0d0ebf459265f\\delivery\\final_project\\input\\btc_eth_daily.parquet",
+      "initial_balance": 10000,
+      "final_balance": 13817.742765299903,
+      "portfolio_calculation": "average_cost",
+      "monthly_trades": [
+        {
+          "month": "2022-01",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-02",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-03",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 2,
+          "number_of_winning_trades": 2,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-04",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-05",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2022-06",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-07",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 2,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2022-08",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-09",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-10",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 2,
+          "number_of_winning_trades": 2,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-11",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-12",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-01",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-02",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-03",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-04",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-05",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 2,
+          "number_of_winning_trades": 2,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-06",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-07",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-09",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2023-10",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-01",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-03",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-04",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-05",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-06",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-07",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2024-08",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2024-09",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-10",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-12",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-01",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 2,
+          "number_of_winning_trades": 2,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-02",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-03",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2025-04",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-05",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-06",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 2,
+          "number_of_winning_trades": 2,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-08",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-09",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-10",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 2,
+          "number_of_winning_trades": 2,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-11",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-12",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2026-01",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2026-03",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2026-04",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2026-05",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2026-07",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2026-08",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2026-09",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2026-10",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        }
+      ],
+      "monthly_balance": [
+        {
+          "month": "2022-01",
+          "starting_balance": 10000,
+          "ending_balance": 10000,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2022-02",
+          "starting_balance": 10000,
+          "ending_balance": 10605.8047588,
+          "change": 605.8047588000009,
+          "realized_pnl": 605.8047588
+        },
+        {
+          "month": "2022-03",
+          "starting_balance": 10605.8047588,
+          "ending_balance": 11220.1142291,
+          "change": 614.3094702999988,
+          "realized_pnl": 614.3094702999999
+        },
+        {
+          "month": "2022-04",
+          "starting_balance": 11220.1142291,
+          "ending_balance": 11220.1142291,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2022-05",
+          "starting_balance": 11220.1142291,
+          "ending_balance": 9953.8883121,
+          "change": -1266.2259169999998,
+          "realized_pnl": -1266.225917
+        },
+        {
+          "month": "2022-06",
+          "starting_balance": 9953.8883121,
+          "ending_balance": 9953.8883121,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2022-07",
+          "starting_balance": 9953.8883121,
+          "ending_balance": 9722.2497699,
+          "change": -231.6385422000003,
+          "realized_pnl": -231.63854219999996
+        },
+        {
+          "month": "2022-08",
+          "starting_balance": 9722.2497699,
+          "ending_balance": 9722.2497699,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2022-09",
+          "starting_balance": 9722.2497699,
+          "ending_balance": 9814.406228,
+          "change": 92.15645810000024,
+          "realized_pnl": 92.1564581
+        },
+        {
+          "month": "2022-10",
+          "starting_balance": 9814.406228,
+          "ending_balance": 10091.484278,
+          "change": 277.0780500000001,
+          "realized_pnl": 277.07804999999996
+        },
+        {
+          "month": "2022-11",
+          "starting_balance": 10091.484278,
+          "ending_balance": 10091.484278,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2022-12",
+          "starting_balance": 10091.484278,
+          "ending_balance": 10393.924725500001,
+          "change": 302.440447500001,
+          "realized_pnl": 302.4404475
+        },
+        {
+          "month": "2023-01",
+          "starting_balance": 10393.924725500001,
+          "ending_balance": 10470.9363368,
+          "change": 77.01161129999855,
+          "realized_pnl": 77.0116113
+        },
+        {
+          "month": "2023-02",
+          "starting_balance": 10470.9363368,
+          "ending_balance": 10991.5093898,
+          "change": 520.5730530000001,
+          "realized_pnl": 520.573053
+        },
+        {
+          "month": "2023-03",
+          "starting_balance": 10991.5093898,
+          "ending_balance": 11385.1459695,
+          "change": 393.63657969999986,
+          "realized_pnl": 393.6365797
+        },
+        {
+          "month": "2023-04",
+          "starting_balance": 11385.1459695,
+          "ending_balance": 11385.1459695,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2023-05",
+          "starting_balance": 11385.1459695,
+          "ending_balance": 11682.03935,
+          "change": 296.8933804999997,
+          "realized_pnl": 296.89338050000003
+        },
+        {
+          "month": "2023-06",
+          "starting_balance": 11682.03935,
+          "ending_balance": 12237.707386,
+          "change": 555.6680360000009,
+          "realized_pnl": 555.668036
+        },
+        {
+          "month": "2023-07",
+          "starting_balance": 12237.707386,
+          "ending_balance": 12537.199456,
+          "change": 299.49207000000024,
+          "realized_pnl": 299.49207
+        },
+        {
+          "month": "2023-09",
+          "starting_balance": 12537.199456,
+          "ending_balance": 11824.7131633,
+          "change": -712.4862926999995,
+          "realized_pnl": -712.4862927
+        },
+        {
+          "month": "2023-10",
+          "starting_balance": 11824.7131633,
+          "ending_balance": 12167.072121700001,
+          "change": 342.3589584000001,
+          "realized_pnl": 342.3589584
+        },
+        {
+          "month": "2024-01",
+          "starting_balance": 12167.072121700001,
+          "ending_balance": 12375.0176133,
+          "change": 207.9454915999995,
+          "realized_pnl": 207.9454916
+        },
+        {
+          "month": "2024-03",
+          "starting_balance": 12375.0176133,
+          "ending_balance": 13246.064812300001,
+          "change": 871.0471990000005,
+          "realized_pnl": 871.047199
+        },
+        {
+          "month": "2024-04",
+          "starting_balance": 13246.064812300001,
+          "ending_balance": 13246.064812300001,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2024-05",
+          "starting_balance": 13246.064812300001,
+          "ending_balance": 13534.163578900001,
+          "change": 288.0987666000001,
+          "realized_pnl": 288.0987666
+        },
+        {
+          "month": "2024-06",
+          "starting_balance": 13534.163578900001,
+          "ending_balance": 13534.163578900001,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2024-07",
+          "starting_balance": 13534.163578900001,
+          "ending_balance": 13403.336754700002,
+          "change": -130.82682419999946,
+          "realized_pnl": -130.8268242
+        },
+        {
+          "month": "2024-08",
+          "starting_balance": 13403.336754700002,
+          "ending_balance": 13342.8913866,
+          "change": -60.44536810000136,
+          "realized_pnl": -60.4453681
+        },
+        {
+          "month": "2024-09",
+          "starting_balance": 13342.8913866,
+          "ending_balance": 13430.697848,
+          "change": 87.80646139999953,
+          "realized_pnl": 87.8064614
+        },
+        {
+          "month": "2024-10",
+          "starting_balance": 13430.697848,
+          "ending_balance": 14120.737422900002,
+          "change": 690.0395749000018,
+          "realized_pnl": 690.0395749
+        },
+        {
+          "month": "2024-12",
+          "starting_balance": 14120.737422900002,
+          "ending_balance": 14120.737422900002,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2025-01",
+          "starting_balance": 14120.737422900002,
+          "ending_balance": 14657.516936400001,
+          "change": 536.7795134999997,
+          "realized_pnl": 536.7795135
+        },
+        {
+          "month": "2025-02",
+          "starting_balance": 14657.516936400001,
+          "ending_balance": 14657.516936400001,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2025-03",
+          "starting_balance": 14657.516936400001,
+          "ending_balance": 14067.4232819,
+          "change": -590.0936545000004,
+          "realized_pnl": -590.0936545
+        },
+        {
+          "month": "2025-04",
+          "starting_balance": 14067.4232819,
+          "ending_balance": 14259.284701400002,
+          "change": 191.86141950000092,
+          "realized_pnl": 191.8614195
+        },
+        {
+          "month": "2025-05",
+          "starting_balance": 14259.284701400002,
+          "ending_balance": 14259.284701400002,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2025-06",
+          "starting_balance": 14259.284701400002,
+          "ending_balance": 14951.953807200001,
+          "change": 692.6691057999997,
+          "realized_pnl": 692.6691058
+        },
+        {
+          "month": "2025-08",
+          "starting_balance": 14951.953807200001,
+          "ending_balance": 15182.613723400002,
+          "change": 230.65991620000023,
+          "realized_pnl": 230.6599162
+        },
+        {
+          "month": "2025-09",
+          "starting_balance": 15182.613723400002,
+          "ending_balance": 15242.828916900002,
+          "change": 60.21519350000017,
+          "realized_pnl": 60.2151935
+        },
+        {
+          "month": "2025-10",
+          "starting_balance": 15242.828916900002,
+          "ending_balance": 16384.6157265,
+          "change": 1141.7868095999984,
+          "realized_pnl": 1141.7868096
+        },
+        {
+          "month": "2025-11",
+          "starting_balance": 16384.6157265,
+          "ending_balance": 16384.6157265,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2025-12",
+          "starting_balance": 16384.6157265,
+          "ending_balance": 14989.342942800002,
+          "change": -1395.2727836999984,
+          "realized_pnl": -1395.2727837
+        },
+        {
+          "month": "2026-01",
+          "starting_balance": 14989.342942800002,
+          "ending_balance": 15351.041234700002,
+          "change": 361.6982919000002,
+          "realized_pnl": 361.6982919
+        },
+        {
+          "month": "2026-03",
+          "starting_balance": 15351.041234700002,
+          "ending_balance": 13375.555462700002,
+          "change": -1975.485772,
+          "realized_pnl": -1975.485772
+        },
+        {
+          "month": "2026-04",
+          "starting_balance": 13375.555462700002,
+          "ending_balance": 13671.872009700002,
+          "change": 296.31654700000036,
+          "realized_pnl": 296.316547
+        },
+        {
+          "month": "2026-05",
+          "starting_balance": 13671.872009700002,
+          "ending_balance": 13671.872009700002,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2026-07",
+          "starting_balance": 13671.872009700002,
+          "ending_balance": 12959.506460700002,
+          "change": -712.3655490000001,
+          "realized_pnl": -712.365549
+        },
+        {
+          "month": "2026-08",
+          "starting_balance": 12959.506460700002,
+          "ending_balance": 13527.827421300002,
+          "change": 568.3209606,
+          "realized_pnl": 568.3209606
+        },
+        {
+          "month": "2026-09",
+          "starting_balance": 13527.827421300002,
+          "ending_balance": 13902.018388200002,
+          "change": 374.1909668999997,
+          "realized_pnl": 374.1909669
+        },
+        {
+          "month": "2026-10",
+          "starting_balance": 13902.018388200002,
+          "ending_balance": 13950.353969800002,
+          "change": 48.335581600000296,
+          "realized_pnl": 48.3355816
+        }
+      ],
+      "monthly_holding_time": [
+        {
+          "month": "2022-02",
+          "min": 1209600,
+          "max": 1209600,
+          "avg": 1209600,
+          "median": 1209600
+        },
+        {
+          "month": "2022-03",
+          "min": 432000,
+          "max": 864000,
+          "avg": 648000,
+          "median": 648000
+        },
+        {
+          "month": "2022-05",
+          "min": 4665600,
+          "max": 4665600,
+          "avg": 4665600,
+          "median": 4665600
+        },
+        {
+          "month": "2022-07",
+          "min": 518400,
+          "max": 2332800,
+          "avg": 1425600,
+          "median": 1425600
+        },
+        {
+          "month": "2022-09",
+          "min": 1814400,
+          "max": 1814400,
+          "avg": 1814400,
+          "median": 1814400
+        },
+        {
+          "month": "2022-10",
+          "min": 1123200,
+          "max": 1209600,
+          "avg": 1166400,
+          "median": 1166400
+        },
+        {
+          "month": "2022-12",
+          "min": 1814400,
+          "max": 1814400,
+          "avg": 1814400,
+          "median": 1814400
+        },
+        {
+          "month": "2023-01",
+          "min": 1814400,
+          "max": 1814400,
+          "avg": 1814400,
+          "median": 1814400
+        },
+        {
+          "month": "2023-02",
+          "min": 518400,
+          "max": 518400,
+          "avg": 518400,
+          "median": 518400
+        },
+        {
+          "month": "2023-03",
+          "min": 864000,
+          "max": 864000,
+          "avg": 864000,
+          "median": 864000
+        },
+        {
+          "month": "2023-05",
+          "min": 1296000,
+          "max": 1728000,
+          "avg": 1512000,
+          "median": 1512000
+        },
+        {
+          "month": "2023-06",
+          "min": 1296000,
+          "max": 1296000,
+          "avg": 1296000,
+          "median": 1296000
+        },
+        {
+          "month": "2023-07",
+          "min": 604800,
+          "max": 604800,
+          "avg": 604800,
+          "median": 604800
+        },
+        {
+          "month": "2023-09",
+          "min": 5011200,
+          "max": 5011200,
+          "avg": 5011200,
+          "median": 5011200
+        },
+        {
+          "month": "2023-10",
+          "min": 691200,
+          "max": 691200,
+          "avg": 691200,
+          "median": 691200
+        },
+        {
+          "month": "2024-01",
+          "min": 1296000,
+          "max": 1296000,
+          "avg": 1296000,
+          "median": 1296000
+        },
+        {
+          "month": "2024-03",
+          "min": 777600,
+          "max": 777600,
+          "avg": 777600,
+          "median": 777600
+        },
+        {
+          "month": "2024-05",
+          "min": 2419200,
+          "max": 2419200,
+          "avg": 2419200,
+          "median": 2419200
+        },
+        {
+          "month": "2024-07",
+          "min": 2764800,
+          "max": 2764800,
+          "avg": 2764800,
+          "median": 2764800
+        },
+        {
+          "month": "2024-08",
+          "min": 1641600,
+          "max": 1641600,
+          "avg": 1641600,
+          "median": 1641600
+        },
+        {
+          "month": "2024-09",
+          "min": 1209600,
+          "max": 1209600,
+          "avg": 1209600,
+          "median": 1209600
+        },
+        {
+          "month": "2024-10",
+          "min": 1036800,
+          "max": 1036800,
+          "avg": 1036800,
+          "median": 1036800
+        },
+        {
+          "month": "2025-01",
+          "min": 518400,
+          "max": 1209600,
+          "avg": 864000,
+          "median": 864000
+        },
+        {
+          "month": "2025-03",
+          "min": 4233600,
+          "max": 4233600,
+          "avg": 4233600,
+          "median": 4233600
+        },
+        {
+          "month": "2025-04",
+          "min": 1641600,
+          "max": 1641600,
+          "avg": 1641600,
+          "median": 1641600
+        },
+        {
+          "month": "2025-06",
+          "min": 432000,
+          "max": 864000,
+          "avg": 648000,
+          "median": 648000
+        },
+        {
+          "month": "2025-08",
+          "min": 864000,
+          "max": 864000,
+          "avg": 864000,
+          "median": 864000
+        },
+        {
+          "month": "2025-09",
+          "min": 1900800,
+          "max": 1900800,
+          "avg": 1900800,
+          "median": 1900800
+        },
+        {
+          "month": "2025-10",
+          "min": 691200,
+          "max": 777600,
+          "avg": 734400,
+          "median": 734400
+        },
+        {
+          "month": "2025-12",
+          "min": 2505600,
+          "max": 2505600,
+          "avg": 2505600,
+          "median": 2505600
+        },
+        {
+          "month": "2026-01",
+          "min": 1641600,
+          "max": 1641600,
+          "avg": 1641600,
+          "median": 1641600
+        },
+        {
+          "month": "2026-03",
+          "min": 3542400,
+          "max": 3542400,
+          "avg": 3542400,
+          "median": 3542400
+        },
+        {
+          "month": "2026-04",
+          "min": 1036800,
+          "max": 1036800,
+          "avg": 1036800,
+          "median": 1036800
+        },
+        {
+          "month": "2026-07",
+          "min": 4406400,
+          "max": 4406400,
+          "avg": 4406400,
+          "median": 4406400
+        },
+        {
+          "month": "2026-08",
+          "min": 1641600,
+          "max": 1641600,
+          "avg": 1641600,
+          "median": 1641600
+        },
+        {
+          "month": "2026-09",
+          "min": 691200,
+          "max": 691200,
+          "avg": 691200,
+          "median": 691200
+        },
+        {
+          "month": "2026-10",
+          "min": 1209600,
+          "max": 1209600,
+          "avg": 1209600,
+          "median": 1209600
+        }
+      ],
+      "backtest_config": {
+        "initial_capital": 10000,
+        "broker": "binance",
+        "decimal_precision": 2,
+        "market_data_cache_size": 1000,
+        "portfolio_calculation": "average_cost",
+        "risk_free_rate": 0,
+        "sharpe_annualization_factor": 365,
+        "next_bar_execution": true
+      },
+      "strategy_config": {
+        "kind": "williams",
+        "period": 14,
+        "overbought": -20,
+        "oversold": -80
+      }
+    },
+    {
+      "id": "dbf2a717-05b8-4cd6-b9af-3cf7c53f065e",
+      "timestamp": "2026-12-02T19:44:14.548123+08:00",
+      "symbol": "ETHUSDT",
+      "trade_result": {
+        "number_of_trades": 83,
+        "number_of_trading_pairs": 41,
+        "number_of_winning_trades": 28,
+        "number_of_losing_trades": 13,
+        "win_rate": 0.6829268292682927,
+        "max_drawdown": 2477.5314948,
+        "sharpe_ratio": 1.5523015738502746
+      },
+      "total_fees": 497.79920540000006,
+      "trade_holding_time": {
+        "min": 259200,
+        "max": 7603200,
+        "avg": 1830857,
+        "median": 1339200,
+        "percentiles": {
+          "p25": 972000,
+          "p50": 1339200.0,
+          "p75": 2116800.0,
+          "p90": 3663359.999999999,
+          "p95": 5045759.999999995,
+          "p99": 6823871.999999993
+        }
+      },
+      "trade_pnl": {
+        "realized_pnl": 1799.9814495983014,
+        "unrealized_pnl": -208.7666549983308,
+        "total_pnl": 1591.2147945999707,
+        "maximum_loss": -2477.5314948,
+        "maximum_profit": 1490.47646,
+        "median_pnl": 249.1272468,
+        "percentiles": {
+          "p25": -62.5895,
+          "p50": 249.1272468,
+          "p75": 579.0430816,
+          "p90": 969.2688412,
+          "p95": 1013.8671676,
+          "p99": 1410.1082482400002
+        },
+        "total_investment": 251080.6895,
+        "pnl_percentage": 0.006337463855817437
+      },
+      "buy_and_hold_pnl": -1111.2718000000002,
+      "trades_file_path": "raw\\williams14\\20261202_194411\\williams14\\btc_eth_daily\\state.db\\trades.parquet",
+      "orders_file_path": "raw\\williams14\\20261202_194411\\williams14\\btc_eth_daily\\state.db\\orders.parquet",
+      "marks_file_path": "raw\\williams14\\20261202_194411\\williams14\\btc_eth_daily\\marks.parquet",
+      "logs_file_path": "raw\\williams14\\20261202_194411\\williams14\\btc_eth_daily\\logs.parquet",
+      "strategy": {
+        "id": "com.argo-trading.examples.search",
+        "version": "v1.24.0",
+        "name": "Search"
+      },
+      "strategy_path": "",
+      "data_path": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\research-runs\\delivery-c75c0ecf43914050b6d0d0ebf459265f\\delivery\\final_project\\input\\btc_eth_daily.parquet",
+      "initial_balance": 10000,
+      "final_balance": 11591.214794599971,
+      "portfolio_calculation": "average_cost",
+      "monthly_trades": [
+        {
+          "month": "2022-01",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-02",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2022-03",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-04",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-07",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 2,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2022-08",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-09",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-10",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2022-11",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2022-12",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-01",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-02",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-03",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-04",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-05",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 2,
+          "number_of_winning_trades": 2,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-06",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-07",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2023-09",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2023-10",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-01",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-02",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-03",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-04",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 2,
+          "number_of_winning_trades": 2,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-05",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-06",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-07",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2024-08",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2024-09",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-10",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-11",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2024-12",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-01",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2025-02",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2025-03",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2025-04",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2025-06",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-07",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-08",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-09",
+          "number_of_trades": 3,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-10",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-11",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2025-12",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2026-01",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2026-03",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2026-04",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2026-07",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 1
+        },
+        {
+          "month": "2026-08",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2026-09",
+          "number_of_trades": 2,
+          "number_of_trading_pairs": 1,
+          "number_of_winning_trades": 1,
+          "number_of_losing_trades": 0
+        },
+        {
+          "month": "2026-10",
+          "number_of_trades": 1,
+          "number_of_trading_pairs": 0,
+          "number_of_winning_trades": 0,
+          "number_of_losing_trades": 0
+        }
+      ],
+      "monthly_balance": [
+        {
+          "month": "2022-01",
+          "starting_balance": 10000,
+          "ending_balance": 10000,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2022-02",
+          "starting_balance": 10000,
+          "ending_balance": 9981.3951597,
+          "change": -18.604840300000433,
+          "realized_pnl": -18.6048403
+        },
+        {
+          "month": "2022-03",
+          "starting_balance": 9981.3951597,
+          "ending_balance": 10027.5972906,
+          "change": 46.202130900001066,
+          "realized_pnl": 46.2021309
+        },
+        {
+          "month": "2022-04",
+          "starting_balance": 10027.5972906,
+          "ending_balance": 10027.5972906,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2022-07",
+          "starting_balance": 10027.5972906,
+          "ending_balance": 9248.7730759,
+          "change": -778.8242147000001,
+          "realized_pnl": -778.8242147
+        },
+        {
+          "month": "2022-08",
+          "starting_balance": 9248.7730759,
+          "ending_balance": 9248.7730759,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2022-09",
+          "starting_balance": 9248.7730759,
+          "ending_balance": 9513.5549759,
+          "change": 264.78189999999995,
+          "realized_pnl": 264.7819
+        },
+        {
+          "month": "2022-10",
+          "starting_balance": 9513.5549759,
+          "ending_balance": 9052.0647929,
+          "change": -461.4901829999999,
+          "realized_pnl": -461.490183
+        },
+        {
+          "month": "2022-11",
+          "starting_balance": 9052.0647929,
+          "ending_balance": 9052.0647929,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2022-12",
+          "starting_balance": 9052.0647929,
+          "ending_balance": 9758.2761742,
+          "change": 706.2113812999996,
+          "realized_pnl": 706.2113813
+        },
+        {
+          "month": "2023-01",
+          "starting_balance": 9758.2761742,
+          "ending_balance": 10101.0512899,
+          "change": 342.77511570000024,
+          "realized_pnl": 342.7751157
+        },
+        {
+          "month": "2023-02",
+          "starting_balance": 10101.0512899,
+          "ending_balance": 10488.944961,
+          "change": 387.89367109999876,
+          "realized_pnl": 387.8936711
+        },
+        {
+          "month": "2023-03",
+          "starting_balance": 10488.944961,
+          "ending_balance": 10820.4029529,
+          "change": 331.4579919000007,
+          "realized_pnl": 331.4579919
+        },
+        {
+          "month": "2023-04",
+          "starting_balance": 10820.4029529,
+          "ending_balance": 10820.4029529,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2023-05",
+          "starting_balance": 10820.4029529,
+          "ending_balance": 11250.861065699999,
+          "change": 430.45811279999907,
+          "realized_pnl": 430.4581128
+        },
+        {
+          "month": "2023-06",
+          "starting_balance": 11250.861065699999,
+          "ending_balance": 11499.9883125,
+          "change": 249.12724680000065,
+          "realized_pnl": 249.1272468
+        },
+        {
+          "month": "2023-07",
+          "starting_balance": 11499.9883125,
+          "ending_balance": 12015.9159081,
+          "change": 515.9275956000001,
+          "realized_pnl": 515.9275956
+        },
+        {
+          "month": "2023-09",
+          "starting_balance": 12015.9159081,
+          "ending_balance": 11564.3856046,
+          "change": -451.5303034999997,
+          "realized_pnl": -451.5303035
+        },
+        {
+          "month": "2023-10",
+          "starting_balance": 11564.3856046,
+          "ending_balance": 11738.1251479,
+          "change": 173.73954330000015,
+          "realized_pnl": 173.7395433
+        },
+        {
+          "month": "2024-01",
+          "starting_balance": 11738.1251479,
+          "ending_balance": 11738.1251479,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2024-02",
+          "starting_balance": 11738.1251479,
+          "ending_balance": 11821.9801087,
+          "change": 83.85496079999939,
+          "realized_pnl": 83.8549608
+        },
+        {
+          "month": "2024-03",
+          "starting_balance": 11821.9801087,
+          "ending_balance": 11821.9801087,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2024-04",
+          "starting_balance": 11821.9801087,
+          "ending_balance": 13370.292031500001,
+          "change": 1548.3119228000014,
+          "realized_pnl": 1548.3119228
+        },
+        {
+          "month": "2024-05",
+          "starting_balance": 13370.292031500001,
+          "ending_balance": 14860.768491499999,
+          "change": 1490.476459999998,
+          "realized_pnl": 1490.47646
+        },
+        {
+          "month": "2024-06",
+          "starting_balance": 14860.768491499999,
+          "ending_balance": 14860.768491499999,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2024-07",
+          "starting_balance": 14860.768491499999,
+          "ending_balance": 14810.9476407,
+          "change": -49.82085079999888,
+          "realized_pnl": -49.820850799999995
+        },
+        {
+          "month": "2024-08",
+          "starting_balance": 14810.9476407,
+          "ending_balance": 14172.8780867,
+          "change": -638.0695539999997,
+          "realized_pnl": -638.069554
+        },
+        {
+          "month": "2024-09",
+          "starting_balance": 14172.8780867,
+          "ending_balance": 14182.3419587,
+          "change": 9.463872000000265,
+          "realized_pnl": 9.463871999999999
+        },
+        {
+          "month": "2024-10",
+          "starting_balance": 14182.3419587,
+          "ending_balance": 15055.7074607,
+          "change": 873.3655019999987,
+          "realized_pnl": 873.365502
+        },
+        {
+          "month": "2024-11",
+          "starting_balance": 15055.7074607,
+          "ending_balance": 16030.296300400001,
+          "change": 974.5888397000017,
+          "realized_pnl": 974.5888397
+        },
+        {
+          "month": "2024-12",
+          "starting_balance": 16030.296300400001,
+          "ending_balance": 16030.296300400001,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2025-01",
+          "starting_balance": 16030.296300400001,
+          "ending_balance": 15967.7068004,
+          "change": -62.58950000000186,
+          "realized_pnl": -62.5895
+        },
+        {
+          "month": "2025-02",
+          "starting_balance": 15967.7068004,
+          "ending_balance": 14440.2951835,
+          "change": -1527.411616899999,
+          "realized_pnl": -1527.4116169
+        },
+        {
+          "month": "2025-03",
+          "starting_balance": 14440.2951835,
+          "ending_balance": 13330.5317947,
+          "change": -1109.7633888,
+          "realized_pnl": -1109.7633888
+        },
+        {
+          "month": "2025-04",
+          "starting_balance": 13330.5317947,
+          "ending_balance": 12736.0028167,
+          "change": -594.5289780000003,
+          "realized_pnl": -594.528978
+        },
+        {
+          "month": "2025-06",
+          "starting_balance": 12736.0028167,
+          "ending_balance": 13450.8900427,
+          "change": 714.8872260000007,
+          "realized_pnl": 714.887226
+        },
+        {
+          "month": "2025-07",
+          "starting_balance": 13450.8900427,
+          "ending_balance": 13989.7071517,
+          "change": 538.8171089999996,
+          "realized_pnl": 538.817109
+        },
+        {
+          "month": "2025-08",
+          "starting_balance": 13989.7071517,
+          "ending_balance": 14566.1283228,
+          "change": 576.4211710999989,
+          "realized_pnl": 576.4211711
+        },
+        {
+          "month": "2025-09",
+          "starting_balance": 14566.1283228,
+          "ending_balance": 14753.720063100001,
+          "change": 187.59174030000213,
+          "realized_pnl": 187.5917403
+        },
+        {
+          "month": "2025-10",
+          "starting_balance": 14753.720063100001,
+          "ending_balance": 15345.5939015,
+          "change": 591.8738383999989,
+          "realized_pnl": 591.8738384
+        },
+        {
+          "month": "2025-11",
+          "starting_balance": 15345.5939015,
+          "ending_balance": 15345.5939015,
+          "change": 0,
+          "realized_pnl": 0
+        },
+        {
+          "month": "2025-12",
+          "starting_balance": 15345.5939015,
+          "ending_balance": 14201.3174582,
+          "change": -1144.2764433000011,
+          "realized_pnl": -1144.2764433
+        },
+        {
+          "month": "2026-01",
+          "starting_balance": 14201.3174582,
+          "ending_balance": 14473.0524334,
+          "change": 271.7349752000009,
+          "realized_pnl": 271.7349752
+        },
+        {
+          "month": "2026-03",
+          "starting_balance": 14473.0524334,
+          "ending_balance": 11995.5209386,
+          "change": -2477.5314947999996,
+          "realized_pnl": -2477.5314948
+        },
+        {
+          "month": "2026-04",
+          "starting_balance": 11995.5209386,
+          "ending_balance": 12582.7074646,
+          "change": 587.1865259999995,
+          "realized_pnl": 587.186526
+        },
+        {
+          "month": "2026-07",
+          "starting_balance": 12582.7074646,
+          "ending_balance": 10875.267493,
+          "change": -1707.4399716000007,
+          "realized_pnl": -1707.4399716
+        },
+        {
+          "month": "2026-08",
+          "starting_balance": 10875.267493,
+          "ending_balance": 12164.823423599999,
+          "change": 1289.5559305999996,
+          "realized_pnl": 1289.5559306
+        },
+        {
+          "month": "2026-09",
+          "starting_balance": 12164.823423599999,
+          "ending_balance": 12509.4582636,
+          "change": 344.6348400000006,
+          "realized_pnl": 344.63484
+        },
+        {
+          "month": "2026-10",
+          "starting_balance": 12509.4582636,
+          "ending_balance": 12509.4582636,
+          "change": 0,
+          "realized_pnl": 0
+        }
+      ],
+      "monthly_holding_time": [
+        {
+          "month": "2022-02",
+          "min": 1296000,
+          "max": 1296000,
+          "avg": 1296000,
+          "median": 1296000
+        },
+        {
+          "month": "2022-03",
+          "min": 2332800,
+          "max": 2332800,
+          "avg": 2332800,
+          "median": 2332800
+        },
+        {
+          "month": "2022-07",
+          "min": 345600,
+          "max": 7603200,
+          "avg": 3974400,
+          "median": 3974400
+        },
+        {
+          "month": "2022-09",
+          "min": 1814400,
+          "max": 1814400,
+          "avg": 1814400,
+          "median": 1814400
+        },
+        {
+          "month": "2022-10",
+          "min": 3196800,
+          "max": 3196800,
+          "avg": 3196800,
+          "median": 3196800
+        },
+        {
+          "month": "2022-12",
+          "min": 1814400,
+          "max": 1814400,
+          "avg": 1814400,
+          "median": 1814400
+        },
+        {
+          "month": "2023-01",
+          "min": 1641600,
+          "max": 1641600,
+          "avg": 1641600,
+          "median": 1641600
+        },
+        {
+          "month": "2023-02",
+          "min": 518400,
+          "max": 518400,
+          "avg": 518400,
+          "median": 518400
+        },
+        {
+          "month": "2023-03",
+          "min": 864000,
+          "max": 864000,
+          "avg": 864000,
+          "median": 864000
+        },
+        {
+          "month": "2023-05",
+          "min": 1209600,
+          "max": 1468800,
+          "avg": 1339200,
+          "median": 1339200
+        },
+        {
+          "month": "2023-06",
+          "min": 950400,
+          "max": 950400,
+          "avg": 950400,
+          "median": 950400
+        },
+        {
+          "month": "2023-07",
+          "min": 604800,
+          "max": 604800,
+          "avg": 604800,
+          "median": 604800
+        },
+        {
+          "month": "2023-09",
+          "min": 5097600,
+          "max": 5097600,
+          "avg": 5097600,
+          "median": 5097600
+        },
+        {
+          "month": "2023-10",
+          "min": 1036800,
+          "max": 1036800,
+          "avg": 1036800,
+          "median": 1036800
+        },
+        {
+          "month": "2024-02",
+          "min": 1296000,
+          "max": 1296000,
+          "avg": 1296000,
+          "median": 1296000
+        },
+        {
+          "month": "2024-04",
+          "min": 1036800,
+          "max": 1209600,
+          "avg": 1123200,
+          "median": 1123200
+        },
+        {
+          "month": "2024-05",
+          "min": 864000,
+          "max": 864000,
+          "avg": 864000,
+          "median": 864000
+        },
+        {
+          "month": "2024-07",
+          "min": 2937600,
+          "max": 2937600,
+          "avg": 2937600,
+          "median": 2937600
+        },
+        {
+          "month": "2024-08",
+          "min": 1814400,
+          "max": 1814400,
+          "avg": 1814400,
+          "median": 1814400
+        },
+        {
+          "month": "2024-09",
+          "min": 1987200,
+          "max": 1987200,
+          "avg": 1987200,
+          "median": 1987200
+        },
+        {
+          "month": "2024-10",
+          "min": 1036800,
+          "max": 1036800,
+          "avg": 1036800,
+          "median": 1036800
+        },
+        {
+          "month": "2024-11",
+          "min": 1036800,
+          "max": 1036800,
+          "avg": 1036800,
+          "median": 1036800
+        },
+        {
+          "month": "2025-01",
+          "min": 1382400,
+          "max": 1382400,
+          "avg": 1382400,
+          "median": 1382400
+        },
+        {
+          "month": "2025-02",
+          "min": 4060800,
+          "max": 4060800,
+          "avg": 4060800,
+          "median": 4060800
+        },
+        {
+          "month": "2025-03",
+          "min": 2419200,
+          "max": 2419200,
+          "avg": 2419200,
+          "median": 2419200
+        },
+        {
+          "month": "2025-04",
+          "min": 2160000,
+          "max": 2160000,
+          "avg": 2160000,
+          "median": 2160000
+        },
+        {
+          "month": "2025-06",
+          "min": 432000,
+          "max": 432000,
+          "avg": 432000,
+          "median": 432000
+        },
+        {
+          "month": "2025-07",
+          "min": 1036800,
+          "max": 1036800,
+          "avg": 1036800,
+          "median": 1036800
+        },
+        {
+          "month": "2025-08",
+          "min": 518400,
+          "max": 518400,
+          "avg": 518400,
+          "median": 518400
+        },
+        {
+          "month": "2025-09",
+          "min": 604800,
+          "max": 604800,
+          "avg": 604800,
+          "median": 604800
+        },
+        {
+          "month": "2025-10",
+          "min": 864000,
+          "max": 864000,
+          "avg": 864000,
+          "median": 864000
+        },
+        {
+          "month": "2025-12",
+          "min": 2592000,
+          "max": 2592000,
+          "avg": 2592000,
+          "median": 2592000
+        },
+        {
+          "month": "2026-01",
+          "min": 1468800,
+          "max": 1468800,
+          "avg": 1468800,
+          "median": 1468800
+        },
+        {
+          "month": "2026-03",
+          "min": 3715200,
+          "max": 3715200,
+          "avg": 3715200,
+          "median": 3715200
+        },
+        {
+          "month": "2026-04",
+          "min": 1036800,
+          "max": 1036800,
+          "avg": 1036800,
+          "median": 1036800
+        },
+        {
+          "month": "2026-07",
+          "min": 5702400,
+          "max": 5702400,
+          "avg": 5702400,
+          "median": 5702400
+        },
+        {
+          "month": "2026-08",
+          "min": 1641600,
+          "max": 1641600,
+          "avg": 1641600,
+          "median": 1641600
+        },
+        {
+          "month": "2026-09",
+          "min": 259200,
+          "max": 259200,
+          "avg": 259200,
+          "median": 259200
+        }
+      ],
+      "backtest_config": {
+        "initial_capital": 10000,
+        "broker": "binance",
+        "decimal_precision": 2,
+        "market_data_cache_size": 1000,
+        "portfolio_calculation": "average_cost",
+        "risk_free_rate": 0,
+        "sharpe_annualization_factor": 365,
+        "next_bar_execution": true
+      },
+      "strategy_config": {
+        "kind": "williams",
+        "period": 14,
+        "overbought": -20,
+        "oversold": -80
+      }
+    }
+  ],
+  "tables": {
+    "trades": {
+      "rows": 172,
+      "columns": [
+        "order_id",
+        "symbol",
+        "order_type",
+        "quantity",
+        "price",
+        "timestamp",
+        "is_completed",
+        "reason",
+        "message",
+        "strategy_name",
+        "executed_at",
+        "executed_qty",
+        "executed_price",
+        "commission",
+        "pnl",
+        "cumulative_pnl",
+        "lifo_pnl",
+        "position_type",
+        "open_position_qty",
+        "balance",
+        "hold_time",
+        "average_cost"
+      ],
+      "date_range": {
+        "start": "2022-01-21T00:00:00+00:00",
+        "end": "2026-10-26T00:00:00+00:00"
+      },
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ]
+    },
+    "market_data": {
+      "rows": 3530,
+      "columns": [
+        "time",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "date_range": {
+        "start": "2022-01-01T00:00:00+00:00",
+        "end": "2026-10-31T00:00:00+00:00"
+      },
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ]
+    }
+  },
+  "date_range_scope": "Market file observation range and trade timestamps, not verified execution bounds",
+  "provenance": {
+    "source_identity": "unverified",
+    "build_identity": "unknown",
+    "runtime_input_identity": "unverified",
+    "note": "All file fingerprints were collected at import; no execution-time or build authentication"
+  },
+  "source_completeness": {
+    "available_roles": [
+      "logs",
+      "market_data",
+      "marks",
+      "native_stats",
+      "orders",
+      "strategy_source",
+      "trades"
+    ],
+    "unavailable_roles": [
+      "strategy_wasm",
+      "engine_binary"
+    ],
+    "strategy_config_available": true,
+    "execution_config_available": true,
+    "historical_identity": "unknown_or_unverified"
+  },
+  "files": [
+    {
+      "role": "native_stats",
+      "path": "results/stats.yaml",
+      "state": "present",
+      "sha256": "8244beff8c509eaf5e7cc5271c0c043b4a8d808c472ab425ce63d1fda5e929f2",
+      "evidence": "observed_at_import_not_at_execution"
+    },
+    {
+      "role": "trades",
+      "path": "results/state.db/trades.parquet",
+      "state": "present",
+      "sha256": "8d8eee34fef959280da72152882ee5a1ef2524cbd46eefc87a514a7b55753bcf",
+      "evidence": "observed_at_import_not_at_execution"
+    },
+    {
+      "role": "orders",
+      "path": "results/state.db/orders.parquet",
+      "state": "present",
+      "sha256": "b78f01dbc1095b2f48329ca46c2aa32760097d931eb3672de111291fae6fefa5",
+      "evidence": "observed_at_import_not_at_execution"
+    },
+    {
+      "role": "marks",
+      "path": "results/marks.parquet",
+      "state": "present",
+      "sha256": "85cf332f5596e273b4ddd2e83ecd5045272c8d71dee7826c819c952f98e16a73",
+      "evidence": "observed_at_import_not_at_execution"
+    },
+    {
+      "role": "logs",
+      "path": "results/logs.parquet",
+      "state": "present",
+      "sha256": "727d1f22f2c2126787de7ff990836b8cdc6b8fdb2f9c24399069a0ebde0ca8f7",
+      "evidence": "observed_at_import_not_at_execution"
+    },
+    {
+      "role": "market_data",
+      "path": "inputs/market-data.parquet",
+      "state": "present",
+      "sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+      "evidence": "observed_at_import_not_at_execution"
+    },
+    {
+      "role": "strategy_source",
+      "path": "inputs/strategy-source.go",
+      "state": "present",
+      "sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+      "evidence": "observed_at_import_not_at_execution"
+    },
+    {
+      "role": "strategy_wasm",
+      "path": "inputs/strategy.wasm",
+      "state": "not_supplied",
+      "sha256": null
+    },
+    {
+      "role": "engine_binary",
+      "path": "inputs/engine-binary",
+      "state": "not_supplied",
+      "sha256": null
+    }
+  ],
+  "input_fingerprint": "f4499eac2109b32af818b43665c43b71a276202b4b8641d2574e3b8b4deb3765",
+  "issues": [
+    {
+      "role": "trades",
+      "status": "path_association_unverified",
+      "detail": "Selected conventional output; historical paths retained in stats only"
+    },
+    {
+      "role": "orders",
+      "status": "path_association_unverified",
+      "detail": "Selected conventional output; historical paths retained in stats only"
+    },
+    {
+      "role": "marks",
+      "status": "path_association_unverified",
+      "detail": "Selected conventional output; historical paths retained in stats only"
+    },
+    {
+      "role": "logs",
+      "status": "path_association_unverified",
+      "detail": "Selected conventional output; historical paths retained in stats only"
+    }
+  ],
+  "checks": {
+    "independent_replay": "not_run",
+    "blockchain": "not_checked"
+  }
+}
