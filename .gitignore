@@ -19,3 +19,18 @@ coverage/
 ignition/deployments/
 .env
 .env.*
+
+# Local workbench environments and personal editor configuration
+.venv/
+venv/
+.vscode/
+.idea/
+*.local
+*.pem
+*.key
+keystore/
+.keystore/
+*.pending.json
+
+# Local test evidence; do not publish screenshots or execution logs by default
+/local-evidence/

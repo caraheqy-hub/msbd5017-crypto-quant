@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Group27 delivery manifest v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "delivery_id",
+    "cases",
+    "created_at",
+    "files",
+    "registration"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "group27.delivery.v1"
+    },
+    "delivery_id": {
+      "type": "string",
+      "pattern": "^delivery-[0-9a-f]{32}$"
+    },
+    "cases": {
+      "const": [
+        "ma60",
+        "ema20",
+        "williams14"
+      ]
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "registration": {
+      "const": "not_registered"
+    }
+  }
+}

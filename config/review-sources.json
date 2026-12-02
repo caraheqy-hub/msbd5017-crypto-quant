@@ -116,7 +116,7 @@
     },
     {
       "path": "final_project/regime_analysis.py",
-      "sha256": "305b8a079fab1f5e979ea65e5a0805ed0beb2a56e6a33486e6cd2b31d9e94062"
+      "sha256": "dc2e755a8691ee07f825b5a98349716d023a4167d1991a3c3aff0f666a1df634"
     },
     {
       "path": "final_project/render_return_diagnostics.py",
@@ -124,11 +124,11 @@
     },
     {
       "path": "final_project/return_diagnostics.py",
-      "sha256": "02b588e39862339e61213e1c8b60bb1a80fa1286ea31a75041d78bacb7e942bf"
+      "sha256": "f5d50fd5aa8d764268c00786ff0ca160605c61756107b3f225c457236c65e760"
     },
     {
       "path": "final_project/review_workflow.py",
-      "sha256": "963c22ab76b5d7a7030454e21b85c42dd2f61ee338a0bf7104731d06f49c8877"
+      "sha256": "edb7adae2b155ce8ddd4f72899ecbb0044d03c9985442b1e99fa058a7b57e9e4"
     },
     {
       "path": "final_project/run_record.py",
@@ -156,23 +156,39 @@
     },
     {
       "path": "proofs/chainlab/ema20.proof.json",
-      "sha256": "5a1ac9db55c7bcda8e998da534ec7a7698a12045806c0d485bf90554ee636354"
+      "sha256": "5a1ac9db55c7bcda8e998da534ec7a7698a12045806c0d485bf90554ee636354",
+      "approved_raw_sha256": [
+        "a970d36787c5db9fb4d3f805aac254054a8a7e74545530b1610bdaa13755d0a3"
+      ],
+      "byte_profiles": "Primary LF; explicit reviewed CRLF digest. Verification always hashes original bytes."
     },
     {
       "path": "proofs/chainlab/ma60.proof.json",
-      "sha256": "77d007f2356b99c312c1b8635b75bec2a2c6590f6d981c1b3323778d565c6f4f"
+      "sha256": "77d007f2356b99c312c1b8635b75bec2a2c6590f6d981c1b3323778d565c6f4f",
+      "approved_raw_sha256": [
+        "ddbdb46ffe7b34eab8b02c88974e02cfd86d8ea177f84abbecab4312f9d1a126"
+      ],
+      "byte_profiles": "Primary LF; explicit reviewed CRLF digest. Verification always hashes original bytes."
     },
     {
       "path": "proofs/chainlab/williams14.proof.json",
-      "sha256": "8503dd42330250ec1b5f1f50701431c2a6ac53011ebeaa749a649f8019b46039"
+      "sha256": "8503dd42330250ec1b5f1f50701431c2a6ac53011ebeaa749a649f8019b46039",
+      "approved_raw_sha256": [
+        "3c58495fbb30ded9b66b8dd63dd44ab60f558da21d245d29d027522ff8bc9ee2"
+      ],
+      "byte_profiles": "Primary LF; explicit reviewed CRLF digest. Verification always hashes original bytes."
     },
     {
       "path": "requirements-demo.txt",
-      "sha256": "c5449feaa85c5edb80295459cfd4aa2f54ca7b0f0642ed1bf499f6da80889554"
+      "sha256": "7891372fe7a47e51034cd41e04fd3648582c6c5bba56db29f0a5b274f5f8b052"
     },
     {
       "path": "requirements.txt",
-      "sha256": "27339db78a8924284aa608732718fb9b32db58fd0769d3b3bc09e85992da74bc"
+      "sha256": "27339db78a8924284aa608732718fb9b32db58fd0769d3b3bc09e85992da74bc",
+      "approved_raw_sha256": [
+        "cd3b71cb1e52eb6fd2e4b929837792eff445a25808e477c29de1f930d3801fc1"
+      ],
+      "byte_profiles": "Primary LF; explicit reviewed CRLF digest. Verification always hashes original bytes."
     },
     {
       "path": "scripts/account-chainlab.ts",
@@ -188,7 +204,7 @@
     },
     {
       "path": "scripts/audit-tools.ts",
-      "sha256": "338476e9d63cb35a9fa0591f955d530b5a89f68dcc30858edf393ce444928a31"
+      "sha256": "f84b2db3ef60ef0d4c420cdfb5c05cb2831aa039df07553bc5a9bc0ca923aade"
     },
     {
       "path": "scripts/chainlab-manifest.json",
@@ -233,6 +249,14 @@
     {
       "path": "vendor/argo-fixes/manifest.json",
       "sha256": "1a1312bb18e2a421ac64501b71087fd54f39670071bb0fe46e268ecf4310483d"
+    },
+    {
+      "path": "scripts/delivery-tools.ts",
+      "sha256": "8725de05156a41d83b8254ca19feabebd42628f6746359af43d03f1432d470a6"
+    },
+    {
+      "path": "scripts/verify-delivery.ts",
+      "sha256": "b2c37668cde50df62ea82bb6642c5a065a58d92b4fd4d35da916b8eed7f4ae16"
     }
   ]
 }

@@ -1,0 +1,220 @@
+diff --git a/cmd/generate/main_test.go b/cmd/generate/main_test.go
+index e605e89..5a83c7b 100644
+--- a/cmd/generate/main_test.go
++++ b/cmd/generate/main_test.go
+@@ -12,10 +12,15 @@ import (
+ 
+ type GenerateCmdTestSuite struct {
+ 	suite.Suite
+-	tempDir string
++	tempDir     string
++	originalDir string
+ }
+ 
+ func (suite *GenerateCmdTestSuite) SetupTest() {
++	originalDir, err := os.Getwd()
++	suite.Require().NoError(err)
++	suite.originalDir = originalDir
++
+ 	// Create a temporary directory for test files
+ 	tempDir, err := os.MkdirTemp("", "generate-cmd-test")
+ 	suite.Require().NoError(err)
+@@ -27,8 +32,10 @@ func (suite *GenerateCmdTestSuite) SetupTest() {
+ }
+ 
+ func (suite *GenerateCmdTestSuite) TearDownTest() {
+-	// Clean up the temporary directory
+-	err := os.RemoveAll(suite.tempDir)
++	// Windows cannot remove the process working directory. Leave it first.
++	err := os.Chdir(suite.originalDir)
++	suite.Require().NoError(err)
++	err = os.RemoveAll(suite.tempDir)
+ 	suite.Require().NoError(err)
+ }
+ 
+diff --git a/internal/logger/logger.go b/internal/logger/logger.go
+index 1f1498a..be20f6e 100644
+--- a/internal/logger/logger.go
++++ b/internal/logger/logger.go
+@@ -11,7 +11,8 @@ import (
+ type Logger struct {
+ 	*zap.Logger
+ 
+-	file *os.File
++	file       *os.File
++	baseLogger *zap.Logger
+ }
+ 
+ // NewLogger creates a new logger instance with production configuration.
+@@ -53,17 +54,39 @@ func (l *Logger) EnableFileOutput(filePath string) error {
+ 	fileEncoder := zapcore.NewJSONEncoder(encoderConfig)
+ 	fileCore := zapcore.NewCore(fileEncoder, zapcore.AddSync(file), zapcore.InfoLevel)
+ 
+-	teed := zapcore.NewTee(l.Logger.Core(), fileCore)
+-	l.Logger = zap.New(teed)
+-
+-	if l.file != nil {
+-		_ = l.file.Close()
++	// Restore the original logger before replacing the file sink. Otherwise
++	// repeated calls retain cores pointing to already closed files.
++	if err := l.CloseFileOutput(); err != nil {
++		_ = file.Close()
++		return err
+ 	}
++	l.baseLogger = l.Logger
++	l.Logger = l.baseLogger.WithOptions(zap.WrapCore(func(core zapcore.Core) zapcore.Core {
++		return zapcore.NewTee(core, fileCore)
++	}))
+ 	l.file = file
+ 
+ 	return nil
+ }
+ 
++// CloseFileOutput flushes and releases the file while keeping console logging usable.
++// It may be called repeatedly, after logging workers have stopped.
++func (l *Logger) CloseFileOutput() error {
++	if l.file == nil {
++		return nil
++	}
++	file := l.file
++	l.file = nil
++	l.Logger = l.baseLogger
++	l.baseLogger = nil
++	syncErr := file.Sync()
++	closeErr := file.Close()
++	if syncErr != nil {
++		return syncErr
++	}
++	return closeErr
++}
++
+ // Sync flushes any buffered log entries.
+ func (l *Logger) Sync() error {
+ 	if l.Logger != nil {
+diff --git a/internal/logger/logger_test.go b/internal/logger/logger_test.go
+index abfef07..62d8677 100644
+--- a/internal/logger/logger_test.go
++++ b/internal/logger/logger_test.go
+@@ -1,6 +1,9 @@
+ package logger
+ 
+ import (
++	"os"
++	"path/filepath"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/suite"
+@@ -61,3 +64,65 @@ func (suite *LoggerTestSuite) TestLoggerWithFields() {
+ 	// Should not panic
+ 	logger.With().Info("test message with fields")
+ }
++
++// Exercise real file ownership, replacement and reuse, including Windows rename semantics.
++func TestFileOutputReleasesFiles(t *testing.T) {
++	log, err := NewLogger()
++	if err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() { _ = log.CloseFileOutput() })
++	dir := t.TempDir()
++	first, second := filepath.Join(dir, "first.log"), filepath.Join(dir, "second.log")
++	if err := log.EnableFileOutput(first); err != nil {
++		t.Fatal(err)
++	}
++	firstHandle := log.file
++	log.Info("first-message")
++	if err := log.EnableFileOutput(second); err != nil {
++		t.Fatal(err)
++	}
++	if _, err := firstHandle.WriteString("must-not-write"); err == nil {
++		t.Fatal("replaced file handle remains open")
++	}
++	log.Info("second-message")
++	secondHandle := log.file
++	if err := log.CloseFileOutput(); err != nil {
++		t.Fatal(err)
++	}
++	if _, err := secondHandle.WriteString("must-not-write"); err == nil {
++		t.Fatal("closed output still owns an open file")
++	}
++	if err := log.CloseFileOutput(); err != nil {
++		t.Fatal(err)
++	}
++	log.Info("console-only-message")
++	if err := log.Sync(); err != nil {
++		t.Fatal(err)
++	}
++	for _, item := range []struct{ path, want, absent string }{
++		{first, "first-message", "second-message"},
++		{second, "second-message", "console-only-message"},
++	} {
++		content, err := os.ReadFile(item.path)
++		if err != nil {
++			t.Fatal(err)
++		}
++		if !strings.Contains(string(content), item.want) || strings.Contains(string(content), item.absent) {
++			t.Fatalf("unexpected file content: %s", content)
++		}
++		if err := os.Rename(item.path, item.path+".moved"); err != nil {
++			t.Fatal(err)
++		}
++	}
++	if err := log.EnableFileOutput(first); err != nil {
++		t.Fatal(err)
++	}
++	log.Info("reopened-message")
++	if err := log.CloseFileOutput(); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.Remove(first); err != nil {
++		t.Fatal(err)
++	}
++}
+diff --git a/internal/trading/engine/engine_v1/live_trading_v1.go b/internal/trading/engine/engine_v1/live_trading_v1.go
+index 8be3b58..8087bd9 100644
+--- a/internal/trading/engine/engine_v1/live_trading_v1.go
++++ b/internal/trading/engine/engine_v1/live_trading_v1.go
+@@ -342,6 +342,13 @@ func (e *LiveTradingEngineV1) SetDataOutputPath(path string) error {
+ //
+ //nolint:gocyclo,maintidx // Run orchestrates the live trading loop which requires handling many cases
+ func (e *LiveTradingEngineV1) Run(ctx context.Context, callbacks engine.LiveTradingCallbacks) error {
++	// Registered before the main cleanup so all final logs are written first.
++	defer func() {
++		if err := e.log.CloseFileOutput(); err != nil {
++			e.log.Warn("Failed to close file log output", zap.Error(err))
++		}
++	}()
++
+ 	var runErr error
+ 	firstDataReceived := false
+ 
+diff --git a/internal/trading/engine/engine_v1/live_trading_v1_test.go b/internal/trading/engine/engine_v1/live_trading_v1_test.go
+index f1e06ea..4629eed 100644
+--- a/internal/trading/engine/engine_v1/live_trading_v1_test.go
++++ b/internal/trading/engine/engine_v1/live_trading_v1_test.go
+@@ -2705,3 +2705,24 @@ func fileExists(path string) bool {
+ 	_, err := os.Stat(path)
+ 	return err == nil
+ }
++
++// Even validation failures must release session file logging before Run returns.
++func TestRunFailureReleasesFileOutput(t *testing.T) {
++	eng, err := NewLiveTradingEngineV1()
++	if err != nil {
++		t.Fatal(err)
++	}
++	e := eng.(*LiveTradingEngineV1)
++	path := filepath.Join(t.TempDir(), "running.log")
++	if err := e.log.EnableFileOutput(path); err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() { _ = e.log.CloseFileOutput() })
++	if err := eng.Run(context.Background(), engine.LiveTradingCallbacks{}); err == nil {
++		t.Fatal("expected validation error for uninitialized engine")
++	}
++	e.log.Info("logging remains usable after failed run")
++	if err := os.Rename(path, path+".moved"); err != nil {
++		t.Fatal(err)
++	}
++}

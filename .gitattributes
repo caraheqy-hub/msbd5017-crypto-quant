@@ -25,3 +25,10 @@
 /competitors/** text=auto eol=lf
 # Keep native CLI table padding in captured evidence.
 /competitors/*/evidence/*.log whitespace=-blank-at-eol
+
+# Match the existing strict Windows source baseline; do not relax SHA-256 checks.
+/final_project/review_workflow.py text eol=crlf
+/requirements-demo.txt text eol=crlf
+/scripts/audit-tools.ts text eol=crlf
+/scripts/delivery-tools.ts text eol=crlf
+/scripts/verify-delivery.ts text eol=crlf

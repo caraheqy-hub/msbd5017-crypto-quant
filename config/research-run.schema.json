@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Group27 run manifest v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "delivery_id",
+    "started_at",
+    "completed_at",
+    "status",
+    "build",
+    "cases",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "group27.run-manifest.v1"
+    },
+    "delivery_id": {
+      "type": "string",
+      "pattern": "^delivery-[0-9a-f]{32}$"
+    },
+    "status": {
+      "enum": [
+        "running",
+        "blocked",
+        "completed"
+      ]
+    },
+    "build": {
+      "type": "object"
+    },
+    "input_snapshot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "native_run_id",
+          "stats_path",
+          "stats_sha256",
+          "ledger_path",
+          "ledger_sha256",
+          "effective_config_matches"
+        ],
+        "properties": {
+          "case_id": {
+            "enum": [
+              "ma60",
+              "ema20",
+              "williams14"
+            ]
+          },
+          "stats_path": {
+            "type": "string",
+            "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "ledger_path": {
+            "type": "string",
+            "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "effective_config_matches": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

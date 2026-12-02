@@ -1,0 +1,18 @@
+{
+  "schema_version": "group27.delivery-registrations.v1",
+  "deliveries": {
+    "delivery-d24b67fe36434118a2043a4196665fa3": {
+      "delivery_root": "build/research-runs/delivery-d24b67fe36434118a2043a4196665fa3/delivery",
+      "manifest_sha256": "90e02852e76e08129f84c5de8acb77f851001fe8bf9be20c81add3fbe1f49d54",
+      "package_sha256": {
+        "ma60": "3d89d380b3194189e5192de470afd00dde20197ab828b1f20eb32437d09ecf8f",
+        "ema20": "800c8da47788fdcdf7d9da0f25ab0a2765b3a1aa7e9201aada99ed263f29813b",
+        "williams14": "8f80b56b5af5d7122d98c8faf2e943cae2ef87acb875c35632e3e7c3ee38c713"
+      },
+      "zip_sha256": "fe2d6977e81494a1e4475a15b8f5e3ebaec9eb753533c46ef32fa31aa31421f8",
+      "zip_bytes": 31881551,
+      "proof_path": "proofs/deliveries/delivery-d24b67fe36434118a2043a4196665fa3.manifest.proof.json",
+      "scope": "delivery-manifest.json raw bytes and all declared file bytes; ZIP container bytes excluded"
+    }
+  }
+}
