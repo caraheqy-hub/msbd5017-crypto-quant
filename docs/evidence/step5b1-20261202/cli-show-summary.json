@@ -1,0 +1,38 @@
+{
+  "run_id": "run-963eb6dd82a14b26851a3adad6d06bed",
+  "analysis_id": "analysis-06c485950cba452f9b79423dc717df50",
+  "mode": "analyze",
+  "completed_at": "2026-12-02T12:32:56.683925+00:00",
+  "file_integrity": "match",
+  "provenance": {
+    "build_identity": "unknown",
+    "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+    "runtime_input_identity": "unverified",
+    "source_identity": "unverified"
+  },
+  "diagnostic": {
+    "status": "pass",
+    "reason": null,
+    "total_return": 1.1428068688200002,
+    "max_drawdown": -0.3147815519593289
+  },
+  "replay": {
+    "errors": [],
+    "generated_fills": 168,
+    "max_daily_nav_error": 1.0913936421275139e-11,
+    "max_trade_errors": {
+      "cash_after": 1.4551915228366852e-11,
+      "fee": 0.0,
+      "price": 0.0,
+      "qty": 0.0
+    },
+    "nav_days": 1765,
+    "observed_fills": 168,
+    "rejects": 0,
+    "scope": "Supplied inputs and validated execution model, not historical engine authentication",
+    "status": "pass",
+    "tolerance": 1e-07
+  },
+  "freshness": "current",
+  "errors": []
+}

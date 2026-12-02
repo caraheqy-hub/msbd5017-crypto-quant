@@ -80,7 +80,7 @@ def audit_nav(package: dict, bars: pd.DataFrame) -> pd.Series:
 
 def replay_exposure_and_pnl(package: dict, bars: pd.DataFrame, nav: pd.Series) -> pd.DataFrame:
     """按成交账本重放开盘持仓，拆分价格盈亏和费用。"""
-    trades = pd.DataFrame(package["trades"])
+    trades = pd.DataFrame(package["trades"], columns=["day", "symbol", "side", "qty", "price", "fee", "cash_after"])
     positions = {"BTCUSDT": 0.0, "ETHUSDT": 0.0}
     by_day = {d: g for d, g in trades.groupby("day", sort=False)}
     records = []

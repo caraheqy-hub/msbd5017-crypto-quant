@@ -22,12 +22,13 @@ def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def diagnose(case):
-    folder = HERE / 'cases' / case
+def diagnose(case, *, root=None):
+    here = HERE if root is None else Path(root)
+    folder = here / 'cases' / case
     package_path = folder / 'audit_package.json'
     pkg = json.loads(package_path.read_text(encoding='utf-8'))
     d = pd.read_csv(folder / 'regime_daily.csv', parse_dates=['day'])
-    prices = pd.read_parquet(HERE / 'input/btc_eth_daily.parquet')
+    prices = pd.read_parquet(here / 'input/btc_eth_daily.parquet')
     prices['time'] = pd.to_datetime(prices.time, utc=True).dt.strftime('%Y-%m-%d')
     close = prices.pivot(index='time', columns='symbol', values='close').sort_index()
     np.testing.assert_allclose(d.strategy_nav, [x['nav'] for x in pkg['daily_nav']], atol=1e-7, rtol=0)
@@ -83,19 +84,22 @@ def diagnose(case):
     full_s = float(d.strategy_nav.iloc[-1]/INITIAL-1)
     full_b = float(d.benchmark_nav.iloc[-1]/INITIAL-1)
     post2022 = d[d.day.dt.year >= 2023]
-    before = d[d.day.dt.year < 2023].iloc[-1]
+    before = d[d.day.dt.year < 2023]
+    period_slice = None
+    if len(before) and len(post2022):
+        period_slice = dict(strategy=float(post2022.strategy_nav.iloc[-1]/before.strategy_nav.iloc[-1]-1),
+                            benchmark=float(post2022.benchmark_nav.iloc[-1]/before.benchmark_nav.iloc[-1]-1))
     return dict(case=case, start=str(d.day.iloc[0].date()), end=str(d.day.iloc[-1].date()),
                 total_return=full_s, benchmark_return=full_b,
                 max_drawdown=float((d.strategy_nav/d.strategy_nav.cummax()-1).min()),
                 annual=annual, closed_round_trips=len(rounds), winning_round_trips=len(profitable),
-                win_rate=len(profitable)/len(rounds), closed_net_profit=closed,
+                win_rate=len(profitable)/len(rounds) if rounds else None, closed_net_profit=closed,
                 open_position_pnl=open_pnl, gross_winning_profit=gross_profit,
                 gross_losing_pnl=gross_loss, top_winners=top,
                 top_trades=profitable[:10], average_close_exposure=float(exposure.mean()),
                 flat_close_days=int(flat.sum()), total_days=len(d),
                 total_fees=sum(float(t['fee']) for t in pkg['trades']),
-                post2022_wealth_slice=dict(strategy=float(post2022.strategy_nav.iloc[-1]/before.strategy_nav-1),
-                                           benchmark=float(post2022.benchmark_nav.iloc[-1]/before.benchmark_nav-1)),
+                post2022_wealth_slice=period_slice,
                 audit_sha256=fingerprint(package_path),
                 daily_sha256=fingerprint(folder/'regime_daily.csv'))
 

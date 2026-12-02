@@ -116,7 +116,7 @@
     },
     {
       "path": "final_project/regime_analysis.py",
-      "sha256": "305b8a079fab1f5e979ea65e5a0805ed0beb2a56e6a33486e6cd2b31d9e94062"
+      "sha256": "dc2e755a8691ee07f825b5a98349716d023a4167d1991a3c3aff0f666a1df634"
     },
     {
       "path": "final_project/render_return_diagnostics.py",
@@ -124,7 +124,7 @@
     },
     {
       "path": "final_project/return_diagnostics.py",
-      "sha256": "02b588e39862339e61213e1c8b60bb1a80fa1286ea31a75041d78bacb7e942bf"
+      "sha256": "f5d50fd5aa8d764268c00786ff0ca160605c61756107b3f225c457236c65e760"
     },
     {
       "path": "final_project/review_workflow.py",

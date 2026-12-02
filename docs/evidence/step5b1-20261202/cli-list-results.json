@@ -1,0 +1,37 @@
+{
+  "run_id": "run-963eb6dd82a14b26851a3adad6d06bed",
+  "results": [
+    {
+      "analysis_id": "analysis-06c485950cba452f9b79423dc717df50",
+      "mode": "analyze",
+      "completed_at": "2026-12-02T12:32:56.683925+00:00",
+      "diagnostic": "pass",
+      "replay": "pass",
+      "freshness": "current"
+    },
+    {
+      "analysis_id": "analysis-2df56dc6ab124c4d91482bf825efba28",
+      "mode": "analyze",
+      "completed_at": "2026-12-02T12:28:16.947240+00:00",
+      "diagnostic": "pass",
+      "replay": "pass",
+      "freshness": "stale"
+    },
+    {
+      "analysis_id": "analysis-6184de968c3a470aaa0d7e9107c6cde8",
+      "mode": "analyze",
+      "completed_at": "2026-12-02T12:24:45.796710+00:00",
+      "diagnostic": "pass",
+      "replay": "pass",
+      "freshness": "stale"
+    },
+    {
+      "analysis_id": "analysis-e4fe093239c24ff5894384e3e87af393",
+      "mode": "analyze",
+      "completed_at": "2026-12-02T12:29:49.352151+00:00",
+      "diagnostic": "pass",
+      "replay": "pass",
+      "freshness": "stale"
+    }
+  ]
+}

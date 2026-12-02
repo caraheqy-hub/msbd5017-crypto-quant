@@ -1,0 +1,122 @@
+{
+  "record": {
+    "analysis_id": "analysis-71394c55836f46d4b1bb7401250a5045",
+    "completed_at": "2026-12-02T12:33:05.579419+00:00",
+    "diagnostic": {
+      "reason": "Required materials not supplied: market_data, strategy_source",
+      "status": "blocked"
+    },
+    "errors": [],
+    "file_integrity": "match",
+    "input_fingerprint": "ccfd44ac6731daf1444a0440d68c566908c53c3e5e89ee41159bf681d439f91c",
+    "input_manifest": {
+      "environment": {
+        "packages": {
+          "PyYAML": "6.0.2",
+          "numpy": "1.26.4",
+          "pandas": "2.2.3",
+          "pyarrow": "17.0.0"
+        },
+        "python": "3.11.5"
+      },
+      "files": [
+        {
+          "actual_sha256": "8f9d824738803e080d49167a07e7fceb53830fcb72c1fd4f1e8f97dcb7a70496",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "results/stats.yaml",
+          "role": "native_stats",
+          "sha256": "8f9d824738803e080d49167a07e7fceb53830fcb72c1fd4f1e8f97dcb7a70496",
+          "state": "present"
+        },
+        {
+          "actual_sha256": "94f87ef933619bbe0ffa0727dd1f9e535fa69a06d49151b56f08c17f63f598f5",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "results/state.db/trades.parquet",
+          "role": "trades",
+          "sha256": "94f87ef933619bbe0ffa0727dd1f9e535fa69a06d49151b56f08c17f63f598f5",
+          "state": "present"
+        },
+        {
+          "actual_sha256": "0d754374e4eecc15d75ba4a39759b7f30ee48ca8160997d9698823eacc491cae",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "results/state.db/orders.parquet",
+          "role": "orders",
+          "sha256": "0d754374e4eecc15d75ba4a39759b7f30ee48ca8160997d9698823eacc491cae",
+          "state": "present"
+        },
+        {
+          "actual_sha256": "3be4eb305ff687dbebd0b55e2e38179ddcb6236e26a3e5794f275cee76db4724",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "results/marks.parquet",
+          "role": "marks",
+          "sha256": "3be4eb305ff687dbebd0b55e2e38179ddcb6236e26a3e5794f275cee76db4724",
+          "state": "present"
+        },
+        {
+          "actual_sha256": "727d1f22f2c2126787de7ff990836b8cdc6b8fdb2f9c24399069a0ebde0ca8f7",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "results/logs.parquet",
+          "role": "logs",
+          "sha256": "727d1f22f2c2126787de7ff990836b8cdc6b8fdb2f9c24399069a0ebde0ca8f7",
+          "state": "present"
+        },
+        {
+          "path": "inputs/market-data.parquet",
+          "role": "market_data",
+          "sha256": null,
+          "state": "not_supplied"
+        },
+        {
+          "path": "inputs/strategy-source.go",
+          "role": "strategy_source",
+          "sha256": null,
+          "state": "not_supplied"
+        },
+        {
+          "path": "inputs/strategy.wasm",
+          "role": "strategy_wasm",
+          "sha256": null,
+          "state": "not_supplied"
+        },
+        {
+          "path": "inputs/engine-binary",
+          "role": "engine_binary",
+          "sha256": null,
+          "state": "not_supplied"
+        }
+      ],
+      "programs": {
+        "build_cases.py": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+        "independent_replay.py": "ab6ca0c324c2abb59645944dc741dec91771a1e2d2e9445becb70aa81ec541c3",
+        "regime_analysis.py": "dc2e755a8691ee07f825b5a98349716d023a4167d1991a3c3aff0f666a1df634",
+        "return_diagnostics.py": "f5d50fd5aa8d764268c00786ff0ca160605c61756107b3f225c457236c65e760",
+        "run_analysis.py": "a449a332ced5eb40c0f2779bc987d4d55b65c7508f3a123b616cf0bb0e8f6da6",
+        "run_import.py": "8b7018366f01d1c88becf806c12d665f0d3221802fdc9db13914b6bcfebc456c"
+      },
+      "run_json_sha256": "01e041e94b5825e2527c55e00892d35c34be3df5a3f6a668cdaa7c430dbecb44"
+    },
+    "inputs_stable": true,
+    "mode": "analyze",
+    "provenance": {
+      "build_identity": "unknown",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+      "runtime_input_identity": "unverified",
+      "source_identity": "unknown"
+    },
+    "replay": {
+      "reason": "Required materials not supplied: market_data, strategy_source",
+      "status": "blocked"
+    },
+    "run_id": "run-b5d7a2edb5c84aaa904ac65401779048",
+    "run_store": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\backtest-runs",
+    "schema_version": "group27.run-analysis.v1",
+    "started_at": "2026-12-02T12:33:05.532095+00:00",
+    "support": {
+      "reason": "Required materials not supplied: market_data, strategy_source",
+      "status": "blocked"
+    }
+  },
+  "freshness": "current",
+  "local_only": true,
+  "scope": "Historical calculation result and current local input correspondence; no chain verification"
+}

@@ -1,0 +1,126 @@
+{
+  "record": {
+    "analysis_id": "analysis-4039059a59cb4feb88418b41b1344f9e",
+    "completed_at": "2026-12-02T12:33:06.738782+00:00",
+    "diagnostic": {
+      "reason": "No independently validated replay for this strategy type",
+      "status": "unsupported"
+    },
+    "errors": [],
+    "file_integrity": "match",
+    "input_fingerprint": "76d97cb08098e7ec714046f762d14b721b8d6529f71f9cf1e5656d671afbe83a",
+    "input_manifest": {
+      "environment": {
+        "packages": {
+          "PyYAML": "6.0.2",
+          "numpy": "1.26.4",
+          "pandas": "2.2.3",
+          "pyarrow": "17.0.0"
+        },
+        "python": "3.11.5"
+      },
+      "files": [
+        {
+          "actual_sha256": "fb963a267a19b3073316d69b332cc26f91e8160ec16006256bb41efecac4c7d3",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "results/stats.yaml",
+          "role": "native_stats",
+          "sha256": "fb963a267a19b3073316d69b332cc26f91e8160ec16006256bb41efecac4c7d3",
+          "state": "present"
+        },
+        {
+          "actual_sha256": "94f87ef933619bbe0ffa0727dd1f9e535fa69a06d49151b56f08c17f63f598f5",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "results/state.db/trades.parquet",
+          "role": "trades",
+          "sha256": "94f87ef933619bbe0ffa0727dd1f9e535fa69a06d49151b56f08c17f63f598f5",
+          "state": "present"
+        },
+        {
+          "actual_sha256": "0d754374e4eecc15d75ba4a39759b7f30ee48ca8160997d9698823eacc491cae",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "results/state.db/orders.parquet",
+          "role": "orders",
+          "sha256": "0d754374e4eecc15d75ba4a39759b7f30ee48ca8160997d9698823eacc491cae",
+          "state": "present"
+        },
+        {
+          "actual_sha256": "3be4eb305ff687dbebd0b55e2e38179ddcb6236e26a3e5794f275cee76db4724",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "results/marks.parquet",
+          "role": "marks",
+          "sha256": "3be4eb305ff687dbebd0b55e2e38179ddcb6236e26a3e5794f275cee76db4724",
+          "state": "present"
+        },
+        {
+          "actual_sha256": "727d1f22f2c2126787de7ff990836b8cdc6b8fdb2f9c24399069a0ebde0ca8f7",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "results/logs.parquet",
+          "role": "logs",
+          "sha256": "727d1f22f2c2126787de7ff990836b8cdc6b8fdb2f9c24399069a0ebde0ca8f7",
+          "state": "present"
+        },
+        {
+          "actual_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "inputs/market-data.parquet",
+          "role": "market_data",
+          "sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+          "state": "present"
+        },
+        {
+          "actual_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+          "evidence": "observed_at_import_not_at_execution",
+          "path": "inputs/strategy-source.go",
+          "role": "strategy_source",
+          "sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+          "state": "present"
+        },
+        {
+          "path": "inputs/strategy.wasm",
+          "role": "strategy_wasm",
+          "sha256": null,
+          "state": "not_supplied"
+        },
+        {
+          "path": "inputs/engine-binary",
+          "role": "engine_binary",
+          "sha256": null,
+          "state": "not_supplied"
+        }
+      ],
+      "programs": {
+        "build_cases.py": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+        "independent_replay.py": "ab6ca0c324c2abb59645944dc741dec91771a1e2d2e9445becb70aa81ec541c3",
+        "regime_analysis.py": "dc2e755a8691ee07f825b5a98349716d023a4167d1991a3c3aff0f666a1df634",
+        "return_diagnostics.py": "f5d50fd5aa8d764268c00786ff0ca160605c61756107b3f225c457236c65e760",
+        "run_analysis.py": "a449a332ced5eb40c0f2779bc987d4d55b65c7508f3a123b616cf0bb0e8f6da6",
+        "run_import.py": "8b7018366f01d1c88becf806c12d665f0d3221802fdc9db13914b6bcfebc456c"
+      },
+      "run_json_sha256": "532a410d9a5225ba2b10c825bc19c50cb6820010a56c7c8ac756fe329cd1373a"
+    },
+    "inputs_stable": true,
+    "mode": "analyze",
+    "provenance": {
+      "build_identity": "unknown",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+      "runtime_input_identity": "unverified",
+      "source_identity": "unverified"
+    },
+    "replay": {
+      "reason": "No independently validated replay for this strategy type",
+      "status": "unsupported"
+    },
+    "run_id": "run-023a5fd9272e43fc8373a07134ebe9e3",
+    "run_store": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\step5b1\\negative-runs",
+    "schema_version": "group27.run-analysis.v1",
+    "started_at": "2026-12-02T12:33:06.661929+00:00",
+    "support": {
+      "reason": "No independently validated replay for this strategy type",
+      "status": "unsupported"
+    }
+  },
+  "freshness": "current",
+  "local_only": true,
+  "scope": "Historical calculation result and current local input correspondence; no chain verification"
+}

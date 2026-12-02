@@ -1,0 +1,13 @@
+test_change_during_calculation_never_current (test_run_analysis.RunAnalysisTests.test_change_during_calculation_never_current) ... ok
+test_execution_rules_and_source_are_not_guessed (test_run_analysis.RunAnalysisTests.test_execution_rules_and_source_are_not_guessed) ... ok
+test_invalid_result_id_and_error_record_saved (test_run_analysis.RunAnalysisTests.test_invalid_result_id_and_error_record_saved) ... ok
+test_missing_prices_blocked_and_custom_strategy_unsupported (test_run_analysis.RunAnalysisTests.test_missing_prices_blocked_and_custom_strategy_unsupported) ... ok
+test_nonhistorical_dates_period_and_count_pass_without_other_cases (test_run_analysis.RunAnalysisTests.test_nonhistorical_dates_period_and_count_pass_without_other_cases) ... ok
+test_tampered_import_is_blocked_and_earlier_result_becomes_stale (test_run_analysis.RunAnalysisTests.test_tampered_import_is_blocked_and_earlier_result_becomes_stale) ... ok
+test_valid_file_but_wrong_trade_fails_calculation (test_run_analysis.RunAnalysisTests.test_valid_file_but_wrong_trade_fails_calculation) ... ok
+test_zero_trades_and_separate_operations_and_unique_records (test_run_analysis.RunAnalysisTests.test_zero_trades_and_separate_operations_and_unique_records) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.915s
+
+OK

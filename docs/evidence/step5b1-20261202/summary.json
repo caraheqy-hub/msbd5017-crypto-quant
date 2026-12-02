@@ -1,0 +1,122 @@
+{
+  "real_runs": [
+    {
+      "run_id": "run-963eb6dd82a14b26851a3adad6d06bed",
+      "analysis_id": "analysis-06c485950cba452f9b79423dc717df50",
+      "strategy": "search-shared-cash-daily-v1",
+      "parameters": {
+        "kind": "ma",
+        "period": 60
+      },
+      "diagnostic": "pass",
+      "replay": {
+        "errors": [],
+        "generated_fills": 168,
+        "max_daily_nav_error": 1.0913936421275139e-11,
+        "max_trade_errors": {
+          "cash_after": 1.4551915228366852e-11,
+          "fee": 0.0,
+          "price": 0.0,
+          "qty": 0.0
+        },
+        "nav_days": 1765,
+        "observed_fills": 168,
+        "rejects": 0,
+        "scope": "Supplied inputs and validated execution model, not historical engine authentication",
+        "status": "pass",
+        "tolerance": 1e-07
+      },
+      "freshness": "current",
+      "final_nav": 21428.0686882,
+      "total_return": 1.1428068688200002,
+      "provenance": {
+        "build_identity": "unknown",
+        "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+        "runtime_input_identity": "unverified",
+        "source_identity": "unverified"
+      },
+      "legacy_diagnostic_regression": "matched frozen metrics"
+    },
+    {
+      "run_id": "run-d012c651b1b14bcb8f3df818eefbec41",
+      "analysis_id": "analysis-624452210ded414e838d5f38d2a0e394",
+      "strategy": "search-shared-cash-daily-v1",
+      "parameters": {
+        "kind": "ema",
+        "period": 20
+      },
+      "diagnostic": "pass",
+      "replay": {
+        "errors": [],
+        "generated_fills": 390,
+        "max_daily_nav_error": 7.275957614183426e-12,
+        "max_trade_errors": {
+          "cash_after": 1.6370904631912708e-11,
+          "fee": 0.0,
+          "price": 0.0,
+          "qty": 0.0
+        },
+        "nav_days": 1765,
+        "observed_fills": 390,
+        "rejects": 0,
+        "scope": "Supplied inputs and validated execution model, not historical engine authentication",
+        "status": "pass",
+        "tolerance": 1e-07
+      },
+      "freshness": "current",
+      "final_nav": 18926.8381576,
+      "total_return": 0.8926838157599999,
+      "provenance": {
+        "build_identity": "unknown",
+        "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+        "runtime_input_identity": "unverified",
+        "source_identity": "unverified"
+      },
+      "legacy_diagnostic_regression": "matched frozen metrics"
+    },
+    {
+      "run_id": "run-6528ba5e31f248c9b2bac2aa30ffe261",
+      "analysis_id": "analysis-8977979702164e0abc2130af509d8c71",
+      "strategy": "search-shared-cash-daily-v1",
+      "parameters": {
+        "kind": "williams",
+        "overbought": -20,
+        "oversold": -80,
+        "period": 14
+      },
+      "diagnostic": "pass",
+      "replay": {
+        "errors": [],
+        "generated_fills": 172,
+        "max_daily_nav_error": 7.275957614183426e-12,
+        "max_trade_errors": {
+          "cash_after": 1.8189894035458565e-11,
+          "fee": 0.0,
+          "price": 0.0,
+          "qty": 0.0
+        },
+        "nav_days": 1765,
+        "observed_fills": 172,
+        "rejects": 0,
+        "scope": "Supplied inputs and validated execution model, not historical engine authentication",
+        "status": "pass",
+        "tolerance": 1e-07
+      },
+      "freshness": "current",
+      "final_nav": 15408.9575599,
+      "total_return": 0.5408957559900001,
+      "provenance": {
+        "build_identity": "unknown",
+        "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+        "runtime_input_identity": "unverified",
+        "source_identity": "unverified"
+      },
+      "legacy_diagnostic_regression": "matched frozen metrics"
+    }
+  ],
+  "missing_market_run_id": "run-b5d7a2edb5c84aaa904ac65401779048",
+  "missing_status": "blocked",
+  "unsupported_status": "unsupported",
+  "transactions_sent": 0,
+  "protected_files_unchanged": 2346
+}
