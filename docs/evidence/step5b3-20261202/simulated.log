@@ -1,0 +1,50 @@
+
+Running Solidity tests
+
+  contracts/BacktestRegistry.t.sol:BacktestRegistryTest
+    ✔ test_RejectMissingRecord()
+    ✔ test_RejectEmptyHash()
+    ✔ test_RecordsAreAppendOnly()
+    ✔ test_EmptyRegistry()
+    ✔ testFuzz_StoreHashAndMetadata(bytes32,address) (runs: 256)
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+Running Mocha tests
+
+
+  Audit integration (simulated chain)
+Submitted transaction: 0xfd119e53997b45623645fef1f81cc1da6972f34195d2ea57e92056a54bc74ffc
+    √ anchors a real package, rejects tampering and invalid proofs, preserves the original (48ms)
+    √ accepts resolved localhost URLs and rejects remote URLs before RPC or signing
+
+  Explicit chainlab tools (no testnet transactions)
+    √ pins endpoint, chain, genesis and contract presence
+    √ rejects changed packages and keeps testnet proof paths separate
+Submitted transaction: 0xfd119e53997b45623645fef1f81cc1da6972f34195d2ea57e92056a54bc74ffc
+    √ exercises submission journal and common proof validation on a simulated chain
+
+  Counter
+    √ Should emit the Increment event when calling the inc() function
+    √ The sum of the Increment events should match the current value
+
+  Delivery manifest registration (in-memory EVM only)
+Submitted transaction: 0xeed2d08d3e9ba1a706245d2c0e4648a03c031c9257aae5a03a63c73e48758610
+    √ anchors ONE manifest and verifies coverage, publisher, receipts and immutable versions (48ms)
+    √ rejects unapproved IDs and path traversal before any network use
+
+  Run-based delivery registration (isolated simulated EVM)
+Submitted transaction: 0x51a92416a5d224def64e27832c12652a3e802571aa0214bfdea590e31d75ae2c
+    √ registers the actual user-approved MA60 delivery on simulated EVM only (3017ms)
+Submitted transaction: 0xa4fcc2c14854686c77944eb6e43e0a2c76a99efbc96c0a21b0165f79b968b4ba
+    √ registers exactly one manifest; verifies proof, account, receipt and transaction without changing delivery (10788ms)
+    √ rejects unapproved hashes, modified files and in-delivery proof paths before submission (2983ms)
+
+
+  12 passing (17s)
+
+
+20 passing (8 solidity, 12 mocha)

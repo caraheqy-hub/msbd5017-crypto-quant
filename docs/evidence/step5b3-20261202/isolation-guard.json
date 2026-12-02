@@ -1,0 +1,33 @@
+{
+  "evidence": "Actual received ZIP, new receiver calculation; audit-hook rejects sender/case/input store reads",
+  "counts": {
+    "open_events": 497,
+    "forbidden_accesses": 0
+  },
+  "forbidden_roots": [
+    "build/backtest-runs",
+    "build/run-analysis-records",
+    "build/research-runs",
+    "final_project/cases",
+    "final_project/input"
+  ],
+  "audit_id": "audit-eabfb6adb6d6433a9d2aac60e4c394a9",
+  "replay": {
+    "errors": [],
+    "generated_fills": 168,
+    "max_daily_nav_error": 1.0913936421275139e-11,
+    "max_trade_errors": {
+      "cash_after": 1.4551915228366852e-11,
+      "fee": 0.0,
+      "price": 0.0,
+      "qty": 0.0
+    },
+    "nav_days": 1765,
+    "observed_fills": 168,
+    "rejects": 0,
+    "scope": "Supplied inputs and validated execution model, not historical engine authentication",
+    "status": "pass",
+    "tolerance": 1e-07
+  },
+  "freshness": "current"
+}

@@ -1,0 +1,12 @@
+test_independent_replay_after_sender_stores_removed (test_run_receiver.ReceiverTests.test_independent_replay_after_sender_stores_removed) ... ok
+test_missing_file_rejected_and_old_record_stales_without_overwrite (test_run_receiver.ReceiverTests.test_missing_file_rejected_and_old_record_stales_without_overwrite) ... ok
+test_missing_materials_and_unknown_strategy_remain_limited (test_run_receiver.ReceiverTests.test_missing_materials_and_unknown_strategy_remain_limited) ... ok
+test_mock_publisher_and_network_outcomes_separate_from_calculation (test_run_receiver.ReceiverTests.test_mock_publisher_and_network_outcomes_separate_from_calculation) ... ok
+test_same_time_file_and_manifest_replacement_rejected_by_original_pin (test_run_receiver.ReceiverTests.test_same_time_file_and_manifest_replacement_rejected_by_original_pin) ... ok
+test_sender_pass_does_not_override_actual_bad_trades (test_run_receiver.ReceiverTests.test_sender_pass_does_not_override_actual_bad_trades) ... ok
+test_sender_provenance_not_trusted_and_mid_audit_change_stales (test_run_receiver.ReceiverTests.test_sender_provenance_not_trusted_and_mid_audit_change_stales) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 30.587s
+
+OK

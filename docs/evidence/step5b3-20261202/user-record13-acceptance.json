@@ -1,0 +1,21 @@
+{
+  "evidence": "User-executed Chainlab registration and actual saved receiver audits; not a new transaction",
+  "proof_sha256": "36c3fa32b820666ce4ba50bb24f928378b4fd0086c66180db94979090dc6bf47",
+  "record_id": 13,
+  "audits": [
+    {
+      "audit_id": "audit-4a32bbb117bf468aa8f0438c7b64bfb6",
+      "overall_status": "partial",
+      "file": "pass",
+      "replay": "pass",
+      "blockchain": "not_registered"
+    },
+    {
+      "audit_id": "audit-e0598db8d73b4335bdbb5048b11ae6eb",
+      "overall_status": "verified_within_stated_scope",
+      "file": "pass",
+      "replay": "pass",
+      "blockchain": "pass"
+    }
+  ]
+}

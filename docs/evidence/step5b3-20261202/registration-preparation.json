@@ -1,0 +1,19 @@
+{
+  "delivery_id": "delivery-e4fefeb784984cd9962924a90386280f",
+  "run_id": "run-963eb6dd82a14b26851a3adad6d06bed",
+  "target_file": "delivery-manifest.json",
+  "manifest_sha256": "2293f5f084dc7f930393d13994bbfa338ad28d54d57ffdb17627125e63994edb",
+  "zip_sha256": "27b5738bb735abac6e56c878c053398eddd04b5575ef70ecc8bd895909277e59",
+  "network": {
+    "rpc_url": "https://testnet.chainlab.fun",
+    "chain_id": "31337",
+    "genesis_hash": "0x02f0e710b8cd892a4c07c37a9692f3fe855d4fd6e23163f3ab6e40aa3895df24",
+    "contract_address": "0x35887245652F53eA72c8D6a9FD595c9bE78Cb284",
+    "expected_account": "0x715790f90491a4f8b843c52ac182e1d6bea43a88"
+  },
+  "proof_path": "proofs/run-deliveries/delivery-e4fefeb784984cd9962924a90386280f.proof.json",
+  "expected_transactions": 1,
+  "reason": "One manifest digest binds this single-run frozen delivery",
+  "real_transaction_sent": false,
+  "simulated_proof_is_not_chainlab_proof": true
+}
