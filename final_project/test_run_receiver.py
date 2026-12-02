@@ -94,5 +94,16 @@ class ReceiverTests(unittest.TestCase):
         later=self.audit(digest,chain_runner=change)
         self.assertEqual(later['freshness'],'stale');self.assertFalse(later['record']['inputs_stable'])
 
+    def test_local_prerequisite_failures_never_start_rpc_process(self):
+        trusted=r.delivery.read(r.ROOT/'proofs/run-deliveries/delivery-e4fefeb784984cd9962924a90386280f.proof.json')
+        p=self.f.f.base/'proof.json';p.write_text(json.dumps(trusted))
+        self.assertEqual(r.proof_binding(self.folder,[])['status'],'verification_failed')
+        with patch.object(r.subprocess,'run',side_effect=AssertionError('No chain process for local failure')):
+            wrong=r.chain_check(self.folder,p)
+            self.assertEqual(wrong['status'],'verification_failed');self.assertFalse(wrong['rpc_queried'])
+            (self.folder/'reports/replay.json').write_bytes(b'changed')
+            bad=r.chain_check(self.folder,p)
+            self.assertEqual(bad['status'],'blocked');self.assertEqual(bad['stage'],'file_integrity');self.assertFalse(bad['rpc_queried'])
+
 
 if __name__=='__main__':unittest.main()

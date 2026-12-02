@@ -122,5 +122,36 @@ class WorkbenchTests(unittest.TestCase):
             path.write_text(json.dumps(proof));self.assertIsNone(wb.inspect_received(folder)['matching_proof'])
             proof['submitter']='expected';path.write_text(json.dumps(proof));self.assertEqual(wb.inspect_received(folder)['matching_proof'],proof)
 
+    def test_proof_download_is_managed_bound_and_original_bytes(self):
+        import shutil
+        did='delivery-e4fefeb784984cd9962924a90386280f'
+        trusted=wb.ROOT;store=self.root/'deliveries';folder=store/did
+        shutil.copytree(wb.rd.STORE/did,folder)
+        proof=self.root/'proofs/run-deliveries'/(did+'.proof.json');proof.parent.mkdir(parents=True)
+        original=(trusted/'proofs/run-deliveries'/(did+'.proof.json')).read_bytes();proof.write_bytes(original)
+        (self.root/'scripts').mkdir();shutil.copyfile(trusted/'scripts/chainlab-manifest.json',self.root/'scripts/chainlab-manifest.json')
+        with patch.object(wb,'ROOT',self.root),patch.object(wb.rd,'STORE',store):
+            self.assertEqual(wb.proof_download(did),original)
+            with self.assertRaises(ValueError):wb.proof_download('../.env')
+            p=json.loads(original);p['delivery_id']='delivery-'+'f'*32;proof.write_text(json.dumps(p))
+            with self.assertRaises(ValueError):wb.proof_download(did)
+            proof.write_bytes(original);manifest=folder/'delivery-manifest.json';manifest.write_bytes(manifest.read_bytes()+b' ')
+            with self.assertRaises(ValueError):wb.proof_download(did)
+
+    def test_selected_proof_inspection_has_no_rpc_and_no_implicit_trust_hash(self):
+        did='delivery-e4fefeb784984cd9962924a90386280f';folder=wb.rd.STORE/did
+        token=wb.grant(folder,'delivery')['token'];pt=wb.grant(wb.ROOT/'proofs/run-deliveries'/(did+'.proof.json'),'proof')['token']
+        with patch.object(wb.rr,'chain_check',side_effect=AssertionError('No RPC in inspection')):
+            result=wb.work('inspect_proof',wb.prepare('inspect_proof',dict(directory=token,proof=pt)))
+        self.assertEqual(result['status'],'match');self.assertFalse(result['rpc_queried']);self.assertNotIn('expected_sha256',result)
+        p=wb.prepare('receive',dict(directory=token,proof=pt));self.assertIsNone(p['expected_sha256'])
+
+    def test_proof_download_route_and_invalid_paths(self):
+        did='delivery-e4fefeb784984cd9962924a90386280f'
+        status,data=self.request('/api/workbench/proof-download/'+did);self.assertEqual(status,200)
+        self.assertEqual(json.loads(data)['record_id'],'13')
+        self.assertEqual(self.request('/api/workbench/proof-download/../../.env')[0],400)
+        self.assertEqual(self.request('/api/workbench/proof-download/not-an-id')[0],400)
+
 
 if __name__=='__main__':unittest.main()

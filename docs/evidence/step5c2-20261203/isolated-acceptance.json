@@ -1,0 +1,117 @@
+{
+  "results": {
+    "A-proof-only": {
+      "audit_id": "audit-732d475cc1244ec799a63e04bec79d6d",
+      "file": "pass",
+      "commitment": "not_authenticated",
+      "metadata": "pass",
+      "replay": "pass",
+      "observed_fills": 168,
+      "nav_days": 1765,
+      "blockchain": {
+        "publisher_status": "matches_configured_account",
+        "status": "pass",
+        "target": "run-delivery-manifest"
+      },
+      "overall": "verified_within_stated_scope",
+      "freshness": "current",
+      "historical_origin_authenticated": false,
+      "errors": []
+    },
+    "B-not-registered": {
+      "audit_id": "audit-025d2af831da4c4b99cb011132272a98",
+      "file": "pass",
+      "commitment": "not_authenticated",
+      "metadata": "pass",
+      "replay": "pass",
+      "observed_fills": 168,
+      "nav_days": 1765,
+      "blockchain": {
+        "reason": "No proof supplied; registration not established, no RPC queried",
+        "status": "not_registered"
+      },
+      "overall": "partial",
+      "freshness": "current",
+      "historical_origin_authenticated": false,
+      "errors": []
+    },
+    "C-file-altered": {
+      "audit_id": "audit-cf7f6eb4827645ba90a223e9feeecb75",
+      "file": "fail",
+      "commitment": "not_authenticated",
+      "metadata": "not_run",
+      "replay": "blocked",
+      "observed_fills": null,
+      "nav_days": null,
+      "blockchain": {
+        "reason": "File integrity failed; no chain query executed",
+        "rpc_queried": false,
+        "stage": "file_integrity",
+        "status": "blocked"
+      },
+      "overall": "failed",
+      "freshness": "current",
+      "historical_origin_authenticated": false,
+      "errors": []
+    },
+    "D-files-and-manifest-replaced": {
+      "audit_id": "audit-801a274ac6044b8dac29757f4159b3a2",
+      "file": "pass",
+      "commitment": "not_authenticated",
+      "metadata": "pass",
+      "replay": "fail",
+      "observed_fills": null,
+      "nav_days": null,
+      "blockchain": {
+        "note": "Local metadata match only; authenticity requires live verification against independently trusted configuration",
+        "record_id": "13",
+        "rpc_queried": false,
+        "stage": "local_proof_binding",
+        "status": "version_mismatch"
+      },
+      "overall": "failed",
+      "freshness": "current",
+      "historical_origin_authenticated": false,
+      "errors": []
+    },
+    "E-wrong-delivery-proof": {
+      "audit_id": "audit-4705179acc544ef29fbc2f4c9f528e70",
+      "file": "pass",
+      "commitment": "not_authenticated",
+      "metadata": "pass",
+      "replay": "pass",
+      "observed_fills": 168,
+      "nav_days": 1765,
+      "blockchain": {
+        "note": "Local metadata match only; authenticity requires live verification against independently trusted configuration",
+        "record_id": "13",
+        "rpc_queried": false,
+        "stage": "local_proof_binding",
+        "status": "verification_failed"
+      },
+      "overall": "failed",
+      "freshness": "current",
+      "historical_origin_authenticated": false,
+      "errors": []
+    }
+  },
+  "manual_expected_digest_used": false,
+  "all_calculation_stores_within_receiver_directory": true,
+  "calculation_store_accesses": [
+    "audits\\audit-732d475cc1244ec799a63e04bec79d6d\\receiver-runs",
+    "audits\\audit-732d475cc1244ec799a63e04bec79d6d\\receiver-runs",
+    "audits\\audit-732d475cc1244ec799a63e04bec79d6d\\receiver-runs",
+    "audits\\audit-025d2af831da4c4b99cb011132272a98\\receiver-runs",
+    "audits\\audit-025d2af831da4c4b99cb011132272a98\\receiver-runs",
+    "audits\\audit-025d2af831da4c4b99cb011132272a98\\receiver-runs",
+    "audits\\audit-801a274ac6044b8dac29757f4159b3a2\\receiver-runs",
+    "audits\\audit-801a274ac6044b8dac29757f4159b3a2\\receiver-runs",
+    "audits\\audit-801a274ac6044b8dac29757f4159b3a2\\receiver-runs",
+    "audits\\audit-4705179acc544ef29fbc2f4c9f528e70\\receiver-runs",
+    "audits\\audit-4705179acc544ef29fbc2f4c9f528e70\\receiver-runs",
+    "audits\\audit-4705179acc544ef29fbc2f4c9f528e70\\receiver-runs"
+  ],
+  "work_directory": "build\\step5c2\\receiver-010dacb7bcc44700ac91a58e49e2d24a",
+  "chain_evidence": "A: real Chainlab read-only; B: no proof/no query; C/D/E: local prerequisites fail before RPC",
+  "transactions_sent": 0
+}

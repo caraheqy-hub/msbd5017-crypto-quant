@@ -20,6 +20,20 @@ from unified_audit import atomic_new, now, validate_id
 
 JOBS={};GRANTS={};GUARD=threading.Lock();JOB_STORE=ROOT/'build/workbench-jobs'
 KINDS={'run_results','delivery','market_data','strategy_source','strategy_wasm','engine_binary','proof'}
+VERSION='Step 5C.2 · Blockchain-Anchored Delivery'
+
+
+def proof_binding(directory,proof):
+    return rr.proof_binding(directory,proof)
+
+def proof_download(did):
+    from research_delivery import valid_id
+    valid_id(did);folder=safe_path(rd.STORE,did)
+    if rd.verify(folder)['status']!='pass':raise ValueError('Frozen delivery integrity failed')
+    path=ri.regular(safe_path(ROOT/'proofs/run-deliveries',did+'.proof.json'))
+    data=path.read_bytes()
+    if proof_binding(folder,json.loads(data))['status']!='match':raise ValueError('Proof does not bind this delivery')
+    return data
 
 
 def run_summary(record):
@@ -110,7 +124,8 @@ def delivery_info(did):
     checked=rd.verify(folder);proof=ROOT/'proofs/run-deliveries'/(did+'.proof.json')
     return dict(manifest=rd.read(folder/'delivery-manifest.json'),verification=checked,summary=run_summary(rd.read(folder/'run-record.json')),
                 proof=rd.read(proof) if proof.is_file() else None,proof_scope='Saved receipt only; use receiver audit for a new live query',
-                zip_available=(rd.STORE/(did+'.zip')).is_file())
+                zip_available=(rd.STORE/(did+'.zip')).is_file(),
+                proof_binding=proof_binding(folder,rd.read(proof)) if proof.is_file() else dict(status='not_supplied',rpc_queried=False))
 
 
 def audit_list():
@@ -150,7 +165,7 @@ def analysis_info(aid):
 
 
 def get(resource):
-    if resource=='bootstrap':return dict(runs=run_list(),deliveries=delivery_list(),audits=audit_list())
+    if resource=='bootstrap':return dict(version=VERSION,runs=run_list(),deliveries=delivery_list(),audits=audit_list())
     kind,_,identity=resource.partition('/')
     if kind=='run':return ri.show_run(identity)
     if kind=='analyses':return analysis_list(identity)
@@ -168,7 +183,7 @@ def prepare(action,body):
     if not isinstance(body,dict):raise ValueError('Expected an object')
     allowed={'pick':{'kind'},'use_delivery':{'delivery_id'},'import':{'directory','market_data','strategy_source','strategy_wasm','engine_binary'},
              'analyze':{'run_id','mode'},'create':{'run_id','analysis_id'},'registration':{'delivery_id'},
-             'inspect_delivery':{'directory'},'verify':{'directory','expected_sha256'},'receive':{'directory','expected_sha256','proof','delivery_id','saved_proof_delivery_id'}}
+             'inspect_proof':{'directory','proof'},'inspect_delivery':{'directory'},'verify':{'directory','expected_sha256'},'receive':{'directory','expected_sha256','proof','delivery_id','saved_proof_delivery_id'}}
     if action not in allowed or set(body)-allowed[action]:raise ValueError('Unknown action/fields')
     p=dict(body)
     if action=='pick':
@@ -183,8 +198,9 @@ def prepare(action,body):
     if action=='analyze' and p.get('mode') not in ('analyze','diagnose','replay'):raise ValueError('Invalid calculation')
     if action=='create' and not ra.ID.fullmatch(p.get('analysis_id','')):raise ValueError('Invalid analysis ID')
     if action in ('registration','use_delivery'):delivery_info(p.get('delivery_id'))
-    if action in ('inspect_delivery','verify','receive'):
+    if action in ('inspect_delivery','inspect_proof','verify','receive'):
         p['directory']=selected(p.get('directory'),'delivery')
+    if action=='inspect_proof':p['proof']=selected(p.get('proof'),'proof')
     if action in ('verify','receive'):
         digest=p.get('expected_sha256')
         if digest and not re.fullmatch('[0-9a-f]{64}',digest):raise ValueError('Expected raw SHA-256')
@@ -209,6 +225,7 @@ def prepare(action,body):
 
 
 def work(action,p):
+    if action=='inspect_proof':return proof_binding(Path(p['directory']),rd.read(ri.regular(p['proof'])))
     if action=='inspect_delivery':return inspect_received(Path(p['directory']))
     if action=='use_delivery':
         info=delivery_info(p['delivery_id']);proof=info['proof']
@@ -232,6 +249,7 @@ def work(action,p):
     if action=='registration':
         info=delivery_info(p['delivery_id']);v=info['verification']
         if v['status']!='pass':raise ValueError('Frozen delivery integrity failed')
+        if info.get('proof_binding',{}).get('status') not in (None,'match','not_supplied'):raise ValueError('Saved proof binding failed')
         trust=rd.read(ROOT/'scripts/chainlab-manifest.json');did=p['delivery_id'];digest=v['manifest_sha256']
         return dict(delivery_id=did,manifest_sha256=digest,network={k:trust[k] for k in ['rpc_url','chain_id','contract_address','expected_account']},
                     saved_proof=info['proof'],transactions_sent=0,

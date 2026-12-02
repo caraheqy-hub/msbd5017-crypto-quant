@@ -173,6 +173,8 @@ class Handler(BaseHTTPRequestHandler):
             if self.path.startswith('/api/workbench/'):
                 import workbench_api as wb
                 resource=self.path.removeprefix('/api/workbench/')
+                if resource.startswith('proof-download/'):
+                    return self.send(200,wb.proof_download(resource.removeprefix('proof-download/')),'application/json; charset=utf-8')
                 if resource.startswith('download/'):
                     from research_delivery import valid_id
                     did=valid_id(resource.removeprefix('download/'))

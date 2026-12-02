@@ -1,0 +1,6 @@
+{
+  "files_checked": 3260,
+  "changed_or_missing": [],
+  "status": "pass",
+  "method": "Exact raw-byte SHA-256 before and after all tests"
+}

@@ -1,0 +1,18 @@
+...127.0.0.1 - - [03/Dec/2026 00:22:43] "GET / HTTP/1.1" 403 -
+127.0.0.1 - - [03/Dec/2026 00:22:43] "POST /api/workbench/pick HTTP/1.1" 403 -
+127.0.0.1 - - [03/Dec/2026 00:22:43] "POST /api/workbench/import HTTP/1.1" 400 -
+127.0.0.1 - - [03/Dec/2026 00:22:43] "POST /api/workbench/pick HTTP/1.1" 400 -
+127.0.0.1 - - [03/Dec/2026 00:22:43] "POST /api/workbench/anchor HTTP/1.1" 400 -
+..127.0.0.1 - - [03/Dec/2026 00:22:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 00:22:44] "GET /legacy HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 00:22:44] "GET /workbench.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 00:22:44] "GET /api/workbench/download/../../.env HTTP/1.1" 400 -
+127.0.0.1 - - [03/Dec/2026 00:22:44] "GET /api/workbench/run/../secret HTTP/1.1" 400 -
+...127.0.0.1 - - [03/Dec/2026 00:22:45] "GET /api/workbench/proof-download/delivery-e4fefeb784984cd9962924a90386280f HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 00:22:45] "GET /api/workbench/proof-download/../../.env HTTP/1.1" 400 -
+127.0.0.1 - - [03/Dec/2026 00:22:45] "GET /api/workbench/proof-download/not-an-id HTTP/1.1" 400 -
+.....
+----------------------------------------------------------------------
+Ran 13 tests in 6.907s
+
+OK

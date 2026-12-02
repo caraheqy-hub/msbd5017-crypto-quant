@@ -30,9 +30,32 @@ def capture(directory,proof=None):
     return dict(files=files,proof=receipt,tools={p:sha(ROOT/p) for p in TOOLS})
 
 
+def proof_binding(directory,proof):
+    """Local receipt binding only. Never claims a chain lookup or authentic registration."""
+    m=delivery.read(runs.regular(Path(directory)/'delivery-manifest.json'));trust=delivery.read(ROOT/'scripts/chainlab-manifest.json')
+    status='match'
+    if not isinstance(proof,dict):return dict(status='verification_failed',stage='local_proof_binding',rpc_queried=False,reason='Proof must be an object')
+    if proof.get('schema')!='msbd5017.proof.v1' or proof.get('target')!='run-delivery-manifest':status='verification_failed'
+    elif proof.get('delivery_id')!=m['delivery_id'] or proof.get('run_id')!=m['run_id']:status='verification_failed'
+    elif str(proof.get('sha256','')).lower()!='0x'+sha(Path(directory)/'delivery-manifest.json'):status='version_mismatch'
+    elif any(str(proof.get(k,'')).lower()!=str(trust[t]).lower() for k,t in [('chain_id','chain_id'),('genesis_hash','genesis_hash'),('contract_address','contract_address')]):status='configuration_mismatch'
+    elif str(proof.get('submitter','')).lower()!=str(trust['expected_account']).lower():status='publisher_untrusted'
+    return dict(status=status,record_id=proof.get('record_id'),stage='local_proof_binding',rpc_queried=False,
+                note='Local metadata match only; authenticity requires live verification against independently trusted configuration')
+
+
+
 def chain_check(directory,proof=None):
     if proof is None:
         return dict(status='not_registered',reason='No proof supplied; registration not established, no RPC queried')
+    # Fail closed before starting a network connection when local prerequisites fail.
+    try:
+        if delivery.verify(directory)['status']!='pass':
+            return dict(status='blocked',stage='file_integrity',rpc_queried=False,reason='File integrity failed; no chain query executed')
+        binding=proof_binding(directory,delivery.read(proof))
+        if binding['status']!='match':return binding
+    except (OSError,ValueError,KeyError,TypeError):
+        return dict(status='verification_failed',stage='local_proof_binding',rpc_queried=False,reason='Receipt or delivery could not be read safely')
     node=shutil.which('node')
     if not node:return dict(status='tool_error',reason='Node.js is required for read-only chain verification')
     env=clean_env();env.update(RUN_DELIVERY_ROOT=str(Path(directory).resolve()),RUN_DELIVERY_PROOF=str(Path(proof).resolve()))

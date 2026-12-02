@@ -1,0 +1,29 @@
+................warning: in the working copy of 'go.mod', LF will be replaced by CRLF the next time Git touches it
+.warning: in the working copy of 'go.mod', LF will be replaced by CRLF the next time Git touches it
+.....127.0.0.1 - - [03/Dec/2026 00:27:12] "POST /api/chain/ma60 HTTP/1.1" 403 -
+127.0.0.1 - - [03/Dec/2026 00:27:12] "POST /api/anchor/ma60 HTTP/1.1" 404 -
+..........................................................127.0.0.1 - - [03/Dec/2026 00:28:29] "GET /api/audits/ma60 HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 00:28:29] "GET /api/audit-record/audit-91443da934f5422b84bc59cc38d8bbe0 HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 00:28:29] "GET /api/audit-record/../../secret HTTP/1.1" 400 -
+127.0.0.1 - - [03/Dec/2026 00:28:29] "GET /api/audit-record/audit-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb HTTP/1.1" 404 -
+127.0.0.1 - - [03/Dec/2026 00:28:29] "POST /api/audit/ma60 HTTP/1.1" 403 -
+127.0.0.1 - - [03/Dec/2026 00:28:29] "POST /api/audit/other HTTP/1.1" 404 -
+127.0.0.1 - - [03/Dec/2026 00:28:29] "POST /api/audit/ma60 HTTP/1.1" 409 -
+.............127.0.0.1 - - [03/Dec/2026 00:28:42] "GET / HTTP/1.1" 403 -
+127.0.0.1 - - [03/Dec/2026 00:28:42] "POST /api/workbench/pick HTTP/1.1" 403 -
+127.0.0.1 - - [03/Dec/2026 00:28:42] "POST /api/workbench/import HTTP/1.1" 400 -
+127.0.0.1 - - [03/Dec/2026 00:28:42] "POST /api/workbench/pick HTTP/1.1" 400 -
+127.0.0.1 - - [03/Dec/2026 00:28:42] "POST /api/workbench/anchor HTTP/1.1" 400 -
+..127.0.0.1 - - [03/Dec/2026 00:28:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 00:28:43] "GET /legacy HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 00:28:43] "GET /workbench.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 00:28:43] "GET /api/workbench/download/../../.env HTTP/1.1" 400 -
+127.0.0.1 - - [03/Dec/2026 00:28:43] "GET /api/workbench/run/../secret HTTP/1.1" 400 -
+...127.0.0.1 - - [03/Dec/2026 00:28:45] "GET /api/workbench/proof-download/delivery-e4fefeb784984cd9962924a90386280f HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 00:28:45] "GET /api/workbench/proof-download/../../.env HTTP/1.1" 400 -
+127.0.0.1 - - [03/Dec/2026 00:28:45] "GET /api/workbench/proof-download/not-an-id HTTP/1.1" 400 -
+.....
+----------------------------------------------------------------------
+Ran 103 tests in 112.148s
+
+OK

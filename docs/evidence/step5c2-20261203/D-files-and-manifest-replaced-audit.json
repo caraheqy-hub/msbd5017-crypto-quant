@@ -1,0 +1,206 @@
+{
+  "record": {
+    "account": null,
+    "audit_id": "audit-801a274ac6044b8dac29757f4159b3a2",
+    "blockchain": {
+      "note": "Local metadata match only; authenticity requires live verification against independently trusted configuration",
+      "record_id": "13",
+      "rpc_queried": false,
+      "stage": "local_proof_binding",
+      "status": "version_mismatch"
+    },
+    "calculation_inputs_stable": true,
+    "completed_at": "2026-12-02T16:26:03.885339+00:00",
+    "delivery_id": "delivery-e4fefeb784984cd9962924a90386280f",
+    "diagnostic": {
+      "reason": "Calculation did not complete; see errors",
+      "status": "fail"
+    },
+    "errors": [],
+    "expected_manifest_sha256": null,
+    "file_check": {
+      "analysis_id": "analysis-db6f07e9b97344079495cd4ccd611811",
+      "commitment": "not_authenticated",
+      "delivery_id": "delivery-e4fefeb784984cd9962924a90386280f",
+      "files": [
+        {
+          "path": "analysis-record.json",
+          "status": "match"
+        },
+        {
+          "path": "audit-material.json",
+          "status": "match"
+        },
+        {
+          "path": "configs/execution.json",
+          "status": "match"
+        },
+        {
+          "path": "configs/strategy.json",
+          "status": "match"
+        },
+        {
+          "path": "materials/inputs/market-data.parquet",
+          "status": "match"
+        },
+        {
+          "path": "materials/inputs/strategy-source.go",
+          "status": "match"
+        },
+        {
+          "path": "materials/results/logs.parquet",
+          "status": "match"
+        },
+        {
+          "path": "materials/results/marks.parquet",
+          "status": "match"
+        },
+        {
+          "path": "materials/results/state.db/orders.parquet",
+          "status": "match"
+        },
+        {
+          "path": "materials/results/state.db/trades.parquet",
+          "status": "match"
+        },
+        {
+          "path": "materials/results/stats.yaml",
+          "status": "match"
+        },
+        {
+          "path": "reports/diagnostic.json",
+          "status": "match"
+        },
+        {
+          "path": "reports/replay.json",
+          "status": "match"
+        },
+        {
+          "path": "run-record.json",
+          "status": "match"
+        }
+      ],
+      "manifest_sha256": "9ee5c1438abe0c07b0a852d2838ae712b5f1459f958bc7aa985ca5eaf6d205dd",
+      "run_id": "run-963eb6dd82a14b26851a3adad6d06bed",
+      "scope": "File integrity and internal bindings only; no replay, origin authentication or chain query",
+      "status": "pass"
+    },
+    "full_historical_origin_authenticated": false,
+    "input_fingerprint": "9d2bcb63cc62c1a9fb186634a07f3de75c20a8dec6bd51cb1fc1532aa9f02d59",
+    "input_manifest": {
+      "files": [
+        {
+          "path": "analysis-record.json",
+          "sha256": "495034d97eb298debca695dab6d6dae4ec7d11305d7b68b5e15dd834ef0ad007"
+        },
+        {
+          "path": "audit-material.json",
+          "sha256": "9dc1e3262c602d6ba716fce6ffec30536280addaad91709782a8e9ecb2d8d555"
+        },
+        {
+          "path": "configs/execution.json",
+          "sha256": "6c1255f2d8779b19644035b69d834a5b45ba7ad920f89f6f35fee3645853fa35"
+        },
+        {
+          "path": "configs/strategy.json",
+          "sha256": "6249f85382bbb06c644bd64d179e8ac8480b0be8a2b8cd3964b85a28131781a0"
+        },
+        {
+          "path": "delivery-manifest.json",
+          "sha256": "9ee5c1438abe0c07b0a852d2838ae712b5f1459f958bc7aa985ca5eaf6d205dd"
+        },
+        {
+          "path": "materials/inputs/market-data.parquet",
+          "sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610"
+        },
+        {
+          "path": "materials/inputs/strategy-source.go",
+          "sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c"
+        },
+        {
+          "path": "materials/results/logs.parquet",
+          "sha256": "727d1f22f2c2126787de7ff990836b8cdc6b8fdb2f9c24399069a0ebde0ca8f7"
+        },
+        {
+          "path": "materials/results/marks.parquet",
+          "sha256": "3be4eb305ff687dbebd0b55e2e38179ddcb6236e26a3e5794f275cee76db4724"
+        },
+        {
+          "path": "materials/results/state.db/orders.parquet",
+          "sha256": "0d754374e4eecc15d75ba4a39759b7f30ee48ca8160997d9698823eacc491cae"
+        },
+        {
+          "path": "materials/results/state.db/trades.parquet",
+          "sha256": "26c9aabe2fbae06ce267c2292a6f3a477db85148de2bec37622c3c594f1f24c7"
+        },
+        {
+          "path": "materials/results/stats.yaml",
+          "sha256": "8f9d824738803e080d49167a07e7fceb53830fcb72c1fd4f1e8f97dcb7a70496"
+        },
+        {
+          "path": "reports/diagnostic.json",
+          "sha256": "92c2ec98fb81db5b4976d2360b31f07511dd1246cb7c57ffa83dcdac207d53d8"
+        },
+        {
+          "path": "reports/replay.json",
+          "sha256": "250f23090265eabfa5735e696564cb056de2fbf7e7d20eb9013fffdb80eb8538"
+        },
+        {
+          "path": "run-record.json",
+          "sha256": "b0d389ab501b349b09ba3f121a12de6ff0d9ce644197db7e7a5b2fd482608c14"
+        }
+      ],
+      "proof": {
+        "sha256": "36c3fa32b820666ce4ba50bb24f928378b4fd0086c66180db94979090dc6bf47",
+        "state": "present"
+      },
+      "tools": {
+        "bun.lock": "e465bb1180d2fd37b879a0103465adc18c5327d111d413d8916fcab75407608e",
+        "final_project/build_cases.py": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+        "final_project/independent_replay.py": "ab6ca0c324c2abb59645944dc741dec91771a1e2d2e9445becb70aa81ec541c3",
+        "final_project/regime_analysis.py": "dc2e755a8691ee07f825b5a98349716d023a4167d1991a3c3aff0f666a1df634",
+        "final_project/return_diagnostics.py": "f5d50fd5aa8d764268c00786ff0ca160605c61756107b3f225c457236c65e760",
+        "final_project/run_analysis.py": "a449a332ced5eb40c0f2779bc987d4d55b65c7508f3a123b616cf0bb0e8f6da6",
+        "final_project/run_delivery.py": "f9e183e6e93df88d75c192b952d7abff63021ca1f4e5eac08fc602587b337ff2",
+        "final_project/run_import.py": "8b7018366f01d1c88becf806c12d665f0d3221802fdc9db13914b6bcfebc456c",
+        "final_project/run_receiver.py": "4689c920602a4e0b74392a1eb07accdbfa1a17b9841bf661740809c169376afc",
+        "hardhat.config.ts": "841dacf0b1e9fd2e3fa4b986ac02278207f16c2a0f4cc3507d7e93f69cbdc60f",
+        "package.json": "7f61b453f7f00154b7e1613c7258db2d150ebde1b2d552f87da5676ad6a291bd",
+        "scripts/audit-tools.ts": "f84b2db3ef60ef0d4c420cdfb5c05cb2831aa039df07553bc5a9bc0ca923aade",
+        "scripts/chainlab-manifest.json": "7b014a23d21828fc995d267ada883d2eab8c41b204bda957ce432d68f0c12e35",
+        "scripts/chainlab-tools.ts": "22849a5c392b9736cc46fc98c8849795b6706304066df5095be95823a988a654",
+        "scripts/run-chain-tools.ts": "33fea0bd0f95397fd1cd4d3a02d39184c183c30333d1adb994fe419c0280ce00",
+        "scripts/verify-run-delivery.ts": "fa90018daa8d222a25002ff52d5c2f6698b92530882a6e3c8b8a8ee3f8e89600"
+      }
+    },
+    "inputs_stable": true,
+    "local_record_only": true,
+    "metadata_check": {
+      "scope": "Received raw stats compared with sender run metadata",
+      "status": "pass"
+    },
+    "overall_status": "failed",
+    "proof_path": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\step5c2\\receiver-010dacb7bcc44700ac91a58e49e2d24a\\received.proof.json",
+    "provenance": {
+      "build_identity": "unknown",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+      "runtime_input_identity": "unverified",
+      "source_identity": "unverified"
+    },
+    "received_directory": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\step5c2\\receiver-010dacb7bcc44700ac91a58e49e2d24a\\D",
+    "receiver_analysis_id": "analysis-48b11bbd75a94724a98385b42d9a8805",
+    "receiver_run_id": "run-e612edfcc7184926b664e1f82625fb9e",
+    "replay": {
+      "reason": "Calculation did not complete; see errors",
+      "status": "fail"
+    },
+    "schema_version": "group27.receiver-audit.v1",
+    "sender_analysis_id": "analysis-db6f07e9b97344079495cd4ccd611811",
+    "sender_run_id": "run-963eb6dd82a14b26851a3adad6d06bed",
+    "snapshot_fingerprint": "9d2bcb63cc62c1a9fb186634a07f3de75c20a8dec6bd51cb1fc1532aa9f02d59",
+    "started_at": "2026-12-02T16:26:02.725253+00:00"
+  },
+  "freshness": "current",
+  "chain_freshness": "historical_observation_not_requeried",
+  "scope": "Independent receiver computation under stated model; historical build/source identity not authenticated"
+}

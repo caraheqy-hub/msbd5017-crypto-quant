@@ -1,0 +1,34 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "service_version": "Step 5C.2 · Blockchain-Anchored Delivery",
+  "checks": [
+    {
+      "test": "Real browser ZIP and proof downloads preserve exact original bytes",
+      "result": "pass"
+    },
+    {
+      "test": "Local receipt refresh is not reported as live verification; no duplicate signing command",
+      "result": "pass"
+    },
+    {
+      "test": "Unregistered ZIP remains available; preparation displays explicit CLI and no proof download",
+      "result": "pass"
+    },
+    {
+      "test": "Formal service real Record13 proof-only audit, expected digest omitted",
+      "audit_id": "audit-aa16af02f00c4226a22628d7e42126c0",
+      "chain": "pass",
+      "result": "pass"
+    }
+  ],
+  "uncaught_errors": 0,
+  "transactions_sent": 0,
+  "native_picker": "Host automation helper unavailable. Browser uses real managed Record13 example; independent downloaded-directory audit is separately recorded.",
+  "api_actions": [
+    "/api/workbench/registration",
+    "/api/workbench/registration",
+    "/api/workbench/use_delivery",
+    "/api/workbench/inspect_delivery",
+    "/api/workbench/receive"
+  ]
+}
