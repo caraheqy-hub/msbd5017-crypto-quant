@@ -1,0 +1,9 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "removed_red_box_elements": true,
+  "language_and_navigation": true,
+  "selected_run_and_diagnostic_data": true,
+  "mobile_overflow": false,
+  "errors": [],
+  "transactions_sent": 0
+}

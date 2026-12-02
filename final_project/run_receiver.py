@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import uuid
+import sys
 
 import run_delivery as delivery
 import run_import as runs
@@ -58,7 +59,7 @@ def chain_check(directory,proof=None):
         return dict(status='verification_failed',stage='local_proof_binding',rpc_queried=False,reason='Receipt or delivery could not be read safely')
     node=shutil.which('node')
     if not node:return dict(status='tool_error',reason='Node.js is required for read-only chain verification')
-    env=clean_env();env.update(RUN_DELIVERY_ROOT=str(Path(directory).resolve()),RUN_DELIVERY_PROOF=str(Path(proof).resolve()))
+    env=clean_env();env.update(RUN_DELIVERY_ROOT=str(Path(directory).resolve()),RUN_DELIVERY_PROOF=str(Path(proof).resolve()),RUN_DELIVERY_PYTHON=sys.executable)
     try:
         p=subprocess.run([node,str(ROOT/'node_modules/hardhat/dist/src/cli.js'),'run','--no-compile',
                           'scripts/verify-run-delivery.ts','--network','chainlab'],cwd=ROOT,env=env,

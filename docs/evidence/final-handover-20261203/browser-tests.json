@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "test": "Default options grouped by native ID",
+      "result": "pass"
+    },
+    {
+      "test": "English real analysis and replay",
+      "result": "pass"
+    },
+    {
+      "test": "English delivery creates new version, repeated creation requires explicit consent",
+      "result": "pass"
+    },
+    {
+      "test": "Chinese real receiver review",
+      "result": "pass"
+    },
+    {
+      "test": "Real Record13 review, language switch preserves state/results and sends no POST",
+      "result": "pass"
+    },
+    {
+      "test": "Grouped run selector preserves independent EMA and Williams results",
+      "result": "pass"
+    },
+    {
+      "test": "Explicit historical stale analysis remains selected and cannot create current delivery",
+      "result": "pass"
+    },
+    {
+      "test": "Delivery filtering never silently replaces selected history",
+      "result": "pass"
+    },
+    {
+      "test": "Chinese real analysis, replay and delivery creation",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "result_audit": "audit-adc2eaea1b664dcaba83cd110099f1c0",
+  "base": "http://127.0.0.1:8765",
+  "transactions_sent": 0
+}

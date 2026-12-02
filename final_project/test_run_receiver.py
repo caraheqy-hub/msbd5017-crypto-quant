@@ -11,6 +11,18 @@ import run_delivery as d
 
 
 class ReceiverTests(unittest.TestCase):
+    def test_readonly_worker_uses_active_python_and_does_not_forward_secrets(self):
+        import sys
+        import os
+        from types import SimpleNamespace
+        proof=self.f.f.base/'python-test-proof.json';proof.write_text('{}')
+        with patch.object(r,'proof_binding',return_value=dict(status='match')),patch.object(r.shutil,'which',return_value='node'),patch.dict(os.environ,{'PRIVATE_KEY':'TEST_SENTINEL_NOT_A_KEY'}),patch.object(r.subprocess,'run',return_value=SimpleNamespace(stdout='RUN_CHAIN_RESULT {"status":"network_unavailable"}')) as worker:
+            result=r.chain_check(self.folder,proof)
+        env=worker.call_args.kwargs['env']
+        self.assertEqual(env['RUN_DELIVERY_PYTHON'],sys.executable)
+        self.assertNotIn('PRIVATE_KEY',env)
+        self.assertEqual(result['status'],'network_unavailable')
+
     def setUp(self):
         self.f=fixtures.RunDeliveryTests();self.f.setUp();self.addCleanup(self.f.doCleanups)
         self.made=self.f.create();self.folder=Path(self.made['directory']);self.store=self.f.f.base/'reviewer'

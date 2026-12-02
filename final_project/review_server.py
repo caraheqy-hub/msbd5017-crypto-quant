@@ -167,7 +167,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, (ROOT / 'final_project/workbench.html').read_bytes(), 'text/html; charset=utf-8')
             if self.path == '/legacy':
                 return self.send(200, (ROOT / 'final_project/review_page.html').read_bytes(), 'text/html; charset=utf-8')
-            if self.path in ('/workbench.js','/workbench.css'):
+            if self.path in ('/workbench.js','/workbench.css','/workbench-i18n.js'):
                 return self.send(200,(ROOT/'final_project'/self.path[1:]).read_bytes(),
                                  'text/javascript; charset=utf-8' if self.path.endswith('.js') else 'text/css; charset=utf-8')
             if self.path.startswith('/api/workbench/'):

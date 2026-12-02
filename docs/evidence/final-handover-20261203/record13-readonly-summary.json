@@ -1,0 +1,18 @@
+{
+  "audit_id": "audit-adc2eaea1b664dcaba83cd110099f1c0",
+  "delivery_id": "delivery-e4fefeb784984cd9962924a90386280f",
+  "completed_at": "2026-12-02T18:06:17.926088+00:00",
+  "overall_status": "verified_within_stated_scope",
+  "expected_manifest_sha256": null,
+  "full_historical_origin_authenticated": false,
+  "blockchain": {
+    "publisher_status": "matches_configured_account",
+    "status": "pass",
+    "target": "run-delivery-manifest"
+  },
+  "errors": [],
+  "file_status": "pass",
+  "replay_status": "pass",
+  "matched_fills": 168,
+  "nav_days": 1765
+}

@@ -1,0 +1,5 @@
+# Tested Windows workbench baseline (Python 3.11). Legacy requirements remain unchanged.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+PyYAML==6.0.2

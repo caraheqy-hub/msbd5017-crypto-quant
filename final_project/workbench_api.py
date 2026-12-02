@@ -20,7 +20,7 @@ from unified_audit import atomic_new, now, validate_id
 
 JOBS={};GRANTS={};GUARD=threading.Lock();JOB_STORE=ROOT/'build/workbench-jobs'
 KINDS={'run_results','delivery','market_data','strategy_source','strategy_wasm','engine_binary','proof'}
-VERSION='Step 5C.2 · Blockchain-Anchored Delivery'
+VERSION='Step 5C.3 · Research & Audit'
 
 
 def proof_binding(directory,proof):

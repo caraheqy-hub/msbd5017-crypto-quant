@@ -9,8 +9,20 @@ export const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 type Connection=Awaited<ReturnType<typeof network.create>>;
 type Policy=Parameters<typeof anchorAuditWithPolicy>[4];
 export type RunProof=AuditProof & {target:'run-delivery-manifest';delivery_id:string;run_id:string};
+// Set only by the locally trusted caller/terminal, never by received package data.
+export function resolvePython():string {
+ const configured=process.env.RUN_DELIVERY_PYTHON;
+ if(configured){
+  if(!isAbsolute(configured)||!existsSync(configured))throw Error('INVALID_TRUSTED_PYTHON_PATH');
+  return configured;
+ }
+ for(const p of ['.venv/Scripts/python.exe','build/diagnostics-venv/Scripts/python.exe']){
+  const full=join(root,p);if(existsSync(full))return full;
+ }
+ return 'python';
+}
 export function checkRunDelivery(folder:string,expected?:string){
- const python=existsSync(join(root,'build/diagnostics-venv/Scripts/python.exe'))?join(root,'build/diagnostics-venv/Scripts/python.exe'):'python';
+ const python=resolvePython();
  const args=['-X','utf8',join(root,'final_project/run_delivery.py'),'verify','--directory',resolve(folder)];
  if(expected)args.push('--expected-sha256',expected.replace(/^0x/,''));
  const r=JSON.parse(execFileSync(python,args,{cwd:root,encoding:'utf8',timeout:120000}));

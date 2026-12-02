@@ -1,0 +1,9 @@
+DEPRECATION: Loading egg at d:\anaconda\lib\site-packages\ldsc-1.0-py3.11.egg is deprecated. pip 23.3 will enforce this behaviour change. A possible replacement is to use pip for package installation..
+Requirement already satisfied: numpy==1.26.4 in d:\anaconda\lib\site-packages (from -r requirements-workbench.txt (line 2)) (1.26.4)
+Requirement already satisfied: pandas==2.2.3 in d:\anaconda\lib\site-packages (from -r requirements-workbench.txt (line 3)) (2.2.3)
+Requirement already satisfied: pyarrow==17.0.0 in d:\anaconda\lib\site-packages (from -r requirements-workbench.txt (line 4)) (17.0.0)
+Requirement already satisfied: PyYAML==6.0.2 in d:\anaconda\lib\site-packages (from -r requirements-workbench.txt (line 5)) (6.0.2)
+Requirement already satisfied: python-dateutil>=2.8.2 in d:\anaconda\lib\site-packages (from pandas==2.2.3->-r requirements-workbench.txt (line 3)) (2.8.2)
+Requirement already satisfied: pytz>=2020.1 in d:\anaconda\lib\site-packages (from pandas==2.2.3->-r requirements-workbench.txt (line 3)) (2023.3.post1)
+Requirement already satisfied: tzdata>=2022.7 in d:\anaconda\lib\site-packages (from pandas==2.2.3->-r requirements-workbench.txt (line 3)) (2023.3)
+Requirement already satisfied: six>=1.5 in d:\anaconda\lib\site-packages (from python-dateutil>=2.8.2->pandas==2.2.3->-r requirements-workbench.txt (line 3)) (1.16.0)

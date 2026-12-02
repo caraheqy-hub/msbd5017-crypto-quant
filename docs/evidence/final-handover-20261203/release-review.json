@@ -1,0 +1,11 @@
+{
+  "candidate_files": 58,
+  "credential_pattern_matches": 0,
+  "document_links_checked": true,
+  "ignored_personal_and_generated_files_excluded": true,
+  "scan_limits": "Pattern scan of staged text; not secret-free certification. Earlier reachable text-history scan covered 545 blobs. Image OCR/global keystore were not inspected.",
+  "remote_master": "daa4cf1",
+  "remote_only_commits": 2,
+  "local_only_commits_before_this_commit": 12,
+  "publication_permissions": "Full ledgers/market data/source exhibits/ZIP and repository license still require team confirmation."
+}
