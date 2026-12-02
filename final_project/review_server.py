@@ -164,7 +164,20 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(403, {'error': 'Local host only'})
         try:
             if self.path == '/':
+                return self.send(200, (ROOT / 'final_project/workbench.html').read_bytes(), 'text/html; charset=utf-8')
+            if self.path == '/legacy':
                 return self.send(200, (ROOT / 'final_project/review_page.html').read_bytes(), 'text/html; charset=utf-8')
+            if self.path in ('/workbench.js','/workbench.css'):
+                return self.send(200,(ROOT/'final_project'/self.path[1:]).read_bytes(),
+                                 'text/javascript; charset=utf-8' if self.path.endswith('.js') else 'text/css; charset=utf-8')
+            if self.path.startswith('/api/workbench/'):
+                import workbench_api as wb
+                resource=self.path.removeprefix('/api/workbench/')
+                if resource.startswith('download/'):
+                    from research_delivery import valid_id
+                    did=valid_id(resource.removeprefix('download/'))
+                    return self.send(200,(ROOT/'build/run-deliveries'/(did+'.zip')).read_bytes(),'application/zip')
+                return self.send(200,wb.get(resource))
             if self.path == '/api/deliveries':
                 from delivery_review import list_deliveries
                 return self.send(200, list_deliveries())
@@ -201,6 +214,17 @@ class Handler(BaseHTTPRequestHandler):
         origin = f'http://127.0.0.1:{self.server.server_port}'
         if not self.allowed() or self.headers.get('Origin') != origin or self.headers.get('X-Review-Request') != '1':
             return self.send(403, {'error': 'Same-origin review requests only'})
+        if self.path.startswith('/api/workbench/'):
+            try:
+                if self.headers.get('Transfer-Encoding') or self.headers.get('Content-Type')!='application/json':
+                    return self.send(400,{'error':'Expected bounded JSON'})
+                length=int(self.headers.get('Content-Length','0'))
+                if not 0<length<=16384:return self.send(400,{'error':'Invalid request size'})
+                import workbench_api as wb
+                data=json.loads(self.rfile.read(length))
+                return self.send(202,wb.start(self.path.removeprefix('/api/workbench/'),data,LOCK))
+            except BlockingIOError:return self.send(409,{'error':'Another operation is running'})
+            except (OSError,ValueError,KeyError,TypeError):return self.send(400,{'error':'Invalid selection or request'})
         if self.headers.get('Transfer-Encoding') or self.headers.get('Content-Length', '0') != '0':
             return self.send(400, {'error': 'Review actions take no request body'})
         parts = self.path.split('/')

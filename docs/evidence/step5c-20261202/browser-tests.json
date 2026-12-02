@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "test": "Selected MA60 actual diagnostic and replay through UI; duplicate click suppressed",
+      "result": "pass"
+    },
+    {
+      "test": "Explicit Run/Analysis pair creates a new real delivery and downloadable ZIP",
+      "delivery_id": "delivery-c600a56dab48451db308fed5dd89601e",
+      "analysis_id": "analysis-107978e28b8a4f9d9f38bfbeff3320ea",
+      "result": "pass"
+    },
+    {
+      "test": "Saved Record 13 and registration preparation; no repeat signing command",
+      "result": "pass"
+    },
+    {
+      "test": "Actual independent receiver audit with saved Record 13 proof through UI",
+      "replay": "pass",
+      "chain": "pass",
+      "audit_id": "audit-4338cacd49174e2692c85a8ab32e9f4a"
+    },
+    {
+      "test": "User historical Record13 audit is queryable",
+      "result": "pass"
+    },
+    {
+      "test": "Research results switch to selected run only",
+      "run_id": "run-d012c651b1b14bcb8f3df818eefbec41",
+      "fills": 390
+    },
+    {
+      "test": "Research results switch to selected run only",
+      "run_id": "run-6528ba5e31f248c9b2bac2aa30ffe261",
+      "fills": 172
+    },
+    {
+      "test": "Actual missing-material run returns blocked in UI",
+      "result": "blocked"
+    },
+    {
+      "test": "Actual single-run import with explicit test-authorized source tokens identifies duplicate, not a new backtest",
+      "result": "pass"
+    },
+    {
+      "test": "Modified isolated newly imported snapshot marks historical analysis stale and disables delivery",
+      "result": "pass"
+    },
+    {
+      "test": "Delayed previous-run response cannot overwrite current run",
+      "result": "pass"
+    }
+  ],
+  "uncaught_errors": 0,
+  "transactions_sent": 0,
+  "scope": "Real browser and backend; directory selection grants pre-authorized by QA process, OS native picker not driven automatically",
+  "api_actions": [
+    "/api/workbench/analyze",
+    "/api/workbench/create",
+    "/api/workbench/registration",
+    "/api/workbench/use_delivery",
+    "/api/workbench/verify",
+    "/api/workbench/receive",
+    "/api/workbench/analyze",
+    "/api/workbench/import",
+    "/api/workbench/analyze"
+  ]
+}

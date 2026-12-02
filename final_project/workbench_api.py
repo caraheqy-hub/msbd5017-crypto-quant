@@ -1,0 +1,241 @@
+"""Loopback workbench adapter. Native picker grants paths; fixed workers never sign."""
+import json
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import threading
+import subprocess
+import uuid
+import re
+import io
+import contextlib
+import os
+
+from review_workflow import ROOT, sha, safe_path
+import run_import as ri
+import run_analysis as ra
+import run_delivery as rd
+import run_receiver as rr
+from unified_audit import atomic_new, now, validate_id
+
+JOBS={};GRANTS={};GUARD=threading.Lock();JOB_STORE=ROOT/'build/workbench-jobs'
+KINDS={'run_results','delivery','market_data','strategy_source','strategy_wasm','engine_binary','proof'}
+
+
+def grant(path,kind):
+    if kind not in KINDS:raise ValueError('Unknown selection kind')
+    p=Path(os.path.abspath(path))
+    if kind in ('run_results','delivery'):
+        ri.regular(p/('stats.yaml' if kind=='run_results' else 'delivery-manifest.json'))
+    else:ri.regular(p)
+    token='selection-'+uuid.uuid4().hex
+    with GUARD:
+        if len(GRANTS)>=128:GRANTS.pop(next(iter(GRANTS)))
+        GRANTS[token]=(p,kind)
+    return dict(token=token,label=p.name,kind=kind)
+
+
+def selected(token,kind):
+    if not isinstance(token,str) or token not in GRANTS or GRANTS[token][1]!=kind:
+        raise ValueError('Choose the required material with the native picker')
+    return str(GRANTS[token][0])
+
+
+def analysis_list(run_id):
+    ri.show_run(run_id)
+    items=[]
+    if ra.STORE.exists():
+        for p in sorted(ra.STORE.glob('analysis-*/record.json')):
+            r=rd.read(p)
+            if r['run_id']==run_id:
+                v=ra.show_result(r['analysis_id']);items.append(dict(analysis_id=r['analysis_id'],mode=r['mode'],
+                    completed_at=r['completed_at'],diagnostic=r['diagnostic']['status'],replay=r['replay']['status'],freshness=v['freshness']))
+    return dict(run_id=run_id,analyses=items)
+
+
+def delivery_list():
+    items=[]
+    if rd.STORE.exists():
+        for p in sorted(rd.STORE.glob('delivery-*/delivery-manifest.json')):
+            m=rd.read(p);items.append(dict(delivery_id=m['delivery_id'],run_id=m['run_id'],analysis_id=m['analysis_id'],
+                                          created_at=m['created_at'],manifest_sha256=sha(p),
+                                          record_id=rd.read(ROOT/'proofs/run-deliveries'/(m['delivery_id']+'.proof.json'))['record_id']
+                                          if (ROOT/'proofs/run-deliveries'/(m['delivery_id']+'.proof.json')).is_file() else None))
+    return items
+
+
+def delivery_info(did):
+    from research_delivery import valid_id
+    valid_id(did);folder=safe_path(rd.STORE,did)
+    checked=rd.verify(folder);proof=ROOT/'proofs/run-deliveries'/(did+'.proof.json')
+    return dict(manifest=rd.read(folder/'delivery-manifest.json'),verification=checked,
+                proof=rd.read(proof) if proof.is_file() else None,proof_scope='Saved receipt only; use receiver audit for a new live query',
+                zip_available=(rd.STORE/(did+'.zip')).is_file())
+
+
+def audit_list():
+    records=[]
+    if rr.STORE.exists():
+        for p in sorted(rr.STORE.glob('audit-*/record.json')):
+            r=rd.read(p)
+            records.append(dict(audit_id=r['audit_id'],delivery_id=r.get('delivery_id'),completed_at=r['completed_at'],
+                                replay=r['replay']['status'],blockchain=r['blockchain']['status'],overall_status=r['overall_status']))
+    return records
+
+
+def analysis_info(aid):
+    value=ra.show_result(aid);r=value['record'];value['charts']=[];value['trades']=[]
+    if r.get('account') and r['diagnostic']['status']=='pass':
+        folder=safe_path(ra.STORE,aid)/'snapshot'
+        files={e['role']:e for e in r['input_manifest']['files'] if e['state']=='present'}
+        needed=[files.get('market_data'),files.get('trades')]
+        if all(e and sha(ri.regular(safe_path(folder,e['path'])))==e['sha256'] for e in needed):
+            import pandas as pd
+            import regime_analysis as regime
+            prices=safe_path(folder,files['market_data']['path']);ledger=safe_path(folder,files['trades']['path'])
+            tr=pd.read_parquet(ledger);tr['timestamp']=pd.to_datetime(tr.executed_at,utc=True)
+            tr=tr.sort_values('timestamp',kind='stable')
+            trades=[dict(day=t.timestamp.strftime('%Y-%m-%d'),symbol=t.symbol,side=t.order_type,
+                         qty=float(t.executed_qty),price=float(t.executed_price),fee=float(t.commission),cash_after=float(t.balance))
+                    for t in tr.itertuples()]
+            bars=regime.load_prices(prices);package=dict(daily_nav=r['account']['daily_nav'],trades=trades)
+            nav=regime.audit_nav(package,bars);benchmark=regime.buy_hold_nav(bars)
+            attribution=regime.replay_exposure_and_pnl(package,bars,nav)
+            value['charts']=[dict(day=day,nav=float(nav.loc[day]),benchmark=float(benchmark.loc[day]),
+                                  exposure=float(attribution.loc[day,'strategy_close_exposure']),
+                                  cost=float(attribution.loc[day,'fee_return_contribution'])) for day in bars.index]
+            value['trades']=trades
+    return ra.finite(value)
+
+
+def get(resource):
+    if resource=='bootstrap':return dict(runs=ri.list_runs()['runs'],deliveries=delivery_list(),audits=audit_list())
+    kind,_,identity=resource.partition('/')
+    if kind=='run':return ri.show_run(identity)
+    if kind=='analyses':return analysis_list(identity)
+    if kind=='analysis':return analysis_info(identity)
+    if kind=='delivery':return delivery_info(identity)
+    if kind=='audit':return rr.view(identity)
+    if kind=='job':
+        with GUARD:
+            if identity not in JOBS:raise ValueError('Unknown job')
+            return dict(JOBS[identity])
+    raise ValueError('Unknown workbench resource')
+
+
+def prepare(action,body):
+    if not isinstance(body,dict):raise ValueError('Expected an object')
+    allowed={'pick':{'kind'},'use_delivery':{'delivery_id'},'import':{'directory','market_data','strategy_source','strategy_wasm','engine_binary'},
+             'analyze':{'run_id','mode'},'create':{'run_id','analysis_id'},'registration':{'delivery_id'},
+             'verify':{'directory','expected_sha256'},'receive':{'directory','expected_sha256','proof','delivery_id'}}
+    if action not in allowed or set(body)-allowed[action]:raise ValueError('Unknown action/fields')
+    p=dict(body)
+    if action=='pick':
+        if p.get('kind') not in KINDS:raise ValueError('Unknown picker')
+    if action=='import':
+        p['directory']=selected(p.get('directory'),'run_results')
+        for k in ['market_data','strategy_source','strategy_wasm','engine_binary']:
+            if p.get(k):p[k]=selected(p[k],k)
+            else:p.pop(k,None)
+    if action in ('analyze','create'):
+        ri.show_run(p.get('run_id'))
+    if action=='analyze' and p.get('mode') not in ('analyze','diagnose','replay'):raise ValueError('Invalid calculation')
+    if action=='create' and not ra.ID.fullmatch(p.get('analysis_id','')):raise ValueError('Invalid analysis ID')
+    if action in ('registration','use_delivery'):delivery_info(p.get('delivery_id'))
+    if action in ('verify','receive'):
+        p['directory']=selected(p.get('directory'),'delivery')
+        digest=p.get('expected_sha256')
+        if digest and not re.fullmatch('[0-9a-f]{64}',digest):raise ValueError('Expected raw SHA-256')
+        if not digest:p['expected_sha256']=None
+        if p.get('proof'):p['proof']=selected(p['proof'],'proof')
+        else:p.pop('proof',None)
+        if p.get('delivery_id'):
+            # Only a locally stored matching receipt can be used via a known delivery ID.
+            info=delivery_info(p['delivery_id']);m=rd.read(Path(p['directory'])/'delivery-manifest.json')
+            if m['delivery_id']!=p['delivery_id']:raise ValueError('Receipt belongs to another delivery')
+            proof=ROOT/'proofs/run-deliveries'/(p['delivery_id']+'.proof.json')
+            if proof.is_file() and 'proof' not in p:p['proof']=str(proof)
+            p.pop('delivery_id')
+    return p
+
+
+def work(action,p):
+    if action=='use_delivery':
+        info=delivery_info(p['delivery_id']);proof=info['proof']
+        return dict(path=str(safe_path(rd.STORE,p['delivery_id'])),kind='delivery',delivery_id=p['delivery_id'],
+                    expected_sha256=proof['sha256'].removeprefix('0x') if proof else info['verification']['manifest_sha256'])
+    if action=='pick':
+        import tkinter as tk
+        from tkinter import filedialog
+        root=tk.Tk();root.withdraw();root.attributes('-topmost',True)
+        filters={'market_data':[('Market data','*.parquet')],'strategy_source':[('Go source','*.go')],
+                 'strategy_wasm':[('WASM','*.wasm')],'engine_binary':[('Engine','*.exe')],'proof':[('Proof JSON','*.json')]}
+        try:path=filedialog.askdirectory(title='Select local research directory') if p['kind'] in ('run_results','delivery') else filedialog.askopenfilename(title='Select '+p['kind'],filetypes=filters[p['kind']])
+        finally:root.destroy()
+        return dict(path=path,kind=p['kind'],cancelled=not bool(path))
+    if action=='import':
+        record=ri.import_run(Path(p.pop('directory')),**p)
+        duplicates=[r['run_id'] for r in ri.list_runs()['runs'] if r.get('native_run_id')==record['native_run_id'] and r['run_id']!=record['run_id']]
+        return dict(record=record,duplicate_imports=duplicates,note='Importing an existing run does not execute a new backtest')
+    if action=='analyze':return ra.execute(p['run_id'],p['mode'])
+    if action=='create':return rd.create(p['run_id'],p['analysis_id'])
+    if action=='registration':
+        info=delivery_info(p['delivery_id']);v=info['verification']
+        if v['status']!='pass':raise ValueError('Frozen delivery integrity failed')
+        trust=rd.read(ROOT/'scripts/chainlab-manifest.json');did=p['delivery_id'];digest=v['manifest_sha256']
+        return dict(delivery_id=did,manifest_sha256=digest,network={k:trust[k] for k in ['rpc_url','chain_id','contract_address','expected_account']},
+                    saved_proof=info['proof'],transactions_sent=0,
+                    warning='Terminal command only. Executing it signs and sends ONE transaction. Do not re-register an already registered version.',
+                    command=None if info['proof'] else f"$env:RUN_DELIVERY_ID = '{did}'\n$env:RUN_DELIVERY_APPROVAL = '{digest}'\nbunx hardhat run --no-compile scripts/anchor-run-delivery.ts --network chainlab")
+    if action=='verify':return rd.verify(Path(p['directory']),p['expected_sha256'])
+    if action=='receive':return rr.audit(Path(p['directory']),p['expected_sha256'],Path(p['proof']) if p.get('proof') else None)
+    raise ValueError('Unknown action')
+
+
+def start(action,body,lock):
+    payload=prepare(action,body)
+    if not lock.acquire(blocking=False):raise BlockingIOError('Another operation is running')
+    try:
+        job_id='job-'+uuid.uuid4().hex;folder=JOB_STORE/job_id;folder.mkdir(parents=True,exist_ok=False)
+        atomic_new(folder/'request.json',dict(action=action,payload=payload))
+    except Exception:
+        lock.release();raise
+    with GUARD:
+        if len(JOBS)>128:
+            completed=next((k for k,v in JOBS.items() if v['status']!='running'),None)
+            if completed:JOBS.pop(completed)
+        JOBS[job_id]=dict(job_id=job_id,status='running',started_at=now(),action=action)
+    def run():
+        result=None;status='failed';error=None
+        try:
+            proc=subprocess.run([sys.executable,'-I','-X','utf8',str(Path(__file__).resolve()),'--job',str(folder/'request.json')],
+                                cwd=ROOT,stdin=subprocess.DEVNULL,capture_output=True,text=True,encoding='utf8',timeout=180)
+            if proc.returncode:
+                try:error=json.loads(proc.stdout).get('worker_error')
+                except (ValueError,AttributeError):pass
+                raise ValueError('Trusted worker failed')
+            result=json.loads(proc.stdout)
+            if action in ('pick','use_delivery') and not result.get('cancelled'):
+                chosen=grant(result['path'],result['kind'])
+                result={**chosen,**{k:result[k] for k in ['delivery_id','expected_sha256'] if k in result}}
+            status='completed'
+        except subprocess.TimeoutExpired:error='Operation timed out; check history before retrying';status='timeout'
+        except Exception:error=error or 'Operation failed; check selected IDs, freshness, files and permissions'
+        finally:
+            data=dict(job_id=job_id,action=action,status=status,completed_at=now(),result=result,error=error)
+            atomic_new(folder/'result.json',data)
+            with GUARD:JOBS[job_id]=data
+            lock.release()
+    threading.Thread(target=run,daemon=True).start()
+    return dict(job_id=job_id,status='running')
+
+
+if __name__=='__main__':
+    try:
+        if len(sys.argv)!=3 or sys.argv[1]!='--job':raise ValueError('Internal worker only')
+        request=rd.read(Path(sys.argv[2]));buf=io.StringIO()
+        with contextlib.redirect_stdout(buf):result=work(request['action'],request['payload'])
+        print(json.dumps(ra.finite(result),ensure_ascii=False,allow_nan=False))
+    except Exception as error:
+        print(json.dumps(dict(worker_error=str(error)[:200] if isinstance(error,ValueError) else 'Worker failed; inspect permissions or saved records')))
+        sys.exit(1)

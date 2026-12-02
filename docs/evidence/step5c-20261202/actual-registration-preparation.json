@@ -1,0 +1,14 @@
+{
+  "delivery_id": "delivery-c600a56dab48451db308fed5dd89601e",
+  "manifest_sha256": "8638d164ed47e23f7909cbe6331f23d96b30faeba0ea3caf4a439774c1680199",
+  "network": {
+    "rpc_url": "https://testnet.chainlab.fun",
+    "chain_id": "31337",
+    "contract_address": "0x35887245652F53eA72c8D6a9FD595c9bE78Cb284",
+    "expected_account": "0x715790f90491a4f8b843c52ac182e1d6bea43a88"
+  },
+  "saved_proof": null,
+  "transactions_sent": 0,
+  "warning": "Terminal command only. Executing it signs and sends ONE transaction. Do not re-register an already registered version.",
+  "command": "$env:RUN_DELIVERY_ID = 'delivery-c600a56dab48451db308fed5dd89601e'\n$env:RUN_DELIVERY_APPROVAL = '8638d164ed47e23f7909cbe6331f23d96b30faeba0ea3caf4a439774c1680199'\nbunx hardhat run --no-compile scripts/anchor-run-delivery.ts --network chainlab"
+}

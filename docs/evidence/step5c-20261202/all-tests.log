@@ -1,0 +1,123 @@
+test_all_trusted_sources_and_four_profiles (test_delivery_registration.RegistrationTests.test_all_trusted_sources_and_four_profiles) ... ok
+test_explicit_raw_profiles_never_normalize_unapproved_bytes (test_delivery_registration.RegistrationTests.test_explicit_raw_profiles_never_normalize_unapproved_bytes) ... ok
+test_external_receipt_attach_is_unverified_and_immutable (test_delivery_registration.RegistrationTests.test_external_receipt_attach_is_unverified_and_immutable) ... ok
+test_new_receipt_reads_structured_readonly_statuses (test_delivery_registration.RegistrationTests.test_new_receipt_reads_structured_readonly_statuses) ... ok
+test_pending_journal_is_blocked_not_registered_or_tampered (test_delivery_registration.RegistrationTests.test_pending_journal_is_blocked_not_registered_or_tampered) ... ok
+test_changed_deleted_and_undeclared (test_research_delivery.DeliveryTests.test_changed_deleted_and_undeclared) ... ok
+test_delivered_tools_are_rejected_never_executed (test_research_delivery.DeliveryTests.test_delivered_tools_are_rejected_never_executed) ... ok
+test_duplicate_traversal_and_case_alias_rejected (test_research_delivery.DeliveryTests.test_duplicate_traversal_and_case_alias_rejected) ... ok
+test_invalid_delivery_identifier (test_research_delivery.DeliveryTests.test_invalid_delivery_identifier) ... ok
+test_package_tamper_detected_and_not_relabelled_registered (test_research_delivery.DeliveryTests.test_package_tamper_detected_and_not_relabelled_registered) ... ok
+test_partial_public_material_not_a_review_pass (test_research_delivery.DeliveryTests.test_partial_public_material_not_a_review_pass) ... ok
+test_real_receiver_replay_guard_and_history_stale (test_research_delivery.DeliveryTests.test_real_receiver_replay_guard_and_history_stale) ... ok
+test_receive_intact_no_overwrite (test_research_delivery.DeliveryTests.test_receive_intact_no_overwrite) ... ok
+test_registration_policy_changes_during_review_block_current_result (test_research_delivery.DeliveryTests.test_registration_policy_changes_during_review_block_current_result) ... ok
+test_reviewer_uses_independent_programs_and_config (test_research_delivery.DeliveryTests.test_reviewer_uses_independent_programs_and_config) ... ok
+test_run_binding_detects_manifest_rehash_attack (test_research_delivery.DeliveryTests.test_run_binding_detects_manifest_rehash_attack) ... ok
+test_changed_copy_is_rejected (test_research_delivery.SourceCaptureTests.test_changed_copy_is_rejected) ... warning: in the working copy of 'go.mod', LF will be replaced by CRLF the next time Git touches it
+ok
+test_snapshot_copies_actual_bytes_and_keeps_source_inventory (test_research_delivery.SourceCaptureTests.test_snapshot_copies_actual_bytes_and_keeps_source_inventory) ... warning: in the working copy of 'go.mod', LF will be replaced by CRLF the next time Git touches it
+ok
+test_network_error_is_not_reported_as_tampering (test_review_server.ServerTests.test_network_error_is_not_reported_as_tampering) ... ok
+test_replay_does_not_execute_when_sources_changed (test_review_server.ServerTests.test_replay_does_not_execute_when_sources_changed) ... ok
+test_success_uses_only_fixed_readonly_command (test_review_server.ServerTests.test_success_uses_only_fixed_readonly_command) ... ok
+test_three_case_parameters_and_version_records (test_review_server.ServerTests.test_three_case_parameters_and_version_records) ... ok
+test_unknown_routes_and_cross_origin_actions_are_rejected (test_review_server.ServerTests.test_unknown_routes_and_cross_origin_actions_are_rejected) ... 127.0.0.1 - - [02/Dec/2026 21:51:27] "POST /api/chain/ma60 HTTP/1.1" 403 -
+127.0.0.1 - - [02/Dec/2026 21:51:27] "POST /api/anchor/ma60 HTTP/1.1" 404 -
+ok
+test_altered_chain_configuration_is_not_accepted (test_review_workflow.VerificationTests.test_altered_chain_configuration_is_not_accepted) ... ok
+test_changed_source_blocks_script_execution (test_review_workflow.VerificationTests.test_changed_source_blocks_script_execution) ... ok
+test_changed_source_is_detected (test_review_workflow.VerificationTests.test_changed_source_is_detected) ... ok
+test_duplicate_manifest_entries_rejected (test_review_workflow.VerificationTests.test_duplicate_manifest_entries_rejected) ... ok
+test_empty_manifest_rejected (test_review_workflow.VerificationTests.test_empty_manifest_rejected) ... ok
+test_missing_proof_not_online_pass (test_review_workflow.VerificationTests.test_missing_proof_not_online_pass) ... ok
+test_missing_source_is_not_tampering_pass (test_review_workflow.VerificationTests.test_missing_source_is_not_tampering_pass) ... ok
+test_modified_proof_is_detected (test_review_workflow.VerificationTests.test_modified_proof_is_detected) ... ok
+test_original_package_matches_saved_proof_without_online_claim (test_review_workflow.VerificationTests.test_original_package_matches_saved_proof_without_online_claim) ... ok
+test_original_source_matches (test_review_workflow.VerificationTests.test_original_source_matches) ... ok
+test_package_source_binding_detects_changed_config (test_review_workflow.VerificationTests.test_package_source_binding_detects_changed_config) ... ok
+test_review_records_cannot_be_overwritten (test_review_workflow.VerificationTests.test_review_records_cannot_be_overwritten) ... ok
+test_skip_replay_does_not_report_calculation_pass (test_review_workflow.VerificationTests.test_skip_replay_does_not_report_calculation_pass) ... ok
+test_trade_tampering_detected (test_review_workflow.VerificationTests.test_trade_tampering_detected) ... ok
+test_undeclared_source_bindings_not_pass (test_review_workflow.VerificationTests.test_undeclared_source_bindings_not_pass) ... ok
+test_untrusted_paths_rejected (test_review_workflow.VerificationTests.test_untrusted_paths_rejected) ... ok
+test_change_during_calculation_never_current (test_run_analysis.RunAnalysisTests.test_change_during_calculation_never_current) ... ok
+test_execution_rules_and_source_are_not_guessed (test_run_analysis.RunAnalysisTests.test_execution_rules_and_source_are_not_guessed) ... ok
+test_invalid_result_id_and_error_record_saved (test_run_analysis.RunAnalysisTests.test_invalid_result_id_and_error_record_saved) ... ok
+test_missing_prices_blocked_and_custom_strategy_unsupported (test_run_analysis.RunAnalysisTests.test_missing_prices_blocked_and_custom_strategy_unsupported) ... ok
+test_nonhistorical_dates_period_and_count_pass_without_other_cases (test_run_analysis.RunAnalysisTests.test_nonhistorical_dates_period_and_count_pass_without_other_cases) ... ok
+test_tampered_import_is_blocked_and_earlier_result_becomes_stale (test_run_analysis.RunAnalysisTests.test_tampered_import_is_blocked_and_earlier_result_becomes_stale) ... ok
+test_valid_file_but_wrong_trade_fails_calculation (test_run_analysis.RunAnalysisTests.test_valid_file_but_wrong_trade_fails_calculation) ... ok
+test_zero_trades_and_separate_operations_and_unique_records (test_run_analysis.RunAnalysisTests.test_zero_trades_and_separate_operations_and_unique_records) ... ok
+test_duplicate_and_traversal_and_unexpected_script_rejected (test_run_delivery.RunDeliveryTests.test_duplicate_and_traversal_and_unexpected_script_rejected) ... ok
+test_file_modified_missing_and_manifest_tamper (test_run_delivery.RunDeliveryTests.test_file_modified_missing_and_manifest_tamper) ... ok
+test_input_change_during_freeze_rejected (test_run_delivery.RunDeliveryTests.test_input_change_during_freeze_rejected) ... ok
+test_limited_blocked_and_unsupported_deliveries (test_run_delivery.RunDeliveryTests.test_limited_blocked_and_unsupported_deliveries) ... ok
+test_repeated_delivery_is_unique_and_never_overwrites (test_run_delivery.RunDeliveryTests.test_repeated_delivery_is_unique_and_never_overwrites) ... ok
+test_wrong_pair_and_stale_analysis_rejected (test_run_delivery.RunDeliveryTests.test_wrong_pair_and_stale_analysis_rejected) ... ok
+test_zip_portable_without_original_directories (test_run_delivery.RunDeliveryTests.test_zip_portable_without_original_directories) ... ok
+test_arbitrary_strategy_and_repeated_native_id_have_independent_identity (test_run_import.RunImportTests.test_arbitrary_strategy_and_repeated_native_id_have_independent_identity) ... ok
+test_changed_copy_aborts_and_hidden_staging_is_not_listed (test_run_import.RunImportTests.test_changed_copy_aborts_and_hidden_staging_is_not_listed) ... ok
+test_collision_refuses_overwrite (test_run_import.RunImportTests.test_collision_refuses_overwrite) ... ok
+test_explicit_sources_are_unverified_not_historical_build_proof (test_run_import.RunImportTests.test_explicit_sources_are_unverified_not_historical_build_proof) ... ok
+test_link_and_size_limit_rejected (test_run_import.RunImportTests.test_link_and_size_limit_rejected) ... ok
+test_missing_optional_materials_and_missing_ledger_do_not_fake_completeness (test_run_import.RunImportTests.test_missing_optional_materials_and_missing_ledger_do_not_fake_completeness) ... ok
+test_no_supplied_code_or_outside_paths_read (test_run_import.RunImportTests.test_no_supplied_code_or_outside_paths_read) ... ok
+test_snapshot_tamper_does_not_rewrite_import_record (test_run_import.RunImportTests.test_snapshot_tamper_does_not_rewrite_import_record) ... ok
+test_unsafe_yaml_and_multiple_runs_rejected (test_run_import.RunImportTests.test_unsafe_yaml_and_multiple_runs_rejected) ... ok
+test_independent_replay_after_sender_stores_removed (test_run_receiver.ReceiverTests.test_independent_replay_after_sender_stores_removed) ... ok
+test_missing_file_rejected_and_old_record_stales_without_overwrite (test_run_receiver.ReceiverTests.test_missing_file_rejected_and_old_record_stales_without_overwrite) ... ok
+test_missing_materials_and_unknown_strategy_remain_limited (test_run_receiver.ReceiverTests.test_missing_materials_and_unknown_strategy_remain_limited) ... ok
+test_mock_publisher_and_network_outcomes_separate_from_calculation (test_run_receiver.ReceiverTests.test_mock_publisher_and_network_outcomes_separate_from_calculation) ... ok
+test_same_time_file_and_manifest_replacement_rejected_by_original_pin (test_run_receiver.ReceiverTests.test_same_time_file_and_manifest_replacement_rejected_by_original_pin) ... ok
+test_sender_pass_does_not_override_actual_bad_trades (test_run_receiver.ReceiverTests.test_sender_pass_does_not_override_actual_bad_trades) ... ok
+test_sender_provenance_not_trusted_and_mid_audit_change_stales (test_run_receiver.ReceiverTests.test_sender_provenance_not_trusted_and_mid_audit_change_stales) ... ok
+test_A_full_pass_and_canonical_manifest (test_unified_audit.UnifiedTests.test_A_full_pass_and_canonical_manifest) ... ok
+test_B_tampered_package_replay_and_chain_fail (test_unified_audit.UnifiedTests.test_B_tampered_package_replay_and_chain_fail) ... ok
+test_C_changed_source_blocks_replay_but_not_chain (test_unified_audit.UnifiedTests.test_C_changed_source_blocks_replay_but_not_chain) ... ok
+test_D_missing_prices_preserved_in_manifest (test_unified_audit.UnifiedTests.test_D_missing_prices_preserved_in_manifest) ... ok
+test_E_network_unavailable_is_partial_not_tampering (test_unified_audit.UnifiedTests.test_E_network_unavailable_is_partial_not_tampering) ... ok
+test_F_publisher_untrusted (test_unified_audit.UnifiedTests.test_F_publisher_untrusted) ... ok
+test_G_any_dependency_change_stales_without_rewriting_record (test_unified_audit.UnifiedTests.test_G_any_dependency_change_stales_without_rewriting_record) ... ok
+test_H_change_during_run_invalidates_even_if_restored_later (test_unified_audit.UnifiedTests.test_H_change_during_run_invalidates_even_if_restored_later) ... ok
+test_I_K_history_two_unique_records_no_overwrite (test_unified_audit.UnifiedTests.test_I_K_history_two_unique_records_no_overwrite) ... ok
+test_L_http_security_concurrency_and_record_refresh (test_unified_audit.UnifiedTests.test_L_http_security_concurrency_and_record_refresh) ... 127.0.0.1 - - [02/Dec/2026 21:52:36] "GET /api/audits/ma60 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 21:52:36] "GET /api/audit-record/audit-28951f9bfe194c97adf194391c27162c HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 21:52:36] "GET /api/audit-record/../../secret HTTP/1.1" 400 -
+127.0.0.1 - - [02/Dec/2026 21:52:36] "GET /api/audit-record/audit-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb HTTP/1.1" 404 -
+127.0.0.1 - - [02/Dec/2026 21:52:36] "POST /api/audit/ma60 HTTP/1.1" 403 -
+127.0.0.1 - - [02/Dec/2026 21:52:36] "POST /api/audit/other HTTP/1.1" 404 -
+127.0.0.1 - - [02/Dec/2026 21:52:36] "POST /api/audit/ma60 HTTP/1.1" 409 -
+ok
+test_L_timeout_and_exceptions_saved_chain_still_runs (test_unified_audit.UnifiedTests.test_L_timeout_and_exceptions_saved_chain_still_runs) ... ok
+test_chain_command_is_empty_wallet_snapshot_no_compile (test_unified_audit.UnifiedTests.test_chain_command_is_empty_wallet_snapshot_no_compile) ... ok
+test_interruption_and_journal_recovery (test_unified_audit.UnifiedTests.test_interruption_and_journal_recovery) ... ok
+test_manifest_undeclared_unreadable_and_snapshot_mutation (test_unified_audit.UnifiedTests.test_manifest_undeclared_unreadable_and_snapshot_mutation) ... ok
+test_missing_proof_is_not_registered (test_unified_audit.UnifiedTests.test_missing_proof_is_not_registered) ... ok
+test_unapproved_program_never_executed (test_unified_audit.UnifiedTests.test_unapproved_program_never_executed) ... ok
+test_all_real_sources_and_each_changed_or_missing_copy (test_verify_case_sources.CaseSourcesTests.test_all_real_sources_and_each_changed_or_missing_copy) ... ok
+test_missing_hash_does_not_pass (test_verify_case_sources.CaseSourcesTests.test_missing_hash_does_not_pass) ... ok
+test_wrong_case_schema_and_hash_rejected (test_verify_case_sources.CaseSourcesTests.test_wrong_case_schema_and_hash_rejected) ... ok
+test_cancelled_native_picker_mock_is_not_success_import (test_workbench.WorkbenchTests.test_cancelled_native_picker_mock_is_not_success_import) ... ok
+test_concurrency_and_timeout_release_lock (test_workbench.WorkbenchTests.test_concurrency_and_timeout_release_lock) ... ok
+test_grants_bound_to_explicit_role (test_workbench.WorkbenchTests.test_grants_bound_to_explicit_role) ... ok
+test_host_origin_body_and_command_rejected (test_workbench.WorkbenchTests.test_host_origin_body_and_command_rejected) ... 127.0.0.1 - - [02/Dec/2026 21:52:48] "GET / HTTP/1.1" 403 -
+127.0.0.1 - - [02/Dec/2026 21:52:48] "POST /api/workbench/pick HTTP/1.1" 403 -
+127.0.0.1 - - [02/Dec/2026 21:52:48] "POST /api/workbench/import HTTP/1.1" 400 -
+127.0.0.1 - - [02/Dec/2026 21:52:48] "POST /api/workbench/pick HTTP/1.1" 400 -
+127.0.0.1 - - [02/Dec/2026 21:52:48] "POST /api/workbench/anchor HTTP/1.1" 400 -
+ok
+test_new_root_and_legacy_and_static_navigation (test_workbench.WorkbenchTests.test_new_root_and_legacy_and_static_navigation) ... 127.0.0.1 - - [02/Dec/2026 21:52:49] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 21:52:49] "GET /legacy HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 21:52:49] "GET /workbench.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 21:52:49] "GET /api/workbench/download/../../.env HTTP/1.1" 400 -
+127.0.0.1 - - [02/Dec/2026 21:52:49] "GET /api/workbench/run/../secret HTTP/1.1" 400 -
+ok
+test_registration_preparation_cannot_sign (test_workbench.WorkbenchTests.test_registration_preparation_cannot_sign) ... ok
+
+----------------------------------------------------------------------
+Ran 95 tests in 95.391s
+
+OK
+{"schema": "group27.review-preparation.v1", "status": "failed", "review_id": "review-fb7b0023e8ce46a1aa5a52b5c9041509", "report_path": "C:\\Users\\zhang\\AppData\\Local\\Temp\\tmp114d0knr\\out\\review-fb7b0023e8ce46a1aa5a52b5c9041509\\report.json"}
+{"schema": "group27.review-preparation.v1", "status": "ready", "review_id": "review-33bbabd6e3dc4993a0eee44ddc9d08ba", "report_path": "C:\\Users\\zhang\\AppData\\Local\\Temp\\tmps1hu8mku\\out\\review-33bbabd6e3dc4993a0eee44ddc9d08ba\\report.json"}

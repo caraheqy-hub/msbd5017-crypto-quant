@@ -1,0 +1,21 @@
+test_cancelled_native_picker_mock_is_not_success_import (test_workbench.WorkbenchTests.test_cancelled_native_picker_mock_is_not_success_import) ... ok
+test_concurrency_and_timeout_release_lock (test_workbench.WorkbenchTests.test_concurrency_and_timeout_release_lock) ... ok
+test_grants_bound_to_explicit_role (test_workbench.WorkbenchTests.test_grants_bound_to_explicit_role) ... ok
+test_host_origin_body_and_command_rejected (test_workbench.WorkbenchTests.test_host_origin_body_and_command_rejected) ... 127.0.0.1 - - [02/Dec/2026 21:44:02] "GET / HTTP/1.1" 403 -
+127.0.0.1 - - [02/Dec/2026 21:44:02] "POST /api/workbench/pick HTTP/1.1" 403 -
+127.0.0.1 - - [02/Dec/2026 21:44:02] "POST /api/workbench/import HTTP/1.1" 400 -
+127.0.0.1 - - [02/Dec/2026 21:44:02] "POST /api/workbench/pick HTTP/1.1" 400 -
+127.0.0.1 - - [02/Dec/2026 21:44:02] "POST /api/workbench/anchor HTTP/1.1" 400 -
+ok
+test_new_root_and_legacy_and_static_navigation (test_workbench.WorkbenchTests.test_new_root_and_legacy_and_static_navigation) ... 127.0.0.1 - - [02/Dec/2026 21:44:02] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 21:44:02] "GET /legacy HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 21:44:02] "GET /workbench.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 21:44:02] "GET /api/workbench/download/../../.env HTTP/1.1" 400 -
+127.0.0.1 - - [02/Dec/2026 21:44:02] "GET /api/workbench/run/../secret HTTP/1.1" 400 -
+ok
+test_registration_preparation_cannot_sign (test_workbench.WorkbenchTests.test_registration_preparation_cannot_sign) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.162s
+
+OK
