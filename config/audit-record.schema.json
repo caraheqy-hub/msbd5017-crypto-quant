@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:group27:audit-record:v1",
+  "title": "Group27 local audit record v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "audit_id",
+    "case_id",
+    "started_at",
+    "completed_at",
+    "audit_package_sha256",
+    "input_manifest",
+    "input_fingerprint",
+    "source_check",
+    "replay_check",
+    "blockchain_check",
+    "overall_status",
+    "inputs_stable",
+    "evidence_references",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "group27.audit-record.v1"
+    },
+    "audit_id": {
+      "type": "string",
+      "pattern": "^audit-[0-9a-f]{32}$"
+    },
+    "case_id": {
+      "enum": [
+        "ma60",
+        "ema20",
+        "williams14"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "audit_package_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "input_fingerprint": {
+      "$ref": "#/$defs/hash"
+    },
+    "input_manifest": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "overall_status": {
+      "enum": [
+        "running",
+        "passed",
+        "failed",
+        "partial",
+        "unable_to_complete",
+        "interrupted"
+      ]
+    },
+    "inputs_stable": {
+      "type": "boolean"
+    },
+    "evidence_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_check": {
+      "$ref": "#/$defs/check"
+    },
+    "replay_check": {
+      "$ref": "#/$defs/check"
+    },
+    "blockchain_check": {
+      "$ref": "#/$defs/check"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "status",
+        "started_at",
+        "completed_at",
+        "objects",
+        "evidence"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_run",
+            "running",
+            "pass",
+            "fail",
+            "failed",
+            "blocked",
+            "timeout",
+            "error",
+            "interrupted",
+            "not_registered",
+            "network_unavailable",
+            "publisher_untrusted",
+            "configuration_mismatch",
+            "version_mismatch",
+            "verification_failed",
+            "tool_error",
+            "inputs_changed"
+          ]
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "completed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objects": {
+          "type": "array"
+        },
+        "evidence": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

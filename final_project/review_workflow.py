@@ -45,11 +45,14 @@ def verify_sources(root, manifest):
         if rel in seen:raise ValueError('Duplicate manifest path')
         seen.add(rel)
         expected=entry['sha256']
-        if len(expected)!=64 or any(c not in '0123456789abcdef' for c in expected):
+        variants=entry.get('approved_raw_sha256',[])
+        if not isinstance(variants,list):raise ValueError('Invalid raw-byte approval list')
+        approved=[expected]+variants
+        if len(approved)!=len(set(approved)) or any(not isinstance(h,str) or len(h)!=64 or any(c not in '0123456789abcdef' for c in h) for h in approved):
             raise ValueError('Invalid SHA-256')
         path=safe_path(root,rel)
-        status='missing' if not path.is_file() else ('match' if sha(path)==expected else 'changed')
-        result.append(dict(path=rel,status=status,expected_sha256=expected,
+        status='missing' if not path.is_file() else ('match' if sha(path) in approved else 'changed')
+        result.append(dict(path=rel,status=status,expected_sha256=expected,approved_raw_sha256=approved,
                            actual_sha256=sha(path) if path.is_file() else None))
     if not result:raise ValueError('Empty source manifest')
     return dict(status='pass' if all(x['status']=='match' for x in result) else 'fail',files=result)
