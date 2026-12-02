@@ -23,7 +23,7 @@ LOADED_MODULE_SHA256 = sha(Path(__file__))
 ID_PATTERN = re.compile(r'audit-[0-9a-f]{32}\Z')
 PROGRAMS = ('final_project/independent_replay.py', 'scripts/verify-chainlab.ts',
             'scripts/audit-tools.ts', 'scripts/chainlab-tools.ts', 'hardhat.config.ts', 'package.json', 'bun.lock')
-CONTEXT = ('config/audit-record.schema.json', 'config/review-sources.json', 'scripts/chainlab-manifest.json', 'tsconfig.json',
+CONTEXT = ('final_project/delivery_review.py', 'final_project/research_delivery.py', 'config/audit-record.schema.json', 'config/review-sources.json', 'scripts/chainlab-manifest.json', 'tsconfig.json',
            'requirements.txt', 'requirements-demo.txt', 'final_project/unified_audit.py',
            'final_project/review_server.py', 'final_project/review_workflow.py',
            'final_project/verify_case_sources.py')
@@ -101,6 +101,9 @@ def capture_manifest(root, case):
     proof = f'proofs/chainlab/{case}.proof.json'
     for rel in (*PROGRAMS, *CONTEXT, proof):
         entries[rel] = inspect_file(root, rel, role='proof' if rel == proof else 'program_or_configuration')
+    for rel in ('run-manifest.json', 'delivery-manifest.json', 'review-delivery-binding.json'):
+        if (root / rel).exists():
+            entries[rel] = inspect_file(root, rel, role='delivery_binding')
     # ABI/type metadata consumed by getContractAt; additions/removals also change identity.
     artifact_dir = root / 'artifacts'
     for path in sorted(artifact_dir.rglob('*.json')) if artifact_dir.exists() else []:
@@ -204,7 +207,7 @@ def validate_id(audit_id):
     return audit_id
 
 
-def run_audit(case, root=ROOT, store=None, replay_runner=None, chain_runner=None):
+def run_audit(case, root=ROOT, store=None, replay_runner=None, chain_runner=None, source_guard=None):
     if case not in CASES:
         raise ValueError('Unsupported case')
     if not RUN_LOCK.acquire(blocking=False):
@@ -266,6 +269,12 @@ def run_audit(case, root=ROOT, store=None, replay_runner=None, chain_runner=None
                     results.append(checked)
                 except (OSError, ValueError, KeyError, TypeError):
                     results.append(dict(case=c, status='error', reason='Package/source declaration is unavailable or invalid'))
+            guard = source_guard() if source_guard else {'status': 'pass'}
+            if source_guard:
+                record['source_check']['delivery_fingerprint'] = guard.get('fingerprint')
+                record['source_check']['delivery_manifest_sha256'] = guard.get('manifest_sha256')
+            if guard['status'] != 'pass':
+                results.append(dict(case='delivery_materials', status='fail', integrity=guard))
             return dict(status='pass' if all(x['status'] == 'pass' for x in results) else 'fail', cases=results,
                         reason=None if all(x['status'] == 'pass' for x in results) else 'Source prerequisites failed for shared three-case replay')
         step('source_check', sources, objects)
@@ -273,10 +282,14 @@ def run_audit(case, root=ROOT, store=None, replay_runner=None, chain_runner=None
              if record['source_check']['status'] == 'pass' else dict(status='blocked', reason='Source prerequisites failed'), objects)
         step('blockchain_check', lambda: (chain_runner or chain_snapshot)(snapshot, case),
              [f'final_project/cases/{case}/audit_package.json', f'proofs/chainlab/{case}.proof.json', 'scripts/chainlab-manifest.json', *PROGRAMS])
+        if source_guard:
+            final_guard = source_guard()
+            record['delivery_materials_stable'] = final_guard['status'] == 'pass' and final_guard.get('fingerprint') == record['source_check'].get('delivery_fingerprint') and final_guard.get('manifest_sha256') == record['source_check'].get('delivery_manifest_sha256')
         record['inputs_stable'] = fingerprint(capture_manifest(root, case)) == record['input_fingerprint']
         # Also detect modifications to the isolated inputs by an executing tool.
         record['snapshot_stable'] = all(x['state'] != 'present' or x['role'] == 'installed_dependency_metadata' or inspect_file(snapshot, x['path'])['sha256'] == x['sha256'] for x in manifest['files'])
         record['inputs_stable'] &= record['snapshot_stable']
+        record['inputs_stable'] &= record.get('delivery_materials_stable', True)
         record['inputs_stable'] &= not any(record[k]['status'] == 'inputs_changed' for k in ('source_check', 'replay_check', 'blockchain_check'))
         if not record['inputs_stable']:
             record['errors'].append(dict(code='inputs_changed', message='Inputs changed during audit; rerun required'))
@@ -343,7 +356,7 @@ def list_records(case, root=ROOT, store=None):
             continue
         try:
             record = load_record(folder.name, store)
-            if record['case_id'] != case:
+            if record['case_id'] != case or record.get('source_check', {}).get('delivery_fingerprint'):
                 continue
             result.append(dict(audit_id=record['audit_id'], case_id=case, started_at=record['started_at'],
                                completed_at=record['completed_at'], overall_status=record['overall_status'],

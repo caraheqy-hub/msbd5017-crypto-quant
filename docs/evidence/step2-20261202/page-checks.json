@@ -1,0 +1,11 @@
+{
+  "browser": "Chrome headless/CDP",
+  "base": "http://127.0.0.1:8772",
+  "delivery_id": "delivery-d24b67fe36434118a2043a4196665fa3",
+  "checks": [
+    "Selected only CLI-received delivery; native run IDs, build identity and three strategy results rendered",
+    "Real delivery audit: sources/replay pass, not_registered chain, partial/current; duplicate button click guarded",
+    "After reload delivery audit history remained available"
+  ],
+  "network": "new delivery unregistered; no signing or transaction attempted"
+}

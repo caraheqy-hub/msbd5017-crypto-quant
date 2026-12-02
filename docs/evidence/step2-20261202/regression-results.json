@@ -1,0 +1,10 @@
+[
+  {
+    "name": "python-tests",
+    "exit_code": 0
+  },
+  {
+    "name": "source-integrity",
+    "exit_code": 0
+  }
+]

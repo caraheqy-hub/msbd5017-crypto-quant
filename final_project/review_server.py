@@ -165,6 +165,15 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if self.path == '/':
                 return self.send(200, (ROOT / 'final_project/review_page.html').read_bytes(), 'text/html; charset=utf-8')
+            if self.path == '/api/deliveries':
+                from delivery_review import list_deliveries
+                return self.send(200, list_deliveries())
+            if self.path.startswith('/api/delivery/'):
+                from delivery_review import delivery_overview
+                return self.send(200, delivery_overview(self.path.removeprefix('/api/delivery/')))
+            if self.path.startswith('/api/delivery-record/'):
+                from delivery_review import delivery_record
+                return self.send(200, delivery_record(self.path.removeprefix('/api/delivery-record/')))
             if self.path.startswith('/api/audits/'):
                 from unified_audit import list_records
                 case = self.path.removeprefix('/api/audits/')
@@ -196,12 +205,22 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400, {'error': 'Review actions take no request body'})
         parts = self.path.split('/')
         is_replay = self.path == '/api/replay/all'
-        if not is_replay and (len(parts) != 4 or parts[1] != 'api' or parts[2] not in ('sources', 'chain', 'audit') or parts[3] not in CASES):
+        is_delivery = len(parts) == 5 and parts[1:3] == ['api', 'delivery-audit'] and parts[4] in CASES
+        if is_delivery:
+            from research_delivery import valid_id
+            try:
+                valid_id(parts[3])
+            except ValueError:
+                return self.send(400, {'error': 'Invalid delivery ID'})
+        if not is_replay and not is_delivery and (len(parts) != 4 or parts[1] != 'api' or parts[2] not in ('sources', 'chain', 'audit') or parts[3] not in CASES):
             return self.send(404, {'error': 'Unknown action'})
         if not LOCK.acquire(blocking=False):
             return self.send(409, {'error': 'Another check is running; please retry'})
         try:
-            if is_replay:
+            if is_delivery:
+                from delivery_review import audit_delivery
+                result = audit_delivery(parts[3], parts[4])
+            elif is_replay:
                 result = replay_check()
             else:
                 case = parts[3]

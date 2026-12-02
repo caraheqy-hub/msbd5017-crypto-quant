@@ -1,0 +1,29 @@
+{
+  "classification": "Actual early attempts; not successful run evidence",
+  "attempts": [
+    {
+      "delivery_id": "delivery-1713ed207b474691aca895492cda7762",
+      "status": "blocked",
+      "errors": [
+        {
+          "message": "Build/run environment unavailable; see local logs",
+          "type": "FileNotFoundError"
+        }
+      ]
+    },
+    {
+      "delivery_id": "delivery-5e8cc10f05dc4e01854c8f76f640bea8",
+      "status": "blocked",
+      "errors": [
+        {
+          "message": "Invalid relative file path",
+          "type": "ValueError"
+        }
+      ]
+    }
+  ],
+  "resolution": [
+    "Resolve Windows executable path relative to subprocess cwd",
+    "Normalize owned engine backslash paths before strict relative-path validation"
+  ]
+}

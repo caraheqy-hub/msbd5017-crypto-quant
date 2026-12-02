@@ -1,0 +1,13 @@
+{
+  "scope": "same-computer isolated trusted-tool directory; no Argo/Go, PATH=Windows System32; not cross-computer acceptance",
+  "results": [
+    {
+      "name": "clean-receive",
+      "exit_code": 0
+    },
+    {
+      "name": "clean-audit",
+      "exit_code": 0
+    }
+  ]
+}

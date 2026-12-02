@@ -1,0 +1,15 @@
+test_changed_deleted_and_undeclared (test_research_delivery.DeliveryTests.test_changed_deleted_and_undeclared) ... ok
+test_delivered_tools_are_rejected_never_executed (test_research_delivery.DeliveryTests.test_delivered_tools_are_rejected_never_executed) ... ok
+test_duplicate_traversal_and_case_alias_rejected (test_research_delivery.DeliveryTests.test_duplicate_traversal_and_case_alias_rejected) ... ok
+test_invalid_delivery_identifier (test_research_delivery.DeliveryTests.test_invalid_delivery_identifier) ... ok
+test_package_tamper_detected_and_not_relabelled_registered (test_research_delivery.DeliveryTests.test_package_tamper_detected_and_not_relabelled_registered) ... ok
+test_partial_public_material_not_a_review_pass (test_research_delivery.DeliveryTests.test_partial_public_material_not_a_review_pass) ... ok
+test_real_receiver_replay_guard_and_history_stale (test_research_delivery.DeliveryTests.test_real_receiver_replay_guard_and_history_stale) ... ok
+test_receive_intact_no_overwrite (test_research_delivery.DeliveryTests.test_receive_intact_no_overwrite) ... ok
+test_reviewer_uses_independent_programs_and_config (test_research_delivery.DeliveryTests.test_reviewer_uses_independent_programs_and_config) ... ok
+test_run_binding_detects_manifest_rehash_attack (test_research_delivery.DeliveryTests.test_run_binding_detects_manifest_rehash_attack) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 8.523s
+
+OK

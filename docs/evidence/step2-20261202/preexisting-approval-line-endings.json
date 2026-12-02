@@ -1,0 +1,34 @@
+[
+  {
+    "path": "proofs/chainlab/ma60.proof.json",
+    "expected": "77d007f2356b99c312c1b8635b75bec2a2c6590f6d981c1b3323778d565c6f4f",
+    "actual": "ddbdb46ffe7b34eab8b02c88974e02cfd86d8ea177f84abbecab4312f9d1a126",
+    "lf_sha256": "77d007f2356b99c312c1b8635b75bec2a2c6590f6d981c1b3323778d565c6f4f",
+    "git_sha256": "77d007f2356b99c312c1b8635b75bec2a2c6590f6d981c1b3323778d565c6f4f",
+    "working_equals_git_after_lf": true
+  },
+  {
+    "path": "proofs/chainlab/ema20.proof.json",
+    "expected": "5a1ac9db55c7bcda8e998da534ec7a7698a12045806c0d485bf90554ee636354",
+    "actual": "a970d36787c5db9fb4d3f805aac254054a8a7e74545530b1610bdaa13755d0a3",
+    "lf_sha256": "5a1ac9db55c7bcda8e998da534ec7a7698a12045806c0d485bf90554ee636354",
+    "git_sha256": "5a1ac9db55c7bcda8e998da534ec7a7698a12045806c0d485bf90554ee636354",
+    "working_equals_git_after_lf": true
+  },
+  {
+    "path": "proofs/chainlab/williams14.proof.json",
+    "expected": "8503dd42330250ec1b5f1f50701431c2a6ac53011ebeaa749a649f8019b46039",
+    "actual": "3c58495fbb30ded9b66b8dd63dd44ab60f558da21d245d29d027522ff8bc9ee2",
+    "lf_sha256": "8503dd42330250ec1b5f1f50701431c2a6ac53011ebeaa749a649f8019b46039",
+    "git_sha256": "8503dd42330250ec1b5f1f50701431c2a6ac53011ebeaa749a649f8019b46039",
+    "working_equals_git_after_lf": true
+  },
+  {
+    "path": "requirements.txt",
+    "expected": "27339db78a8924284aa608732718fb9b32db58fd0769d3b3bc09e85992da74bc",
+    "actual": "cd3b71cb1e52eb6fd2e4b929837792eff445a25808e477c29de1f930d3801fc1",
+    "lf_sha256": "27339db78a8924284aa608732718fb9b32db58fd0769d3b3bc09e85992da74bc",
+    "git_sha256": "27339db78a8924284aa608732718fb9b32db58fd0769d3b3bc09e85992da74bc",
+    "working_equals_git_after_lf": true
+  }
+]
