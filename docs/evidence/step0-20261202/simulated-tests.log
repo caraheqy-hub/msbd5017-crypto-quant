@@ -1,0 +1,39 @@
+
+Running Solidity tests
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+  contracts/BacktestRegistry.t.sol:BacktestRegistryTest
+    ✔ test_RejectMissingRecord()
+    ✔ test_RejectEmptyHash()
+    ✔ test_RecordsAreAppendOnly()
+    ✔ test_EmptyRegistry()
+    ✔ testFuzz_StoreHashAndMetadata(bytes32,address) (runs: 256)
+
+Running Mocha tests
+
+
+  Audit integration (simulated chain)
+Submitted transaction: 0xfd119e53997b45623645fef1f81cc1da6972f34195d2ea57e92056a54bc74ffc
+    √ anchors a real package, rejects tampering and invalid proofs, preserves the original (106ms)
+    √ accepts resolved localhost URLs and rejects remote URLs before RPC or signing
+
+  Explicit chainlab tools (no testnet transactions)
+    √ pins endpoint, chain, genesis and contract presence
+    √ rejects changed packages and keeps testnet proof paths separate
+Submitted transaction: 0xfd119e53997b45623645fef1f81cc1da6972f34195d2ea57e92056a54bc74ffc
+    √ exercises submission journal and common proof validation on a simulated chain
+
+  Counter
+    √ Should emit the Increment event when calling the inc() function
+    √ The sum of the Increment events should match the current value
+
+
+  7 passing (201ms)
+
+
+15 passing (8 solidity, 7 mocha)
+

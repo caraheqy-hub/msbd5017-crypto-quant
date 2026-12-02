@@ -1,0 +1,17 @@
+{
+  "classification": "Historical results; copied without rerunning Go or Argo",
+  "files": [
+    {
+      "path": "historical/three-cases-argo-replay-20261130.json",
+      "sha256": "f6708339dd5ccc1018a96a9accac09b33c8abb4dd4dc6d9ee5e3b89df9232acc"
+    },
+    {
+      "path": "historical/windows-cleanup-full-go-tests-20261130.json",
+      "sha256": "d1e505ca3089998483f454bc0d8b49f3c7e0a2c2e977743322678d249256caa8"
+    },
+    {
+      "path": "historical/windows-key-tests-20261130.json",
+      "sha256": "05ca3a312623b0f9e3c89a3edfdb00608a9183e7bef6d927bc086aee2478ad35"
+    }
+  ]
+}

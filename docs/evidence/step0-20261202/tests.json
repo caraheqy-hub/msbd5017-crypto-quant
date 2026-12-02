@@ -1,0 +1,73 @@
+{
+  "classification": "Executed during Step 0",
+  "results": [
+    {
+      "name": "source-tests",
+      "exit_code": 0,
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "final_project",
+        "-p",
+        "test_verify_case_sources.py",
+        "-v"
+      ],
+      "log": "source-tests.log"
+    },
+    {
+      "name": "workflow-tests",
+      "exit_code": 0,
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "final_project",
+        "-p",
+        "test_review_workflow.py",
+        "-v"
+      ],
+      "log": "workflow-tests.log"
+    },
+    {
+      "name": "server-tests",
+      "exit_code": 0,
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "final_project",
+        "-p",
+        "test_review_server.py",
+        "-v"
+      ],
+      "log": "server-tests.log"
+    },
+    {
+      "name": "source-integrity",
+      "exit_code": 0,
+      "command": [
+        "D:\\anaconda\\python.exe",
+        "final_project/verify_case_sources.py",
+        "--json"
+      ],
+      "log": "source-integrity.log"
+    },
+    {
+      "name": "isolated-replay",
+      "exit_code": 0,
+      "command": [
+        "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\diagnostics-venv\\Scripts\\python.exe",
+        "-c",
+        "import sys;sys.path.insert(0,'final_project');from review_server import replay_check;import json;r=replay_check();print(json.dumps(r,ensure_ascii=False));sys.exit(0 if r['status']=='pass' else 1)"
+      ],
+      "log": "isolated-replay.log"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+test_network_error_is_not_reported_as_tampering (test_review_server.ServerTests.test_network_error_is_not_reported_as_tampering) ... ok
+test_replay_does_not_execute_when_sources_changed (test_review_server.ServerTests.test_replay_does_not_execute_when_sources_changed) ... ok
+test_success_uses_only_fixed_readonly_command (test_review_server.ServerTests.test_success_uses_only_fixed_readonly_command) ... ok
+test_three_case_parameters_and_version_records (test_review_server.ServerTests.test_three_case_parameters_and_version_records) ... ok
+test_unknown_routes_and_cross_origin_actions_are_rejected (test_review_server.ServerTests.test_unknown_routes_and_cross_origin_actions_are_rejected) ... 127.0.0.1 - - [02/Dec/2026 12:04:23] "POST /api/chain/ma60 HTTP/1.1" 403 -
+127.0.0.1 - - [02/Dec/2026 12:04:23] "POST /api/anchor/ma60 HTTP/1.1" 404 -
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.626s
+
+OK

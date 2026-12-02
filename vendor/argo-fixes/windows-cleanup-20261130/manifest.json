@@ -1,0 +1,33 @@
+{
+  "schema": "group27.windows-cleanup.v1",
+  "baseline_commit": "5000407e138e3d38bfa98f3318e02dd4fdbcaa17",
+  "apply_after": "../argo-fixes.patch",
+  "patch_sha256": "6810883aeb23c5fd3a89ded6853edea2e45f2e1c917043ed0500564ead80399e",
+  "files": [
+    {
+      "path": "cmd/generate/main_test.go",
+      "baseline_sha256": "760894a92e4ed612d8669574265819f1a4a1a8e3a507f157d890ca3783b9a559",
+      "current_sha256": "9beaf4a2a0f8fd377d25306c59eff0ade3550e785651d03c6e0f59aa193d91a5"
+    },
+    {
+      "path": "internal/logger/logger.go",
+      "baseline_sha256": "5c2c9a956f1a84b022ce08ac5d4b353c2aa2e778386f711f7ca0c86da31dcba4",
+      "current_sha256": "adcf934b3837523f68dc531dadfdef2d7bef25e6871a6cce304a839a5f6f1c65"
+    },
+    {
+      "path": "internal/logger/logger_test.go",
+      "baseline_sha256": "13252870fdd46ed9a755b99b8e46606acf82ef33c29856abd02ce5c4bcab07f7",
+      "current_sha256": "1330d22971f92006594c75aaa9868c314f4ad804cbbcda465c814c7ca222484b"
+    },
+    {
+      "path": "internal/trading/engine/engine_v1/live_trading_v1.go",
+      "baseline_sha256": "47584fd49042d864c67f2ebec4841a40b0639b4f5133c724959f05e2606eb17b",
+      "current_sha256": "42b48fb3a8e8a0d6d3cb68271db7ec3ce20eaca77cbff346d43d3c88311126d8"
+    },
+    {
+      "path": "internal/trading/engine/engine_v1/live_trading_v1_test.go",
+      "baseline_sha256": "69daf982a4a6edb8522e33d5f0a9366fdd7a1bb643dbc5c12bfebe4ef74a14d3",
+      "current_sha256": "145cfbc5901ecc3dce5435e8bed7f2efb847411a925fe537d69c16fe2a331ab8"
+    }
+  ]
+}

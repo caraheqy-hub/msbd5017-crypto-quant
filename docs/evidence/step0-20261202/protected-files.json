@@ -1,0 +1,20 @@
+{
+  "before": {
+    "final_project\\cases\\ema20\\audit_package.json": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
+    "final_project\\cases\\ma60\\audit_package.json": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+    "final_project\\cases\\williams14\\audit_package.json": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
+    "proofs\\chainlab\\ema20.proof.json": "a970d36787c5db9fb4d3f805aac254054a8a7e74545530b1610bdaa13755d0a3",
+    "proofs\\chainlab\\ma60.proof.json": "ddbdb46ffe7b34eab8b02c88974e02cfd86d8ea177f84abbecab4312f9d1a126",
+    "proofs\\chainlab\\williams14.proof.json": "3c58495fbb30ded9b66b8dd63dd44ab60f558da21d245d29d027522ff8bc9ee2"
+  },
+  "after": {
+    "final_project\\cases\\ema20\\audit_package.json": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
+    "final_project\\cases\\ma60\\audit_package.json": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+    "final_project\\cases\\williams14\\audit_package.json": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
+    "proofs\\chainlab\\ema20.proof.json": "a970d36787c5db9fb4d3f805aac254054a8a7e74545530b1610bdaa13755d0a3",
+    "proofs\\chainlab\\ma60.proof.json": "ddbdb46ffe7b34eab8b02c88974e02cfd86d8ea177f84abbecab4312f9d1a126",
+    "proofs\\chainlab\\williams14.proof.json": "3c58495fbb30ded9b66b8dd63dd44ab60f558da21d245d29d027522ff8bc9ee2"
+  },
+  "all_unchanged": true,
+  "scope": "Three anchored audit packages and three Chainlab proofs; SHA-256 before and after all baseline tests"
+}

@@ -1,0 +1,21 @@
+{
+  "executed_at": "2026-12-02T04:06:52.865653+00:00",
+  "versions": {
+    "python": "Python 3.11.5",
+    "bun": "1.4.2",
+    "node": "v24.21.0",
+    "replay_dependencies": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pyarrow": "17.0.0"
+    }
+  },
+  "python_tests": "PATH Python",
+  "replay_python": "Existing build/diagnostics-venv/Scripts/python.exe (local convenience, not a portable dependency)",
+  "dependency_declarations": [
+    "requirements.txt",
+    "requirements-demo.txt",
+    "package.json",
+    "bun.lock"
+  ]
+}

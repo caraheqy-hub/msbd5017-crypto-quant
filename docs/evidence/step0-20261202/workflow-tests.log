@@ -1,0 +1,23 @@
+{"schema": "group27.review-preparation.v1", "status": "failed", "review_id": "review-2c07d72138894e928f9d826f1ae5d56a", "report_path": "C:\\Users\\zhang\\AppData\\Local\\Temp\\tmps37zrt59\\out\\review-2c07d72138894e928f9d826f1ae5d56a\\report.json"}
+{"schema": "group27.review-preparation.v1", "status": "ready", "review_id": "review-bbd2929c9ed548c588e882a9c730632e", "report_path": "C:\\Users\\zhang\\AppData\\Local\\Temp\\tmp7okm3ikt\\out\\review-bbd2929c9ed548c588e882a9c730632e\\report.json"}
+test_altered_chain_configuration_is_not_accepted (test_review_workflow.VerificationTests.test_altered_chain_configuration_is_not_accepted) ... ok
+test_changed_source_blocks_script_execution (test_review_workflow.VerificationTests.test_changed_source_blocks_script_execution) ... ok
+test_changed_source_is_detected (test_review_workflow.VerificationTests.test_changed_source_is_detected) ... ok
+test_duplicate_manifest_entries_rejected (test_review_workflow.VerificationTests.test_duplicate_manifest_entries_rejected) ... ok
+test_empty_manifest_rejected (test_review_workflow.VerificationTests.test_empty_manifest_rejected) ... ok
+test_missing_proof_not_online_pass (test_review_workflow.VerificationTests.test_missing_proof_not_online_pass) ... ok
+test_missing_source_is_not_tampering_pass (test_review_workflow.VerificationTests.test_missing_source_is_not_tampering_pass) ... ok
+test_modified_proof_is_detected (test_review_workflow.VerificationTests.test_modified_proof_is_detected) ... ok
+test_original_package_matches_saved_proof_without_online_claim (test_review_workflow.VerificationTests.test_original_package_matches_saved_proof_without_online_claim) ... ok
+test_original_source_matches (test_review_workflow.VerificationTests.test_original_source_matches) ... ok
+test_package_source_binding_detects_changed_config (test_review_workflow.VerificationTests.test_package_source_binding_detects_changed_config) ... ok
+test_review_records_cannot_be_overwritten (test_review_workflow.VerificationTests.test_review_records_cannot_be_overwritten) ... ok
+test_skip_replay_does_not_report_calculation_pass (test_review_workflow.VerificationTests.test_skip_replay_does_not_report_calculation_pass) ... ok
+test_trade_tampering_detected (test_review_workflow.VerificationTests.test_trade_tampering_detected) ... ok
+test_undeclared_source_bindings_not_pass (test_review_workflow.VerificationTests.test_undeclared_source_bindings_not_pass) ... ok
+test_untrusted_paths_rejected (test_review_workflow.VerificationTests.test_untrusted_paths_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.312s
+
+OK

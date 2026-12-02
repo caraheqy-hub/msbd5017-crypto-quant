@@ -1,0 +1,377 @@
+{
+  "date": "2026-11-30",
+  "platform": "Windows amd64 native",
+  "command": "go test -count=1 -json ./...",
+  "exit_code": 0,
+  "status": "PASSED",
+  "package_counts": {
+    "skip": 8,
+    "pass": 45
+  },
+  "test_event_counts_including_parent_suites": {
+    "pass": 1866,
+    "skip": 2
+  },
+  "packages": [
+    {
+      "package": "github.com/rxtech-lab/argo-trading/cmd/backtest",
+      "status": "skip",
+      "elapsed_seconds": 0
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/cmd/trading",
+      "status": "skip",
+      "elapsed_seconds": 0.056
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/cmd/market",
+      "status": "skip",
+      "elapsed_seconds": 0.057
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/cmd/generate",
+      "status": "pass",
+      "elapsed_seconds": 1.156
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/cmd/data",
+      "status": "pass",
+      "elapsed_seconds": 1.733
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/testhelper",
+      "status": "pass",
+      "elapsed_seconds": 1.315
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/version",
+      "status": "pass",
+      "elapsed_seconds": 7.299
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/stuck_repro",
+      "status": "pass",
+      "elapsed_seconds": 13.998
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/place_decimal_order",
+      "status": "pass",
+      "elapsed_seconds": 14.686
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/log_error",
+      "status": "pass",
+      "elapsed_seconds": 14.906
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/sma",
+      "status": "pass",
+      "elapsed_seconds": 16.164
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/portfolio_comparison",
+      "status": "pass",
+      "elapsed_seconds": 16.383
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/multiple_data",
+      "status": "pass",
+      "elapsed_seconds": 22.654
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/trading/testhelper",
+      "status": "skip",
+      "elapsed_seconds": 0
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/place_order",
+      "status": "pass",
+      "elapsed_seconds": 23.245
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/backtest/engine",
+      "status": "pass",
+      "elapsed_seconds": 0.643
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/trading/mockserver",
+      "status": "pass",
+      "elapsed_seconds": 1.424
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/log",
+      "status": "skip",
+      "elapsed_seconds": 0
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/marker",
+      "status": "skip",
+      "elapsed_seconds": 0
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/runtime",
+      "status": "pass",
+      "elapsed_seconds": 0.773
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/backtest/engine/engine_v1/cache",
+      "status": "pass",
+      "elapsed_seconds": 1.276
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/backtest/engine/engine_v1/commission_fee",
+      "status": "pass",
+      "elapsed_seconds": 1.47
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/trading/engine",
+      "status": "skip",
+      "elapsed_seconds": 0
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/runtime/go",
+      "status": "pass",
+      "elapsed_seconds": 0.856
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/logger",
+      "status": "pass",
+      "elapsed_seconds": 2.223
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/backtest/engine/engine_v1/datasource",
+      "status": "pass",
+      "elapsed_seconds": 3.176
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/trading/engine/engine_v1/prefetch",
+      "status": "pass",
+      "elapsed_seconds": 1.696
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/trading/engine/engine_v1/session",
+      "status": "pass",
+      "elapsed_seconds": 1.81
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/trading/engine/engine_v1/stats",
+      "status": "pass",
+      "elapsed_seconds": 2.676
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/trading/provider",
+      "status": "pass",
+      "elapsed_seconds": 0.476
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/types",
+      "status": "pass",
+      "elapsed_seconds": 0.795
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/trading/wallet",
+      "status": "pass",
+      "elapsed_seconds": 1.905
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/utils",
+      "status": "pass",
+      "elapsed_seconds": 1.326
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/mocks",
+      "status": "skip",
+      "elapsed_seconds": 0
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/trading/engine/engine_v1/writers",
+      "status": "pass",
+      "elapsed_seconds": 2.7199999999999998
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/version",
+      "status": "pass",
+      "elapsed_seconds": 1.537
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/backtest/engine/engine_v1",
+      "status": "pass",
+      "elapsed_seconds": 11.58
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/pkg/errors",
+      "status": "pass",
+      "elapsed_seconds": 2.152
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/pkg/strategy",
+      "status": "pass",
+      "elapsed_seconds": 0.603
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/pkg/marketdata",
+      "status": "pass",
+      "elapsed_seconds": 1.087
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/pkg/marketdata/provider",
+      "status": "pass",
+      "elapsed_seconds": 2.343
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/trading/engine/engine_v1",
+      "status": "pass",
+      "elapsed_seconds": 13.905
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/pkg/utils",
+      "status": "pass",
+      "elapsed_seconds": 1.8860000000000001
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/runtime/wasm",
+      "status": "pass",
+      "elapsed_seconds": 21.251
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/pkg/marketdata/writer",
+      "status": "pass",
+      "elapsed_seconds": 10.942
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/pkg/swift-argo",
+      "status": "pass",
+      "elapsed_seconds": 8.873
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/trading",
+      "status": "pass",
+      "elapsed_seconds": 64.525
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/place_fail_order",
+      "status": "pass",
+      "elapsed_seconds": 68.811
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/trading/engine",
+      "status": "pass",
+      "elapsed_seconds": 50.549
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/rsi_comparison",
+      "status": "pass",
+      "elapsed_seconds": 72.821
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/indicator",
+      "status": "pass",
+      "elapsed_seconds": 62.925
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/complex_strategy",
+      "status": "pass",
+      "elapsed_seconds": 105.705
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/e2e/backtest/wasm/multi_confirm",
+      "status": "pass",
+      "elapsed_seconds": 111.698
+    }
+  ],
+  "failed_tests": [],
+  "skipped_tests": [
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/trading/engine/engine_v1",
+      "test": "TestLiveTradingEngineV1/TestLoadStrategyFromBytes_Success"
+    },
+    {
+      "package": "github.com/rxtech-lab/argo-trading/internal/trading/engine/engine_v1",
+      "test": "TestLiveTradingEngineV1/TestLoadStrategyFromFile_Success"
+    }
+  ],
+  "non_json_output": [],
+  "patched_source_checks": [
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_trading.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_trading_test.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_v1.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_v1_test.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/config.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/indicator/ema.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/indicator/ema_unit_test.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/indicator/ma.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/runtime/go/go_runtime_test.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/runtime/wasm/strategy_api.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/utils/order.go",
+      "matches_manifest": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/nextbar_causality_test.go",
+      "matches_manifest": true
+    }
+  ],
+  "note": "This is the Go test suite on Windows, not Swift/macOS tests, race detection, benchmarks or production network verification.",
+  "protected_audit_packages_and_proofs_unchanged": true,
+  "original_failures_log": "../full-go-tests-20261130/go-test.jsonl",
+  "failed_package_retest_exit_code": 0,
+  "changes": [
+    {
+      "path": "cmd/generate/main_test.go",
+      "before_sha256": "760894a92e4ed612d8669574265819f1a4a1a8e3a507f157d890ca3783b9a559",
+      "after_sha256": "9beaf4a2a0f8fd377d25306c59eff0ade3550e785651d03c6e0f59aa193d91a5"
+    },
+    {
+      "path": "internal/logger/logger.go",
+      "before_sha256": "5c2c9a956f1a84b022ce08ac5d4b353c2aa2e778386f711f7ca0c86da31dcba4",
+      "after_sha256": "adcf934b3837523f68dc531dadfdef2d7bef25e6871a6cce304a839a5f6f1c65"
+    },
+    {
+      "path": "internal/logger/logger_test.go",
+      "before_sha256": "13252870fdd46ed9a755b99b8e46606acf82ef33c29856abd02ce5c4bcab07f7",
+      "after_sha256": "1330d22971f92006594c75aaa9868c314f4ad804cbbcda465c814c7ca222484b"
+    },
+    {
+      "path": "internal/trading/engine/engine_v1/live_trading_v1.go",
+      "before_sha256": "47584fd49042d864c67f2ebec4841a40b0639b4f5133c724959f05e2606eb17b",
+      "after_sha256": "42b48fb3a8e8a0d6d3cb68271db7ec3ce20eaca77cbff346d43d3c88311126d8"
+    },
+    {
+      "path": "internal/trading/engine/engine_v1/live_trading_v1_test.go",
+      "before_sha256": "69daf982a4a6edb8522e33d5f0a9366fdd7a1bb643dbc5c12bfebe4ef74a14d3",
+      "after_sha256": "145cfbc5901ecc3dce5435e8bed7f2efb847411a925fe537d69c16fe2a331ab8"
+    }
+  ],
+  "patch": "windows-cleanup.patch",
+  "scope": "Fixes applied only to sibling argo-group27. Original Qiyuan 12-file manifest still matches. No full-suite skips introduced; two existing tests skip themselves. Existing three-case rerun evidence used the pre-cleanup executable; no new backtest claimed for the modified executable."
+}

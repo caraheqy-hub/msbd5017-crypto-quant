@@ -1,0 +1,47 @@
+{
+  "scope": "Selected new web/source-check/test/document files; heuristic scan plus manual inspection; secret values never recorded",
+  "files": [
+    {
+      "path": "final_project/review_page.html",
+      "sha256": "8b3deb4614ed7b0b075a9ef959554fba65c12565671d20ebfb3aacbac2a5bebc",
+      "absolute_path_lines": [],
+      "potential_secret_lines": []
+    },
+    {
+      "path": "final_project/review_server.py",
+      "sha256": "01558afe8657569c299d6002f2e32db3efc99ab9d7464ffd21064ef141c35c6d",
+      "absolute_path_lines": [],
+      "potential_secret_lines": []
+    },
+    {
+      "path": "final_project/verify_case_sources.py",
+      "sha256": "b4a1e6bf221aae2a85df3bfc3a892afb90639478a6d2dce6c743d39894fe8584",
+      "absolute_path_lines": [],
+      "potential_secret_lines": []
+    },
+    {
+      "path": "final_project/test_review_server.py",
+      "sha256": "b9648f345f553eb81bb30ffee780ef1043261a2aeddc7d60a298ce153f6043fc",
+      "absolute_path_lines": [],
+      "potential_secret_lines": []
+    },
+    {
+      "path": "final_project/test_verify_case_sources.py",
+      "sha256": "06c0f8c8a3eeb520adfe8e093a0fb2ec90d796a6efadf2f3178ddab320d9fda7",
+      "absolute_path_lines": [],
+      "potential_secret_lines": []
+    },
+    {
+      "path": "docs/本地审核页面使用说明.md",
+      "sha256": "83bca5e48a3ff7221ceb2f0d03b176dfeb4bced8d9c60b7c680ed262b324cc35",
+      "absolute_path_lines": [],
+      "potential_secret_lines": []
+    },
+    {
+      "path": "docs/来源文件自动检查.md",
+      "sha256": "44e7388f695cf9442f4a7037357dfb213ef26ddfff66890ee31bdcaf551db345",
+      "absolute_path_lines": [],
+      "potential_secret_lines": []
+    }
+  ]
+}

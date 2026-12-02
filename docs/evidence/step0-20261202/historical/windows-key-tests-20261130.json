@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-30",
+  "platform": "Windows amd64 native (no Ubuntu installed)",
+  "go": "1.26.2",
+  "compiler": "MSYS2 UCRT GCC 14.2.0-3 with support headers/CRT/binutils from MSYS2",
+  "command": "go test -count=1 -v ./internal/backtest/engine/engine_v1 ./internal/indicator ./internal/utils",
+  "exit_code": 0,
+  "package_results": [
+    "ok  \tgithub.com/rxtech-lab/argo-trading/internal/backtest/engine/engine_v1\t5.095s",
+    "ok  \tgithub.com/rxtech-lab/argo-trading/internal/indicator\t41.660s",
+    "ok  \tgithub.com/rxtech-lab/argo-trading/internal/utils\t0.485s"
+  ],
+  "source_fingerprints": [
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_trading.go",
+      "sha256": "603cdafa8df5ec5ed7473b96af2a16a58fc0eb9a4b8ed4a6c4402ee4ffaac7e4",
+      "match": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_trading_test.go",
+      "sha256": "101eda72c2cd2f1ce3c653b85a2896f49b7fece54e638a75956e9a6601e5dbe1",
+      "match": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_v1.go",
+      "sha256": "e369f5b48d075564816846b8d82703fdbe279e8760dfdc9c9e3abee7d8423e23",
+      "match": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_v1_test.go",
+      "sha256": "279c274cda6c608ed546de72be5d06488f27dc233f12d370177a74d03ad507e7",
+      "match": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/config.go",
+      "sha256": "ccee381e7352f1da639e99a936fb548e6955f61933b23153a7ef6df96fd8cceb",
+      "match": true
+    },
+    {
+      "path": "internal/indicator/ema.go",
+      "sha256": "816b8125787a1bd68c39d7ff7b725d10912961870261ef7ffeaafb5ca24d1732",
+      "match": true
+    },
+    {
+      "path": "internal/indicator/ema_unit_test.go",
+      "sha256": "a01a413f2d4d19942bb3a34785704e5c4698d2445fdaa3335dec50e787f732a0",
+      "match": true
+    },
+    {
+      "path": "internal/indicator/ma.go",
+      "sha256": "55bef3bb541ba17ba3c69f1825546f03f4ddd0dad92fd9aa7b73048869de1cca",
+      "match": true
+    },
+    {
+      "path": "internal/runtime/go/go_runtime_test.go",
+      "sha256": "68ed03cba9423d18ea4dd55aec21e7e9d8fde4a2c8dbf3e7b1e56ee685f9b9e8",
+      "match": true
+    },
+    {
+      "path": "internal/runtime/wasm/strategy_api.go",
+      "sha256": "6e7da57a770d0cf6d44c7968b533fbda1577cca4cf8b298687d7c8a24d81ee83",
+      "match": true
+    },
+    {
+      "path": "internal/utils/order.go",
+      "sha256": "ccb51d91a6cd4e7843ae80dba5ba0ced3c88368ad4508126f03a68418160c496",
+      "match": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/nextbar_causality_test.go",
+      "sha256": "78c96698718239f7c92cc04716bdcdbf6fa1db5c9069d0f4687997547c065f14",
+      "match": true
+    }
+  ],
+  "log": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\argo-review\\windows-gcc14-complete-key-tests-20261130.log",
+  "full_suite_run": false,
+  "transactions_sent": false,
+  "note": "Earlier MinGW 13 and UCRT GCC 16 attempts failed linking bundled DuckDB; separate logs preserved. Generated mocks using mockgen v0.6.0; go mod verify passed. Original collaboration repository has untracked .vscode/settings.json; preserved."
+}

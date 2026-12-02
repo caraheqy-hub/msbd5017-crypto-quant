@@ -1,0 +1,8 @@
+test_all_real_sources_and_each_changed_or_missing_copy (test_verify_case_sources.CaseSourcesTests.test_all_real_sources_and_each_changed_or_missing_copy) ... ok
+test_missing_hash_does_not_pass (test_verify_case_sources.CaseSourcesTests.test_missing_hash_does_not_pass) ... ok
+test_wrong_case_schema_and_hash_rejected (test_verify_case_sources.CaseSourcesTests.test_wrong_case_schema_and_hash_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.753s
+
+OK

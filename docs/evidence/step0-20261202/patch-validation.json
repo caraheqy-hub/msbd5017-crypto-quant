@@ -1,0 +1,118 @@
+{
+  "performed_at": "2026-12-02T04:04:20.815491+00:00",
+  "method": "isolated baseline files from git show; git apply --check and apply in documented order; compare all 17 files",
+  "checks": [
+    {
+      "patch": "argo-fixes.patch",
+      "mode": "check",
+      "exit_code": 0,
+      "detail": ""
+    },
+    {
+      "patch": "argo-fixes.patch",
+      "mode": "apply",
+      "exit_code": 0,
+      "detail": ""
+    },
+    {
+      "patch": "windows-cleanup.patch",
+      "mode": "check",
+      "exit_code": 0,
+      "detail": ""
+    },
+    {
+      "patch": "windows-cleanup.patch",
+      "mode": "apply",
+      "exit_code": 0,
+      "detail": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_trading.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_trading_test.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_v1.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/backtest_v1_test.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/config.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/indicator/ema.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/indicator/ema_unit_test.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/indicator/ma.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/runtime/go/go_runtime_test.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/runtime/wasm/strategy_api.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/utils/order.go",
+      "bytes_match": true,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/backtest/engine/engine_v1/nextbar_causality_test.go",
+      "bytes_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "cmd/generate/main_test.go",
+      "bytes_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/logger/logger.go",
+      "bytes_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/logger/logger_test.go",
+      "bytes_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/trading/engine/engine_v1/live_trading_v1.go",
+      "bytes_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "internal/trading/engine/engine_v1/live_trading_v1_test.go",
+      "bytes_match": false,
+      "lf_normalized_match": true
+    }
+  ],
+  "full_build_run": false
+}
