@@ -23,7 +23,7 @@ LOADED_MODULE_SHA256 = sha(Path(__file__))
 ID_PATTERN = re.compile(r'audit-[0-9a-f]{32}\Z')
 PROGRAMS = ('final_project/independent_replay.py', 'scripts/verify-chainlab.ts',
             'scripts/audit-tools.ts', 'scripts/chainlab-tools.ts', 'hardhat.config.ts', 'package.json', 'bun.lock')
-CONTEXT = ('final_project/delivery_review.py', 'final_project/research_delivery.py', 'config/audit-record.schema.json', 'config/review-sources.json', 'scripts/chainlab-manifest.json', 'tsconfig.json',
+CONTEXT = ('final_project/delivery_registration.py', 'scripts/delivery-registrations.json', 'scripts/delivery-tools.ts', 'scripts/verify-delivery.ts', 'final_project/delivery_review.py', 'final_project/research_delivery.py', 'config/audit-record.schema.json', 'config/review-sources.json', 'scripts/chainlab-manifest.json', 'tsconfig.json',
            'requirements.txt', 'requirements-demo.txt', 'final_project/unified_audit.py',
            'final_project/review_server.py', 'final_project/review_workflow.py',
            'final_project/verify_case_sources.py')
@@ -104,6 +104,14 @@ def capture_manifest(root, case):
     for rel in ('run-manifest.json', 'delivery-manifest.json', 'review-delivery-binding.json'):
         if (root / rel).exists():
             entries[rel] = inspect_file(root, rel, role='delivery_binding')
+    binding_path=root/'review-delivery-binding.json'
+    registration_path=root/'scripts/delivery-registrations.json'
+    if binding_path.is_file() and registration_path.is_file():
+        delivery_id=read_json(binding_path)['delivery_id']
+        plan=read_json(registration_path).get('deliveries',{}).get(delivery_id)
+        if plan:
+            for rel in (plan['proof_path'],plan['proof_path']+'.pending.json'):
+                entries[rel]=inspect_file(root,rel,role='external_delivery_receipt')
     # ABI/type metadata consumed by getContractAt; additions/removals also change identity.
     artifact_dir = root / 'artifacts'
     for path in sorted(artifact_dir.rglob('*.json')) if artifact_dir.exists() else []:

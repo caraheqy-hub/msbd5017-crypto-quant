@@ -1,0 +1,58 @@
+{
+  "schema_version": "group27.registration-preparation.v1",
+  "delivery_id": "delivery-d24b67fe36434118a2043a4196665fa3",
+  "status": "awaiting_explicit_user_approval",
+  "step2_baseline": "4f889a67834c5f4a40a99cd7d531def63c384653",
+  "files": [
+    {
+      "path": "delivery-manifest.json",
+      "sha256": "90e02852e76e08129f84c5de8acb77f851001fe8bf9be20c81add3fbe1f49d54",
+      "scope": "DIRECT: one registry transaction"
+    },
+    {
+      "path": "run-manifest.json",
+      "sha256": "030844cd12f1660db9f001bdf08e0e73e81b8bf26e55a3209e704f568d4ec4ba",
+      "scope": "TRANSITIVE: declared file"
+    },
+    {
+      "path": "final_project/cases/ma60/audit_package.json",
+      "sha256": "3d89d380b3194189e5192de470afd00dde20197ab828b1f20eb32437d09ecf8f",
+      "scope": "TRANSITIVE: declared audit package"
+    },
+    {
+      "path": "final_project/cases/ema20/audit_package.json",
+      "sha256": "800c8da47788fdcdf7d9da0f25ab0a2765b3a1aa7e9201aada99ed263f29813b",
+      "scope": "TRANSITIVE: declared audit package"
+    },
+    {
+      "path": "final_project/cases/williams14/audit_package.json",
+      "sha256": "8f80b56b5af5d7122d98c8faf2e943cae2ef87acb875c35632e3e7c3ee38c713",
+      "scope": "TRANSITIVE: declared audit package"
+    }
+  ],
+  "zip": {
+    "path": "build/research-runs/delivery-d24b67fe36434118a2043a4196665fa3/delivery-d24b67fe36434118a2043a4196665fa3.zip",
+    "bytes": 31881551,
+    "sha256": "fe2d6977e81494a1e4475a15b8f5e3ebaec9eb753533c46ef32fa31aa31421f8",
+    "scope": "transport-container hash recorded off-chain only"
+  },
+  "network": {
+    "rpc_url": "https://testnet.chainlab.fun",
+    "chain_id": "31337",
+    "genesis_hash": "0x02f0e710b8cd892a4c07c37a9692f3fe855d4fd6e23163f3ab6e40aa3895df24",
+    "contract_address": "0x35887245652F53eA72c8D6a9FD595c9bE78Cb284",
+    "expected_account": "0x715790f90491a4f8b843c52ac182e1d6bea43a88"
+  },
+  "proof_path": "proofs/deliveries/delivery-d24b67fe36434118a2043a4196665fa3.manifest.proof.json",
+  "expected_transactions": 1,
+  "transactions_sent": 0,
+  "live_network_checked_this_stage": false,
+  "self_reference": false,
+  "excluded_from_chain_scope": [
+    "ZIP container metadata/encoding",
+    "External new proof and pending journal",
+    "Later audit records",
+    "Reviewer programs and trust configuration",
+    "Full Argo source bytes not distributed (only source identity claims are committed)"
+  ]
+}

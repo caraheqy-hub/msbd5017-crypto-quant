@@ -1,0 +1,9 @@
+{
+  "source": "User executed registration and read-only verification in their terminal; formal proof and saved audit inspected locally",
+  "record_id": "12",
+  "audit_id": "audit-5ff0d8cc7b844b7791412f0c046436c7",
+  "transaction_hash": "0xeaca7c7edb05a01da1553a9c64a08a6a3191d283408c4da348097b9fd814ad25",
+  "historical_overall_status": "passed",
+  "observed_freshness": "current",
+  "observed_at": "2026-12-02T07:36:28.426915+00:00"
+}

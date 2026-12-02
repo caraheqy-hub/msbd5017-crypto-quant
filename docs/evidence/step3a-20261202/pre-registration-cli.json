@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "result": "DELIVERY_VERIFICATION {\"status\":\"not_registered\",\"detail\":\"Read-only verification did not pass\"}",
+  "network_activity": "No connection created: proof missing before readOnlyConnection"
+}

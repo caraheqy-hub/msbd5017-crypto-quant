@@ -35,12 +35,13 @@ export function saveJson(file: string, value: unknown): void {
   mkdirSync(dirname(resolve(file)), { recursive: true });
   writeFileSync(resolve(file), JSON.stringify(value, null, 2) + "\n", "utf8");
 }
-export async function anchorAuditWithPolicy(connection: Connection, file: string, proofPath: string, address: string, checkNetwork: typeof requireLocal, onSubmitted?: (hash: string) => void): Promise<AuditProof> {
+export async function anchorAuditWithPolicy(connection: Connection, file: string, proofPath: string, address: string, checkNetwork: typeof requireLocal, onSubmitted?: (hash: string) => void, expectedHash?: string): Promise<AuditProof> {
   await checkNetwork(connection);
   const { ethers } = connection;
   if (existsSync(proofPath)) throw new Error("Proof already exists; choose a new AUDIT_PROOF path");
   // Check input and output location before sending a transaction.
   const hash = fileHash(file);
+  if (expectedHash !== undefined && hash !== expectedHash) throw new Error("Approved file fingerprint changed before submission");
   JSON.parse(readFileSync(file, "utf8"));
   mkdirSync(dirname(resolve(proofPath)), { recursive: true });
   if (!ethers.isAddress(address) || await ethers.provider.getCode(address) === "0x") throw new Error("No registry contract at address");

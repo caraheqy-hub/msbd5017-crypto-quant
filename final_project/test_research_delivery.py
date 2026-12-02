@@ -80,6 +80,16 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(second['record']['source_check']['status'],'fail')
             self.assertEqual(second['record']['replay_check']['status'],'blocked')
 
+    def test_registration_policy_changes_during_review_block_current_result(self):
+        import delivery_registration as reg
+        d.receive(self.bundle,self.store)
+        calls=[]
+        def state(_):
+            calls.append(1);return 'before' if len(calls)==1 else 'after'
+        with patch.object(review,'RECEIVED',self.store),patch.object(review,'INDEX',self.base/'index'),patch.object(review,'AUDIT_STORE',self.base/'audits'),patch.object(reg,'registration_state',side_effect=state):
+            result=review.audit_delivery('delivery-'+'a'*32,'ma60')
+            self.assertEqual(result['record']['replay_check']['status'],'blocked')
+            self.assertEqual(result['freshness'],'stale')
     def test_invalid_delivery_identifier(self):
         for value in ['../secret','delivery-123','C:/x']:
             with self.assertRaises(ValueError):d.valid_id(value)

@@ -1,0 +1,201 @@
+{
+  "delivery_id": "delivery-d24b67fe36434118a2043a4196665fa3",
+  "status": "pass",
+  "files": [
+    {
+      "path": "execution/argo-backtest.exe",
+      "status": "match"
+    },
+    {
+      "path": "execution/strategy_search.wasm",
+      "status": "match"
+    },
+    {
+      "path": "final_project/build_cases.py",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/ema20/audit_package.json",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/ema20/case_summary.json",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/ema20/regime_daily.csv",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/ema20/regime_summary.json",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/ma60/audit_package.json",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/ma60/case_summary.json",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/ma60/regime_daily.csv",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/ma60/regime_summary.json",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/williams14/audit_package.json",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/williams14/case_summary.json",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/williams14/regime_daily.csv",
+      "status": "match"
+    },
+    {
+      "path": "final_project/cases/williams14/regime_summary.json",
+      "status": "match"
+    },
+    {
+      "path": "final_project/input/btc_eth_daily.parquet",
+      "status": "match"
+    },
+    {
+      "path": "final_project/input/ledgers/ema20.parquet",
+      "status": "match"
+    },
+    {
+      "path": "final_project/input/ledgers/ema20.yaml",
+      "status": "match"
+    },
+    {
+      "path": "final_project/input/ledgers/engine_config.yaml",
+      "status": "match"
+    },
+    {
+      "path": "final_project/input/ledgers/ma60.parquet",
+      "status": "match"
+    },
+    {
+      "path": "final_project/input/ledgers/ma60.yaml",
+      "status": "match"
+    },
+    {
+      "path": "final_project/input/ledgers/strategy_search.go",
+      "status": "match"
+    },
+    {
+      "path": "final_project/input/ledgers/williams14.parquet",
+      "status": "match"
+    },
+    {
+      "path": "final_project/input/ledgers/williams14.yaml",
+      "status": "match"
+    },
+    {
+      "path": "raw/ema20/20261202_131152/ema20/btc_eth_daily/logs.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/ema20/20261202_131152/ema20/btc_eth_daily/marks.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/ema20/20261202_131152/ema20/btc_eth_daily/state.db/orders.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/ema20/20261202_131152/ema20/btc_eth_daily/state.db/trades.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/ema20/20261202_131152/ema20/btc_eth_daily/stats.yaml",
+      "status": "match"
+    },
+    {
+      "path": "raw/ma60/20261202_131149/ma60/btc_eth_daily/logs.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/ma60/20261202_131149/ma60/btc_eth_daily/marks.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/ma60/20261202_131149/ma60/btc_eth_daily/state.db/orders.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/ma60/20261202_131149/ma60/btc_eth_daily/state.db/trades.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/ma60/20261202_131149/ma60/btc_eth_daily/stats.yaml",
+      "status": "match"
+    },
+    {
+      "path": "raw/williams14/20261202_131159/williams14/btc_eth_daily/logs.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/williams14/20261202_131159/williams14/btc_eth_daily/marks.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/williams14/20261202_131159/williams14/btc_eth_daily/state.db/orders.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/williams14/20261202_131159/williams14/btc_eth_daily/state.db/trades.parquet",
+      "status": "match"
+    },
+    {
+      "path": "raw/williams14/20261202_131159/williams14/btc_eth_daily/stats.yaml",
+      "status": "match"
+    },
+    {
+      "path": "reports/diagnostics.json",
+      "status": "match"
+    },
+    {
+      "path": "reports/historical-comparison.json",
+      "status": "match"
+    },
+    {
+      "path": "reports/logs/engine-build.log",
+      "status": "match"
+    },
+    {
+      "path": "reports/logs/module-verify.log",
+      "status": "match"
+    },
+    {
+      "path": "reports/logs/run-ema20.log",
+      "status": "match"
+    },
+    {
+      "path": "reports/logs/run-ma60.log",
+      "status": "match"
+    },
+    {
+      "path": "reports/logs/run-williams14.log",
+      "status": "match"
+    },
+    {
+      "path": "reports/logs/wasm-build.log",
+      "status": "match"
+    },
+    {
+      "path": "run-manifest.json",
+      "status": "match"
+    }
+  ],
+  "manifest_sha256": "90e02852e76e08129f84c5de8acb77f851001fe8bf9be20c81add3fbe1f49d54",
+  "fingerprint": "c973585da00005408fe4f532e351d99b4db4a479e066f139ec1db1b80f1dc07d",
+  "provenance": "researcher_capture_not_independently_rebuilt"
+}

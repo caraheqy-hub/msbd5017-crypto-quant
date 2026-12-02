@@ -1,0 +1,22 @@
+[
+  {
+    "path": "proofs/chainlab/ema20.proof.json",
+    "lf": "5a1ac9db55c7bcda8e998da534ec7a7698a12045806c0d485bf90554ee636354",
+    "crlf": "a970d36787c5db9fb4d3f805aac254054a8a7e74545530b1610bdaa13755d0a3"
+  },
+  {
+    "path": "proofs/chainlab/ma60.proof.json",
+    "lf": "77d007f2356b99c312c1b8635b75bec2a2c6590f6d981c1b3323778d565c6f4f",
+    "crlf": "ddbdb46ffe7b34eab8b02c88974e02cfd86d8ea177f84abbecab4312f9d1a126"
+  },
+  {
+    "path": "proofs/chainlab/williams14.proof.json",
+    "lf": "8503dd42330250ec1b5f1f50701431c2a6ac53011ebeaa749a649f8019b46039",
+    "crlf": "3c58495fbb30ded9b66b8dd63dd44ab60f558da21d245d29d027522ff8bc9ee2"
+  },
+  {
+    "path": "requirements.txt",
+    "lf": "27339db78a8924284aa608732718fb9b32db58fd0769d3b3bc09e85992da74bc",
+    "crlf": "cd3b71cb1e52eb6fd2e4b929837792eff445a25808e477c29de1f930d3801fc1"
+  }
+]

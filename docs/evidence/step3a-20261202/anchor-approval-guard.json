@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "status": "blocked_without_exact_hash_approval",
+  "transactions_sent": 0,
+  "network_connection_created": false
+}

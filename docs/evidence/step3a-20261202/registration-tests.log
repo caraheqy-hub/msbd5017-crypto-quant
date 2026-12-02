@@ -1,0 +1,10 @@
+test_all_trusted_sources_and_four_profiles (test_delivery_registration.RegistrationTests.test_all_trusted_sources_and_four_profiles) ... ok
+test_explicit_raw_profiles_never_normalize_unapproved_bytes (test_delivery_registration.RegistrationTests.test_explicit_raw_profiles_never_normalize_unapproved_bytes) ... ok
+test_external_receipt_attach_is_unverified_and_immutable (test_delivery_registration.RegistrationTests.test_external_receipt_attach_is_unverified_and_immutable) ... ok
+test_new_receipt_reads_structured_readonly_statuses (test_delivery_registration.RegistrationTests.test_new_receipt_reads_structured_readonly_statuses) ... ok
+test_pending_journal_is_blocked_not_registered_or_tampered (test_delivery_registration.RegistrationTests.test_pending_journal_is_blocked_not_registered_or_tampered) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.223s
+
+OK
