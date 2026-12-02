@@ -1,0 +1,13 @@
+{
+  "browser": "Chrome headless/CDP",
+  "base": "http://127.0.0.1:8770",
+  "checks": [
+    "Real page loaded existing persisted audit history",
+    "Reload restored persisted history and queried content fingerprints",
+    "Delayed old-case audit response did not overwrite selected EMA20",
+    "Repeated clicks issued one POST; request failure displayed and button recovered (mock HTTP)",
+    "JSON download link created from full report"
+  ],
+  "post_failure": "mocked; no transaction",
+  "screenshot": "audit-page.png"
+}

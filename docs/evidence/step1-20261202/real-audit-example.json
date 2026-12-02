@@ -1,0 +1,777 @@
+{
+  "record": {
+    "audit_id": "audit-383a48de96d24961b52957d9a7f6112c",
+    "audit_package_sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+    "blockchain_check": {
+      "case": "ma60",
+      "checked_at": "2026-12-02T04:27:51.373017+00:00",
+      "completed_at": "2026-12-02T04:27:54.097280+00:00",
+      "evidence": [
+        "blockchain_check.json"
+      ],
+      "objects": [
+        "final_project/cases/ma60/audit_package.json",
+        "proofs/chainlab/ma60.proof.json",
+        "scripts/chainlab-manifest.json",
+        "final_project/independent_replay.py",
+        "scripts/verify-chainlab.ts",
+        "scripts/audit-tools.ts",
+        "scripts/chainlab-tools.ts",
+        "hardhat.config.ts",
+        "package.json",
+        "bun.lock"
+      ],
+      "package_sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+      "proof": {
+        "block_hash": "0x1ad53fda26e524beb1b3d123c7e5dfa4281e62bc289f50fe4b096be5a9bf2d4e",
+        "block_number": 21,
+        "chain_id": "31337",
+        "contract_address": "0x35887245652F53eA72c8D6a9FD595c9bE78Cb284",
+        "genesis_hash": "0x02f0e710b8cd892a4c07c37a9692f3fe855d4fd6e23163f3ab6e40aa3895df24",
+        "record_id": "9",
+        "schema": "msbd5017.proof.v1",
+        "sha256": "0xf77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+        "submitter": "0x715790F90491A4F8b843C52AC182E1D6bEa43a88",
+        "transaction_hash": "0xf333c37597900c7aed191eb34fe96015876c2a1bfa7f924c60e10ecec90fbd36"
+      },
+      "publisher_status": "matches_configured_account",
+      "started_at": "2026-12-02T04:27:51.214373+00:00",
+      "status": "pass"
+    },
+    "blockchain_observation": "Historical observation only; not a current RPC availability claim",
+    "case_id": "ma60",
+    "completed_at": "2026-12-02T04:27:54.182871+00:00",
+    "errors": [],
+    "evidence_references": [
+      "source_check.json",
+      "replay_check.json",
+      "blockchain_check.json"
+    ],
+    "implementation_identity": {
+      "review_server_sha256": "dd1d9d5beea4207fad6ad30e8fd17d2ec963756384cdeb4772c9f21e9b58ab06",
+      "unified_audit_sha256": "1c166284e52f096dcc9bfc5784845fcba50575d497fe13a4a1ed28dacb158944"
+    },
+    "input_fingerprint": "14df667a2acdb0674700fb8bcf2e5789e25a0b616e853dce3696bf21361ee84c",
+    "input_manifest": {
+      "case_id": "ma60",
+      "environment": {
+        "engine_build_identity": "not_verified",
+        "implementation": "CPython",
+        "installed_dependency_bytes": "not_verified",
+        "machine": "AMD64",
+        "platform": "Windows",
+        "python": "3.11.5",
+        "python_packages": {
+          "numpy": "1.26.4",
+          "pandas": "2.2.3",
+          "pyarrow": "17.0.0"
+        }
+      },
+      "files": [
+        {
+          "path": "artifacts/build-info/solc-0_8_34-e2956332c3c829d24aadb076fd61754be864f8b4.json",
+          "role": "compiled_artifact",
+          "sha256": "5223767003723c9a4456ea8da732c25e8af788393e5ddfafaae782b5b4ae941a",
+          "state": "present"
+        },
+        {
+          "path": "artifacts/build-info/solc-0_8_34-e2956332c3c829d24aadb076fd61754be864f8b4.output.json",
+          "role": "compiled_artifact",
+          "sha256": "4a70e3bae877d9ce1f10763b7bd7dcee8d7d2ca694f85f9a886f848f065697bd",
+          "state": "present"
+        },
+        {
+          "path": "artifacts/contracts/BacktestRegistry.sol/BacktestRegistry.json",
+          "role": "compiled_artifact",
+          "sha256": "9325c61a4ca60868504b684088bc2b3961d821a4950ae1a19040a346cf352e06",
+          "state": "present"
+        },
+        {
+          "path": "artifacts/contracts/BacktestRegistry.t.sol/BacktestRegistryTest.json",
+          "role": "compiled_artifact",
+          "sha256": "d7857a60527585f172a9936e7c3445d74fa58b163e84a55fb5b2549adcd4d115",
+          "state": "present"
+        },
+        {
+          "path": "artifacts/contracts/Counter.sol/Counter.json",
+          "role": "compiled_artifact",
+          "sha256": "243137023865a99fe02555ac6c3c04a7ac37c4b3ad106ace8a8f9c9742a5a7e1",
+          "state": "present"
+        },
+        {
+          "path": "artifacts/contracts/Counter.t.sol/CounterTest.json",
+          "role": "compiled_artifact",
+          "sha256": "4a62aaa5d0d08e83e2dfa17f422e17dfd385fd34a9af774132bbb67a4708680b",
+          "state": "present"
+        },
+        {
+          "path": "bun.lock",
+          "role": "program_or_configuration",
+          "sha256": "e465bb1180d2fd37b879a0103465adc18c5327d111d413d8916fcab75407608e",
+          "state": "present"
+        },
+        {
+          "path": "config/audit-record.schema.json",
+          "role": "program_or_configuration",
+          "sha256": "016f445079e6f633b200a2f60b452b7d227422712ede04f20e2d952e45cb7702",
+          "state": "present"
+        },
+        {
+          "path": "config/review-sources.json",
+          "role": "program_or_configuration",
+          "sha256": "ef031b3a2e809db9dd1cd9639e3662599440f5e2bd07a194be964f87d5957b71",
+          "state": "present"
+        },
+        {
+          "declarations": [
+            {
+              "case_id": "ma60",
+              "declaration": "declared",
+              "expected_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+              "name": "builder"
+            },
+            {
+              "case_id": "ema20",
+              "declaration": "declared",
+              "expected_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+              "name": "builder"
+            },
+            {
+              "case_id": "williams14",
+              "declaration": "declared",
+              "expected_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+              "name": "builder"
+            }
+          ],
+          "path": "final_project/build_cases.py",
+          "role": "source",
+          "sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+          "state": "present"
+        },
+        {
+          "case_id": "ema20",
+          "path": "final_project/cases/ema20/audit_package.json",
+          "role": "audit_package",
+          "sha256": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
+          "state": "present"
+        },
+        {
+          "case_id": "ma60",
+          "path": "final_project/cases/ma60/audit_package.json",
+          "role": "audit_package",
+          "sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+          "state": "present"
+        },
+        {
+          "case_id": "williams14",
+          "path": "final_project/cases/williams14/audit_package.json",
+          "role": "audit_package",
+          "sha256": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
+          "state": "present"
+        },
+        {
+          "path": "final_project/independent_replay.py",
+          "role": "program_or_configuration",
+          "sha256": "ab6ca0c324c2abb59645944dc741dec91771a1e2d2e9445becb70aa81ec541c3",
+          "state": "present"
+        },
+        {
+          "declarations": [
+            {
+              "case_id": "ma60",
+              "declaration": "declared",
+              "expected_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+              "name": "data"
+            },
+            {
+              "case_id": "ema20",
+              "declaration": "declared",
+              "expected_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+              "name": "data"
+            },
+            {
+              "case_id": "williams14",
+              "declaration": "declared",
+              "expected_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+              "name": "data"
+            }
+          ],
+          "path": "final_project/input/btc_eth_daily.parquet",
+          "role": "source",
+          "sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+          "state": "present"
+        },
+        {
+          "declarations": [
+            {
+              "case_id": "ema20",
+              "declaration": "declared",
+              "expected_sha256": "8401b143097390435702ac48a1353f4e7ff6d47080c2de0409048632ff7952f0",
+              "name": "ledger"
+            }
+          ],
+          "path": "final_project/input/ledgers/ema20.parquet",
+          "role": "source",
+          "sha256": "8401b143097390435702ac48a1353f4e7ff6d47080c2de0409048632ff7952f0",
+          "state": "present"
+        },
+        {
+          "declarations": [
+            {
+              "case_id": "ema20",
+              "declaration": "declared",
+              "expected_sha256": "fb84d5f6395773498f01d92c5db0fa6b3e6b6d2d204800c89cedc863fbbae2a8",
+              "name": "indicator_config"
+            }
+          ],
+          "path": "final_project/input/ledgers/ema20.yaml",
+          "role": "source",
+          "sha256": "fb84d5f6395773498f01d92c5db0fa6b3e6b6d2d204800c89cedc863fbbae2a8",
+          "state": "present"
+        },
+        {
+          "declarations": [
+            {
+              "case_id": "ma60",
+              "declaration": "declared",
+              "expected_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+              "name": "engine_config"
+            },
+            {
+              "case_id": "ema20",
+              "declaration": "declared",
+              "expected_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+              "name": "engine_config"
+            },
+            {
+              "case_id": "williams14",
+              "declaration": "declared",
+              "expected_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+              "name": "engine_config"
+            }
+          ],
+          "path": "final_project/input/ledgers/engine_config.yaml",
+          "role": "source",
+          "sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+          "state": "present"
+        },
+        {
+          "declarations": [
+            {
+              "case_id": "ma60",
+              "declaration": "declared",
+              "expected_sha256": "dddc328938dec43ccdb8110341d7dd56ee9f9b809063b0c98803fa464a52c1b9",
+              "name": "ledger"
+            }
+          ],
+          "path": "final_project/input/ledgers/ma60.parquet",
+          "role": "source",
+          "sha256": "dddc328938dec43ccdb8110341d7dd56ee9f9b809063b0c98803fa464a52c1b9",
+          "state": "present"
+        },
+        {
+          "declarations": [
+            {
+              "case_id": "ma60",
+              "declaration": "declared",
+              "expected_sha256": "6249f85382bbb06c644bd64d179e8ac8480b0be8a2b8cd3964b85a28131781a0",
+              "name": "indicator_config"
+            }
+          ],
+          "path": "final_project/input/ledgers/ma60.yaml",
+          "role": "source",
+          "sha256": "6249f85382bbb06c644bd64d179e8ac8480b0be8a2b8cd3964b85a28131781a0",
+          "state": "present"
+        },
+        {
+          "declarations": [
+            {
+              "case_id": "ma60",
+              "declaration": "declared",
+              "expected_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+              "name": "strategy_source"
+            },
+            {
+              "case_id": "ema20",
+              "declaration": "declared",
+              "expected_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+              "name": "strategy_source"
+            },
+            {
+              "case_id": "williams14",
+              "declaration": "declared",
+              "expected_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+              "name": "strategy_source"
+            }
+          ],
+          "path": "final_project/input/ledgers/strategy_search.go",
+          "role": "source",
+          "sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+          "state": "present"
+        },
+        {
+          "declarations": [
+            {
+              "case_id": "williams14",
+              "declaration": "declared",
+              "expected_sha256": "974b0b54f31b504b0a5045d1fd732ecfabe3d80ceb60e19cd6c39377398ca906",
+              "name": "ledger"
+            }
+          ],
+          "path": "final_project/input/ledgers/williams14.parquet",
+          "role": "source",
+          "sha256": "974b0b54f31b504b0a5045d1fd732ecfabe3d80ceb60e19cd6c39377398ca906",
+          "state": "present"
+        },
+        {
+          "declarations": [
+            {
+              "case_id": "williams14",
+              "declaration": "declared",
+              "expected_sha256": "95986ecad7583d48d86434eb1622de0c2ce5397b0e8a39c06884bd1b02b5525a",
+              "name": "indicator_config"
+            }
+          ],
+          "path": "final_project/input/ledgers/williams14.yaml",
+          "role": "source",
+          "sha256": "95986ecad7583d48d86434eb1622de0c2ce5397b0e8a39c06884bd1b02b5525a",
+          "state": "present"
+        },
+        {
+          "path": "final_project/review_server.py",
+          "role": "program_or_configuration",
+          "sha256": "dd1d9d5beea4207fad6ad30e8fd17d2ec963756384cdeb4772c9f21e9b58ab06",
+          "state": "present"
+        },
+        {
+          "path": "final_project/review_workflow.py",
+          "role": "program_or_configuration",
+          "sha256": "963c22ab76b5d7a7030454e21b85c42dd2f61ee338a0bf7104731d06f49c8877",
+          "state": "present"
+        },
+        {
+          "path": "final_project/unified_audit.py",
+          "role": "program_or_configuration",
+          "sha256": "1c166284e52f096dcc9bfc5784845fcba50575d497fe13a4a1ed28dacb158944",
+          "state": "present"
+        },
+        {
+          "path": "final_project/verify_case_sources.py",
+          "role": "program_or_configuration",
+          "sha256": "b4a1e6bf221aae2a85df3bfc3a892afb90639478a6d2dce6c743d39894fe8584",
+          "state": "present"
+        },
+        {
+          "path": "hardhat.config.ts",
+          "role": "program_or_configuration",
+          "sha256": "841dacf0b1e9fd2e3fa4b986ac02278207f16c2a0f4cc3507d7e93f69cbdc60f",
+          "state": "present"
+        },
+        {
+          "path": "node_modules/@nomicfoundation/hardhat-ethers/package.json",
+          "role": "installed_dependency_metadata",
+          "sha256": "3e7eab51a673d1245e088a10a2a891161eed848a6ca23cf85f3d2fb6d592a9d8",
+          "state": "present"
+        },
+        {
+          "path": "node_modules/@nomicfoundation/hardhat-toolbox-mocha-ethers/package.json",
+          "role": "installed_dependency_metadata",
+          "sha256": "1464480d273f1147593656794ad0a9046a2c8ccf4f776d75ec350a44b8b209f3",
+          "state": "present"
+        },
+        {
+          "path": "node_modules/ethers/package.json",
+          "role": "installed_dependency_metadata",
+          "sha256": "d644d7df228197962e4ca19824b06e8d50dce0b5ee2aced63dcfc2a11ec7b90f",
+          "state": "present"
+        },
+        {
+          "path": "node_modules/hardhat/dist/src/cli.js",
+          "role": "installed_dependency_metadata",
+          "sha256": "0b7a131cff4bddf8971d9323b1c07dd2fe30299c917891d97c099e8cb812971e",
+          "state": "present"
+        },
+        {
+          "path": "node_modules/hardhat/package.json",
+          "role": "installed_dependency_metadata",
+          "sha256": "ca84a6d90f384f9b69cd37b8789ee9ca1266a71f372594ab2a1f0134aaea4335",
+          "state": "present"
+        },
+        {
+          "path": "package.json",
+          "role": "program_or_configuration",
+          "sha256": "7f61b453f7f00154b7e1613c7258db2d150ebde1b2d552f87da5676ad6a291bd",
+          "state": "present"
+        },
+        {
+          "path": "proofs/chainlab/ma60.proof.json",
+          "role": "proof",
+          "sha256": "ddbdb46ffe7b34eab8b02c88974e02cfd86d8ea177f84abbecab4312f9d1a126",
+          "state": "present"
+        },
+        {
+          "path": "requirements-demo.txt",
+          "role": "program_or_configuration",
+          "sha256": "c5449feaa85c5edb80295459cfd4aa2f54ca7b0f0642ed1bf499f6da80889554",
+          "state": "present"
+        },
+        {
+          "path": "requirements.txt",
+          "role": "program_or_configuration",
+          "sha256": "cd3b71cb1e52eb6fd2e4b929837792eff445a25808e477c29de1f930d3801fc1",
+          "state": "present"
+        },
+        {
+          "path": "scripts/audit-tools.ts",
+          "role": "program_or_configuration",
+          "sha256": "338476e9d63cb35a9fa0591f955d530b5a89f68dcc30858edf393ce444928a31",
+          "state": "present"
+        },
+        {
+          "path": "scripts/chainlab-manifest.json",
+          "role": "program_or_configuration",
+          "sha256": "7b014a23d21828fc995d267ada883d2eab8c41b204bda957ce432d68f0c12e35",
+          "state": "present"
+        },
+        {
+          "path": "scripts/chainlab-tools.ts",
+          "role": "program_or_configuration",
+          "sha256": "22849a5c392b9736cc46fc98c8849795b6706304066df5095be95823a988a654",
+          "state": "present"
+        },
+        {
+          "path": "scripts/verify-chainlab.ts",
+          "role": "program_or_configuration",
+          "sha256": "ad8799b30c7cf5ab5e07efa7c53a8bbf86e0382171690c56644a5f3a09f6189b",
+          "state": "present"
+        },
+        {
+          "path": "tsconfig.json",
+          "role": "program_or_configuration",
+          "sha256": "cc4de8cbb55435f5b69a17d925a59090bea011cbda9602c4a568625fcb8e68d4",
+          "state": "present"
+        }
+      ],
+      "replay_cases": [
+        "ma60",
+        "ema20",
+        "williams14"
+      ],
+      "scope": "three_case_replay_and_selected_case_chain"
+    },
+    "inputs_stable": true,
+    "overall_status": "passed",
+    "replay_check": {
+      "all_cases": [
+        {
+          "case": "ma60",
+          "max_daily_nav_error": 1.0913936421275139e-11,
+          "max_trade_errors": {
+            "cash_after": 1.4551915228366852e-11,
+            "fee": 0.0,
+            "price": 0.0,
+            "qty": 0.0
+          },
+          "rejects": 0,
+          "trades": 168
+        },
+        {
+          "case": "ema20",
+          "max_daily_nav_error": 7.275957614183426e-12,
+          "max_trade_errors": {
+            "cash_after": 1.6370904631912708e-11,
+            "fee": 0.0,
+            "price": 0.0,
+            "qty": 0.0
+          },
+          "rejects": 0,
+          "trades": 390
+        },
+        {
+          "case": "williams14",
+          "max_daily_nav_error": 7.275957614183426e-12,
+          "max_trade_errors": {
+            "cash_after": 1.8189894035458565e-11,
+            "fee": 0.0,
+            "price": 0.0,
+            "qty": 0.0
+          },
+          "rejects": 0,
+          "trades": 172
+        }
+      ],
+      "completed_at": "2026-12-02T04:27:51.042509+00:00",
+      "evidence": [
+        "replay_check.json"
+      ],
+      "limitation": "复现现有引擎规则，非独立样本外或策略有效性验证；不等同完整Go测试",
+      "objects": [
+        "artifacts/build-info/solc-0_8_34-e2956332c3c829d24aadb076fd61754be864f8b4.json",
+        "artifacts/build-info/solc-0_8_34-e2956332c3c829d24aadb076fd61754be864f8b4.output.json",
+        "artifacts/contracts/BacktestRegistry.sol/BacktestRegistry.json",
+        "artifacts/contracts/BacktestRegistry.t.sol/BacktestRegistryTest.json",
+        "artifacts/contracts/Counter.sol/Counter.json",
+        "artifacts/contracts/Counter.t.sol/CounterTest.json",
+        "bun.lock",
+        "config/audit-record.schema.json",
+        "config/review-sources.json",
+        "final_project/build_cases.py",
+        "final_project/cases/ema20/audit_package.json",
+        "final_project/cases/ma60/audit_package.json",
+        "final_project/cases/williams14/audit_package.json",
+        "final_project/independent_replay.py",
+        "final_project/input/btc_eth_daily.parquet",
+        "final_project/input/ledgers/ema20.parquet",
+        "final_project/input/ledgers/ema20.yaml",
+        "final_project/input/ledgers/engine_config.yaml",
+        "final_project/input/ledgers/ma60.parquet",
+        "final_project/input/ledgers/ma60.yaml",
+        "final_project/input/ledgers/strategy_search.go",
+        "final_project/input/ledgers/williams14.parquet",
+        "final_project/input/ledgers/williams14.yaml",
+        "final_project/review_server.py",
+        "final_project/review_workflow.py",
+        "final_project/unified_audit.py",
+        "final_project/verify_case_sources.py",
+        "hardhat.config.ts",
+        "node_modules/@nomicfoundation/hardhat-ethers/package.json",
+        "node_modules/@nomicfoundation/hardhat-toolbox-mocha-ethers/package.json",
+        "node_modules/ethers/package.json",
+        "node_modules/hardhat/dist/src/cli.js",
+        "node_modules/hardhat/package.json",
+        "package.json",
+        "proofs/chainlab/ma60.proof.json",
+        "requirements-demo.txt",
+        "requirements.txt",
+        "scripts/audit-tools.ts",
+        "scripts/chainlab-manifest.json",
+        "scripts/chainlab-tools.ts",
+        "scripts/verify-chainlab.ts",
+        "tsconfig.json"
+      ],
+      "selected_case": {
+        "case": "ma60",
+        "max_daily_nav_error": 1.0913936421275139e-11,
+        "max_trade_errors": {
+          "cash_after": 1.4551915228366852e-11,
+          "fee": 0.0,
+          "price": 0.0,
+          "qty": 0.0
+        },
+        "rejects": 0,
+        "trades": 168
+      },
+      "started_at": "2026-12-02T04:27:48.191288+00:00",
+      "status": "pass"
+    },
+    "schema_version": "group27.audit-record.v1",
+    "snapshot_stable": true,
+    "source_check": {
+      "cases": [
+        {
+          "case": "ma60",
+          "files": [
+            {
+              "actual_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+              "expected_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+              "name": "data",
+              "path": "final_project/input/btc_eth_daily.parquet",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "dddc328938dec43ccdb8110341d7dd56ee9f9b809063b0c98803fa464a52c1b9",
+              "expected_sha256": "dddc328938dec43ccdb8110341d7dd56ee9f9b809063b0c98803fa464a52c1b9",
+              "name": "ledger",
+              "path": "final_project/input/ledgers/ma60.parquet",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "6249f85382bbb06c644bd64d179e8ac8480b0be8a2b8cd3964b85a28131781a0",
+              "expected_sha256": "6249f85382bbb06c644bd64d179e8ac8480b0be8a2b8cd3964b85a28131781a0",
+              "name": "indicator_config",
+              "path": "final_project/input/ledgers/ma60.yaml",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+              "expected_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+              "name": "engine_config",
+              "path": "final_project/input/ledgers/engine_config.yaml",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+              "expected_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+              "name": "strategy_source",
+              "path": "final_project/input/ledgers/strategy_search.go",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+              "expected_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+              "name": "builder",
+              "path": "final_project/build_cases.py",
+              "status": "match"
+            }
+          ],
+          "package_sha256": "f77738d1a27e5e3b08688d8cb525a9ea4c74fa46b069cedf0797c394ab8cddec",
+          "status": "pass"
+        },
+        {
+          "case": "ema20",
+          "files": [
+            {
+              "actual_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+              "expected_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+              "name": "data",
+              "path": "final_project/input/btc_eth_daily.parquet",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "8401b143097390435702ac48a1353f4e7ff6d47080c2de0409048632ff7952f0",
+              "expected_sha256": "8401b143097390435702ac48a1353f4e7ff6d47080c2de0409048632ff7952f0",
+              "name": "ledger",
+              "path": "final_project/input/ledgers/ema20.parquet",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "fb84d5f6395773498f01d92c5db0fa6b3e6b6d2d204800c89cedc863fbbae2a8",
+              "expected_sha256": "fb84d5f6395773498f01d92c5db0fa6b3e6b6d2d204800c89cedc863fbbae2a8",
+              "name": "indicator_config",
+              "path": "final_project/input/ledgers/ema20.yaml",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+              "expected_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+              "name": "engine_config",
+              "path": "final_project/input/ledgers/engine_config.yaml",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+              "expected_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+              "name": "strategy_source",
+              "path": "final_project/input/ledgers/strategy_search.go",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+              "expected_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+              "name": "builder",
+              "path": "final_project/build_cases.py",
+              "status": "match"
+            }
+          ],
+          "package_sha256": "4f733e866989353c63674aa64071277411c6ac9451c0af1e997a7573790ae920",
+          "status": "pass"
+        },
+        {
+          "case": "williams14",
+          "files": [
+            {
+              "actual_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+              "expected_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+              "name": "data",
+              "path": "final_project/input/btc_eth_daily.parquet",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "974b0b54f31b504b0a5045d1fd732ecfabe3d80ceb60e19cd6c39377398ca906",
+              "expected_sha256": "974b0b54f31b504b0a5045d1fd732ecfabe3d80ceb60e19cd6c39377398ca906",
+              "name": "ledger",
+              "path": "final_project/input/ledgers/williams14.parquet",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "95986ecad7583d48d86434eb1622de0c2ce5397b0e8a39c06884bd1b02b5525a",
+              "expected_sha256": "95986ecad7583d48d86434eb1622de0c2ce5397b0e8a39c06884bd1b02b5525a",
+              "name": "indicator_config",
+              "path": "final_project/input/ledgers/williams14.yaml",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+              "expected_sha256": "cc2551ad709794c8dcc3d81deb3d65f160fb938391297f43c7f41540de52f5a4",
+              "name": "engine_config",
+              "path": "final_project/input/ledgers/engine_config.yaml",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+              "expected_sha256": "ba074f0bcf27707e409b8d2682abfd4d4a70f2efa66f100ef699230651a9600c",
+              "name": "strategy_source",
+              "path": "final_project/input/ledgers/strategy_search.go",
+              "status": "match"
+            },
+            {
+              "actual_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+              "expected_sha256": "ca18ebc2d3855076328aefd9e67b0cbd7edea7c49a065b0640def1769f9f705e",
+              "name": "builder",
+              "path": "final_project/build_cases.py",
+              "status": "match"
+            }
+          ],
+          "package_sha256": "8e29d79d04e4c1cf21ec5ee8d18a3f223f1e96fc777eb7b7c9ae2b82451871a9",
+          "status": "pass"
+        }
+      ],
+      "completed_at": "2026-12-02T04:27:48.182313+00:00",
+      "evidence": [
+        "source_check.json"
+      ],
+      "objects": [
+        "artifacts/build-info/solc-0_8_34-e2956332c3c829d24aadb076fd61754be864f8b4.json",
+        "artifacts/build-info/solc-0_8_34-e2956332c3c829d24aadb076fd61754be864f8b4.output.json",
+        "artifacts/contracts/BacktestRegistry.sol/BacktestRegistry.json",
+        "artifacts/contracts/BacktestRegistry.t.sol/BacktestRegistryTest.json",
+        "artifacts/contracts/Counter.sol/Counter.json",
+        "artifacts/contracts/Counter.t.sol/CounterTest.json",
+        "bun.lock",
+        "config/audit-record.schema.json",
+        "config/review-sources.json",
+        "final_project/build_cases.py",
+        "final_project/cases/ema20/audit_package.json",
+        "final_project/cases/ma60/audit_package.json",
+        "final_project/cases/williams14/audit_package.json",
+        "final_project/independent_replay.py",
+        "final_project/input/btc_eth_daily.parquet",
+        "final_project/input/ledgers/ema20.parquet",
+        "final_project/input/ledgers/ema20.yaml",
+        "final_project/input/ledgers/engine_config.yaml",
+        "final_project/input/ledgers/ma60.parquet",
+        "final_project/input/ledgers/ma60.yaml",
+        "final_project/input/ledgers/strategy_search.go",
+        "final_project/input/ledgers/williams14.parquet",
+        "final_project/input/ledgers/williams14.yaml",
+        "final_project/review_server.py",
+        "final_project/review_workflow.py",
+        "final_project/unified_audit.py",
+        "final_project/verify_case_sources.py",
+        "hardhat.config.ts",
+        "node_modules/@nomicfoundation/hardhat-ethers/package.json",
+        "node_modules/@nomicfoundation/hardhat-toolbox-mocha-ethers/package.json",
+        "node_modules/ethers/package.json",
+        "node_modules/hardhat/dist/src/cli.js",
+        "node_modules/hardhat/package.json",
+        "package.json",
+        "proofs/chainlab/ma60.proof.json",
+        "requirements-demo.txt",
+        "requirements.txt",
+        "scripts/audit-tools.ts",
+        "scripts/chainlab-manifest.json",
+        "scripts/chainlab-tools.ts",
+        "scripts/verify-chainlab.ts",
+        "tsconfig.json"
+      ],
+      "reason": null,
+      "started_at": "2026-12-02T04:27:48.084661+00:00",
+      "status": "pass"
+    },
+    "started_at": "2026-12-02T04:27:47.450554+00:00"
+  },
+  "freshness": "current",
+  "freshness_checked_at": "2026-12-02T04:27:54.256536+00:00",
+  "chain_freshness": "not_rechecked",
+  "local_record_only": true
+}

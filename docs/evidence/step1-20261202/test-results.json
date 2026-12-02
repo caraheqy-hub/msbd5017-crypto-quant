@@ -1,0 +1,57 @@
+[
+  {
+    "name": "python-baseline",
+    "command": [
+      "build/diagnostics-venv/Scripts/python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "final_project",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "source-integrity",
+    "command": [
+      "python",
+      "final_project/verify_case_sources.py",
+      "--json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "hardhat-build",
+    "command": [
+      "bun",
+      "run",
+      "build"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "typecheck",
+    "command": [
+      "bun",
+      "run",
+      "typecheck"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "simulated-tests",
+    "command": [
+      "bun",
+      "x",
+      "hardhat",
+      "test",
+      "--no-compile",
+      "--network",
+      "hardhatMainnet"
+    ],
+    "exit_code": 0
+  }
+]

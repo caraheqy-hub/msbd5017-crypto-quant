@@ -1,0 +1,7 @@
+{
+  "schema": "config/audit-record.schema.json",
+  "example": "real-audit-example.json",
+  "validator": "jsonschema",
+  "valid": true,
+  "audit_id": "audit-383a48de96d24961b52957d9a7f6112c"
+}
