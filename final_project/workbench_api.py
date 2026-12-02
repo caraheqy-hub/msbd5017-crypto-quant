@@ -22,6 +22,45 @@ JOBS={};GRANTS={};GUARD=threading.Lock();JOB_STORE=ROOT/'build/workbench-jobs'
 KINDS={'run_results','delivery','market_data','strategy_source','strategy_wasm','engine_binary','proof'}
 
 
+def run_summary(record):
+    """Presentation DTO only; persisted records are unchanged."""
+    tables=record.get('tables',{});market=tables.get('market_data',{});trades=tables.get('trades',{})
+    available=set(record.get('source_completeness',{}).get('available_roles',[]))
+    required={'native_stats','trades','market_data','strategy_source'}
+    return dict(strategy=record.get('strategy',{}),assets=market.get('symbols') or trades.get('symbols') or sorted({s.get('symbol','') for s in record.get('statistics',[])}),
+                date_range=market.get('date_range') or trades.get('date_range'),date_scope='行情覆盖' if market.get('date_range') else '成交覆盖（非完整回测区间）',
+                executed_at=next(iter(record.get('execution_timestamps',[])),None),imported_at=record.get('imported_at'),
+                materials_ready=required.issubset(available),missing_roles=sorted(required-available))
+
+
+def run_list():
+    items=ri.list_runs()['runs'];groups={}
+    for item in items:
+        try:item['summary']=run_summary(rd.read(ri.STORE/item['run_id']/'run.json'))
+        except (OSError,ValueError,KeyError):item['summary']={}
+        groups.setdefault(item.get('native_run_id') or item['run_id'],[]).append(item)
+    for entries in groups.values():
+        entries.sort(key=lambda e:e.get('imported_at',''))
+        for i,e in enumerate(entries):e.update(import_number=i+1,import_count=len(entries))
+    return items
+
+
+def inspect_received(directory):
+    checked=rd.verify(directory);m=rd.read(Path(directory)/'delivery-manifest.json')
+    run=rd.read(Path(directory)/'run-record.json');a=rd.read(Path(directory)/'analysis-record.json')
+    proof_path=ROOT/'proofs/run-deliveries'/(m['delivery_id']+'.proof.json')
+    proof=rd.read(proof_path) if proof_path.is_file() else None
+    match=bool(proof and proof.get('delivery_id')==m['delivery_id'] and proof.get('run_id')==m['run_id'] and
+               proof.get('target')=='run-delivery-manifest' and proof.get('sha256')=='0x'+checked['manifest_sha256'])
+    trust=rd.read(ROOT/'scripts/chainlab-manifest.json')
+    if match:
+        match=all(str(proof.get(k,'')).lower()==str(trust[t]).lower() for k,t in
+                  [('chain_id','chain_id'),('genesis_hash','genesis_hash'),('contract_address','contract_address'),('submitter','expected_account')])
+    return dict(manifest=m,summary=run_summary(run),sender_analysis=dict(completed_at=a['completed_at'],diagnostic=a['diagnostic']['status'],replay=a['replay']['status']),
+                file_verification=checked,matching_proof=proof if match else None,
+                note='包内摘要仅为观察值；匹配凭据来自本机独立工具目录，实时链核验尚未执行')
+
+
 def grant(path,kind):
     if kind not in KINDS:raise ValueError('Unknown selection kind')
     p=Path(os.path.abspath(path))
@@ -60,7 +99,8 @@ def delivery_list():
             m=rd.read(p);items.append(dict(delivery_id=m['delivery_id'],run_id=m['run_id'],analysis_id=m['analysis_id'],
                                           created_at=m['created_at'],manifest_sha256=sha(p),
                                           record_id=rd.read(ROOT/'proofs/run-deliveries'/(m['delivery_id']+'.proof.json'))['record_id']
-                                          if (ROOT/'proofs/run-deliveries'/(m['delivery_id']+'.proof.json')).is_file() else None))
+                                          if (ROOT/'proofs/run-deliveries'/(m['delivery_id']+'.proof.json')).is_file() else None,
+                                          computation_status=m.get('computation_status'),summary=run_summary(rd.read(p.parent/'run-record.json'))))
     return items
 
 
@@ -68,7 +108,7 @@ def delivery_info(did):
     from research_delivery import valid_id
     valid_id(did);folder=safe_path(rd.STORE,did)
     checked=rd.verify(folder);proof=ROOT/'proofs/run-deliveries'/(did+'.proof.json')
-    return dict(manifest=rd.read(folder/'delivery-manifest.json'),verification=checked,
+    return dict(manifest=rd.read(folder/'delivery-manifest.json'),verification=checked,summary=run_summary(rd.read(folder/'run-record.json')),
                 proof=rd.read(proof) if proof.is_file() else None,proof_scope='Saved receipt only; use receiver audit for a new live query',
                 zip_available=(rd.STORE/(did+'.zip')).is_file())
 
@@ -79,7 +119,8 @@ def audit_list():
         for p in sorted(rr.STORE.glob('audit-*/record.json')):
             r=rd.read(p)
             records.append(dict(audit_id=r['audit_id'],delivery_id=r.get('delivery_id'),completed_at=r['completed_at'],
-                                replay=r['replay']['status'],blockchain=r['blockchain']['status'],overall_status=r['overall_status']))
+                                replay=r['replay']['status'],blockchain=r['blockchain']['status'],overall_status=r['overall_status'],
+                                summary=run_summary(rd.read(p.parent/'delivery/run-record.json')) if (p.parent/'delivery/run-record.json').is_file() else {}))
     return records
 
 
@@ -109,7 +150,7 @@ def analysis_info(aid):
 
 
 def get(resource):
-    if resource=='bootstrap':return dict(runs=ri.list_runs()['runs'],deliveries=delivery_list(),audits=audit_list())
+    if resource=='bootstrap':return dict(runs=run_list(),deliveries=delivery_list(),audits=audit_list())
     kind,_,identity=resource.partition('/')
     if kind=='run':return ri.show_run(identity)
     if kind=='analyses':return analysis_list(identity)
@@ -127,7 +168,7 @@ def prepare(action,body):
     if not isinstance(body,dict):raise ValueError('Expected an object')
     allowed={'pick':{'kind'},'use_delivery':{'delivery_id'},'import':{'directory','market_data','strategy_source','strategy_wasm','engine_binary'},
              'analyze':{'run_id','mode'},'create':{'run_id','analysis_id'},'registration':{'delivery_id'},
-             'verify':{'directory','expected_sha256'},'receive':{'directory','expected_sha256','proof','delivery_id'}}
+             'inspect_delivery':{'directory'},'verify':{'directory','expected_sha256'},'receive':{'directory','expected_sha256','proof','delivery_id','saved_proof_delivery_id'}}
     if action not in allowed or set(body)-allowed[action]:raise ValueError('Unknown action/fields')
     p=dict(body)
     if action=='pick':
@@ -142,8 +183,9 @@ def prepare(action,body):
     if action=='analyze' and p.get('mode') not in ('analyze','diagnose','replay'):raise ValueError('Invalid calculation')
     if action=='create' and not ra.ID.fullmatch(p.get('analysis_id','')):raise ValueError('Invalid analysis ID')
     if action in ('registration','use_delivery'):delivery_info(p.get('delivery_id'))
-    if action in ('verify','receive'):
+    if action in ('inspect_delivery','verify','receive'):
         p['directory']=selected(p.get('directory'),'delivery')
+    if action in ('verify','receive'):
         digest=p.get('expected_sha256')
         if digest and not re.fullmatch('[0-9a-f]{64}',digest):raise ValueError('Expected raw SHA-256')
         if not digest:p['expected_sha256']=None
@@ -156,10 +198,18 @@ def prepare(action,body):
             proof=ROOT/'proofs/run-deliveries'/(p['delivery_id']+'.proof.json')
             if proof.is_file() and 'proof' not in p:p['proof']=str(proof)
             p.pop('delivery_id')
+        if p.get('saved_proof_delivery_id'):
+            from research_delivery import valid_id
+            did=valid_id(p.pop('saved_proof_delivery_id'));m=rd.read(Path(p['directory'])/'delivery-manifest.json')
+            if did!=m['delivery_id']:raise ValueError('Receipt belongs to another delivery')
+            proof=ROOT/'proofs/run-deliveries'/(did+'.proof.json')
+            if not proof.is_file():raise ValueError('Saved proof unavailable')
+            p['proof']=str(proof)
     return p
 
 
 def work(action,p):
+    if action=='inspect_delivery':return inspect_received(Path(p['directory']))
     if action=='use_delivery':
         info=delivery_info(p['delivery_id']);proof=info['proof']
         return dict(path=str(safe_path(rd.STORE,p['delivery_id'])),kind='delivery',delivery_id=p['delivery_id'],

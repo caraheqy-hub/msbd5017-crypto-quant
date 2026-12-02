@@ -1,0 +1,12 @@
+{
+  "python_tests": 99,
+  "python_result": "pass",
+  "browser_checks": 14,
+  "browser_base": "http://127.0.0.1:8765",
+  "uncaught_js_errors": 0,
+  "actual_chain_status": "pass",
+  "actual_receiver_audit_id": "audit-9153e7333628440c8204cbd6e7b1e19d",
+  "protected_files": 2947,
+  "protected_changed": 0,
+  "transactions_sent": 0
+}

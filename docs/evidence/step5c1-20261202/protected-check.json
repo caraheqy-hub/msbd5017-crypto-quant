@@ -1,0 +1,7 @@
+{
+  "checked_files": 2947,
+  "changed_or_missing": [],
+  "status": "pass",
+  "method": "SHA-256 of exact raw bytes before/after; includes frozen deliveries, historical packages/proofs, imported and prior analysis/audit records, public site",
+  "baseline_commit": "b03df27"
+}

@@ -78,5 +78,49 @@ class WorkbenchTests(unittest.TestCase):
             result=wb.work('registration',{'delivery_id':'delivery-'+'b'*32})
         self.assertIsNone(result['command']);self.assertEqual(result['transactions_sent'],0)
 
+    def test_presentation_keeps_duplicate_imports_distinct(self):
+        entries=[dict(run_id='run-'+c*32,native_run_id='same',imported_at=str(n)) for n,c in enumerate('ab')]
+        record=dict(strategy=dict(type='ma',parameters=dict(period=60)),tables=dict(market_data=dict(symbols=['BTCUSDT'],date_range=dict(start='2022',end='2026'))),
+                    source_completeness=dict(available_roles=['native_stats','trades','market_data','strategy_source']))
+        with patch.object(wb.ri,'list_runs',return_value=dict(runs=entries)),patch.object(wb.rd,'read',return_value=record):
+            items=wb.run_list()
+        self.assertEqual([x['import_number'] for x in items],[1,2]);self.assertEqual(items[0]['import_count'],2)
+        self.assertTrue(items[0]['summary']['materials_ready']);self.assertEqual(items[0]['summary']['strategy']['parameters']['period'],60)
+        self.assertFalse(wb.run_summary({})['materials_ready'])
+
+    def test_inspection_does_not_trust_self_reported_commitment(self):
+        did='delivery-'+'a'*32;folder=self.root/'received';folder.mkdir()
+        for name,obj in [('delivery-manifest.json',dict(delivery_id=did,run_id='run-'+'b'*32)),('run-record.json',{}),
+                         ('analysis-record.json',dict(completed_at='now',diagnostic=dict(status='pass'),replay=dict(status='pass')))]:
+            (folder/name).write_text(json.dumps(obj))
+        (self.root/'scripts').mkdir();(self.root/'scripts/chainlab-manifest.json').write_text('{}')
+        with patch.object(wb,'ROOT',self.root),patch.object(wb.rd,'verify',return_value=dict(status='pass',manifest_sha256='c'*64)):
+            result=wb.inspect_received(folder)
+        self.assertIsNone(result['matching_proof']);self.assertNotIn('expected_sha256',result)
+
+    def test_saved_proof_requires_matching_delivery_but_no_sender_store(self):
+        did='delivery-'+'a'*32;folder=self.root/'received';folder.mkdir();(folder/'delivery-manifest.json').write_text(json.dumps(dict(delivery_id=did)))
+        proof=self.root/'proofs/run-deliveries'/(did+'.proof.json');proof.parent.mkdir(parents=True);proof.write_text('{}')
+        token=wb.grant(folder,'delivery')['token']
+        with patch.object(wb,'ROOT',self.root),patch.object(wb,'delivery_info',side_effect=AssertionError('No sender store')):
+            p=wb.prepare('receive',dict(directory=token,saved_proof_delivery_id=did))
+            self.assertEqual(p['proof'],str(proof))
+            with self.assertRaises(ValueError):wb.prepare('receive',dict(directory=token,saved_proof_delivery_id='delivery-'+'b'*32))
+        self.assertIsNone(p['expected_sha256'])
+
+    def test_proof_suggestion_must_match_independent_trust_configuration(self):
+        did='delivery-'+'a'*32;rid='run-'+'b'*32;folder=self.root/'received';folder.mkdir()
+        for name,obj in [('delivery-manifest.json',dict(delivery_id=did,run_id=rid)),('run-record.json',{}),
+                         ('analysis-record.json',dict(completed_at='now',diagnostic=dict(status='pass'),replay=dict(status='pass')))]:
+            (folder/name).write_text(json.dumps(obj))
+        trust=dict(chain_id='31337',genesis_hash='genesis',contract_address='contract',expected_account='expected')
+        (self.root/'scripts').mkdir();(self.root/'scripts/chainlab-manifest.json').write_text(json.dumps(trust))
+        proof=dict(delivery_id=did,run_id=rid,target='run-delivery-manifest',sha256='0x'+'c'*64,
+                   chain_id='31337',genesis_hash='genesis',contract_address='contract',submitter='wrong')
+        path=self.root/'proofs/run-deliveries'/(did+'.proof.json');path.parent.mkdir(parents=True)
+        with patch.object(wb,'ROOT',self.root),patch.object(wb.rd,'verify',return_value=dict(status='pass',manifest_sha256='c'*64)):
+            path.write_text(json.dumps(proof));self.assertIsNone(wb.inspect_received(folder)['matching_proof'])
+            proof['submitter']='expected';path.write_text(json.dumps(proof));self.assertEqual(wb.inspect_received(folder)['matching_proof'],proof)
+
 
 if __name__=='__main__':unittest.main()

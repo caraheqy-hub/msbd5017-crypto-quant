@@ -1,0 +1,84 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "checks": [
+    {
+      "test": "Changed trusted basis clears prior on-screen audit, preserves saved record",
+      "result": "pass"
+    },
+    {
+      "test": "Reviewer without sender Run/Analysis selection; real Record13 independent replay and read-only chain",
+      "replay": "pass",
+      "chain": "pass",
+      "audit_id": "audit-9153e7333628440c8204cbd6e7b1e19d"
+    },
+    {
+      "test": "MA runs from distinct native executions and repeated imports have readable discriminators",
+      "result": "pass"
+    },
+    {
+      "test": "Readable names; explicit recommendation and preserved historical selection",
+      "result": "pass"
+    },
+    {
+      "test": "Actual MA analysis; new report auto selected and step advanced; repeated click suppressed",
+      "analysis_id": "analysis-c10f20f1cdb04c43af78076629509692",
+      "result": "pass"
+    },
+    {
+      "test": "Explicit confirmation creates real independent ZIP; no inherited proof",
+      "delivery_id": "delivery-a333ad39714741a2a0c25a3c48c192b8",
+      "result": "pass"
+    },
+    {
+      "test": "Record13 saved receipt and safe preparation, no signing",
+      "result": "pass"
+    },
+    {
+      "test": "Actual selected-run analysis switches data and charts",
+      "run_id": "run-d012c651b1b14bcb8f3df818eefbec41",
+      "fills": 390,
+      "result": "pass"
+    },
+    {
+      "test": "Actual selected-run analysis switches data and charts",
+      "run_id": "run-6528ba5e31f248c9b2bac2aa30ffe261",
+      "fills": 172,
+      "result": "pass"
+    },
+    {
+      "test": "Missing materials uses actual blocked result",
+      "result": "blocked"
+    },
+    {
+      "test": "Changed isolated input marks saved analysis stale and prevents delivery",
+      "result": "pass"
+    },
+    {
+      "test": "Delayed response cannot overwrite selected run",
+      "result": "pass"
+    },
+    {
+      "test": "Historical accepted independent audit remains accessible",
+      "result": "pass"
+    },
+    {
+      "test": "390px layouts and no uncaught JS errors",
+      "result": "pass"
+    }
+  ],
+  "uncaught_errors": 0,
+  "transactions_sent": 0,
+  "scope": "Official 8765 service; real backend; no QA server/grants. Native OS picker remains manual.",
+  "api_actions": [
+    "/api/workbench/use_delivery",
+    "/api/workbench/inspect_delivery",
+    "/api/workbench/receive",
+    "/api/workbench/analyze",
+    "/api/workbench/create",
+    "/api/workbench/registration",
+    "/api/workbench/analyze",
+    "/api/workbench/analyze",
+    "/api/workbench/analyze",
+    "/api/workbench/analyze"
+  ]
+}
