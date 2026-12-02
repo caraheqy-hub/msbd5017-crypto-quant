@@ -1,0 +1,124 @@
+20261130 03:07:21.042 TRACE:: Using <repo>\build\quantconnect-study\group27-ma60-e7b397748a6c\config.json as configuration file
+20261130 03:07:21.131 TRACE:: Composer(): Loading Assemblies from <repo>\build\quantconnect-src\Launcher\bin\Release\
+20261130 03:07:21.262 TRACE:: Python for .NET Assembly: Python.Runtime, Version=2.0.70.0, Culture=neutral, PublicKeyToken=5000fea6cba702dd
+20261130 03:07:22.105 TRACE:: Engine.Main(): LEAN ALGORITHMIC TRADING ENGINE v2.5.0.0 Mode: RELEASE (64bit) Host: 梅赫拉克
+20261130 03:07:22.109 TRACE:: Engine.Main(): Started 11:07
+20261130 03:07:22.126 TRACE:: JobQueue.NextJob(): Selected <repo>\build\quantconnect-src\Launcher\bin\Release\QuantConnect.Algorithm.CSharp.dll
+20261130 03:07:22.159 TRACE:: AlgorithmManager.CreateTokenBucket(): Initializing LeakyBucket: Capacity: 120 RefillAmount: 18 TimeInterval: 1440
+20261130 03:07:22.165 TRACE:: Engine.Run(): Resource limits '0' CPUs. 2147483647 MB RAM.
+20261130 03:07:22.166 TRACE:: TextSubscriptionDataSourceReader.SetCacheSize(): Setting cache size to 71582788 items
+20261130 03:07:22.635 TRACE:: Loader.TryCreateILAlgorithm(): Loading only the algorithm assembly
+20261130 03:07:22.817 TRACE:: Loader.TryCreateILAlgorithm(): Loaded Group27CryptoResearchAlgorithm
+20261130 03:07:22.818 TRACE:: LocalObjectStore.Initialize(): Storage Root: <repo>\build\quantconnect-study\object-store. StorageFileCount 10000. StorageLimit 10240MB. StoragePermissions Read=True Write=True Delete=True
+20261130 03:07:22.829 TRACE:: HistoryProviderManager.Initialize(): history providers [SubscriptionDataReaderHistoryProvider]
+20261130 03:07:22.832 TRACE:: BaseSetupHandler.Setup(LocalPlatform): UID: 0, PID: 0, Version: 2.5.0.0, Source: WebIDE
+20261130 03:07:22.838 TRACE:: SecurityPortfolioManager.SetAccountCurrency(): setting account currency to USDT
+20261130 03:07:22.905 TRACE:: WeightedWorkScheduler(): will use 16 workers and MaxWorkWeight is 400
+20261130 03:07:23.062 TRACE:: BaseSetupHandler.SetupCurrencyConversions():
+Account Type: Cash
+
+Symbol      Quantity    Conversion = Value in USDT
+USDT: ₮       10000.00 @       1.00 = ₮10000
+BTC: ₿           0.00 @       0.00 = ₮0
+ETH: Ξ           0.00 @       0.00 = ₮0
+-------------------------------------------------
+CashBook Total Value:                ₮10000
+
+20261130 03:07:23.064 TRACE:: Total margin information: TotalMarginUsed: 0.00, MarginRemaining: 10000.00
+20261130 03:07:23.064 TRACE:: SetUp Backtesting: User: 0 ProjectId: 0 AlgoId: group27-ma60-e7b397748a6c
+20261130 03:07:23.064 TRACE:: Dates: Start: 03/17/2022 End: 11/01/2026 Cash: ¤10,000.00 MaximumRuntime: 100.00:00:00 MaxOrders: 2147483647
+20261130 03:07:23.068 TRACE:: BacktestingResultHandler(): Sample Period Set: 608.76
+20261130 03:07:23.068 TRACE:: JOB HANDLERS:
+         DataFeed:             QuantConnect.Lean.Engine.DataFeeds.FileSystemDataFeed
+         Setup:                QuantConnect.Lean.Engine.Setup.BacktestingSetupHandler
+         RealTime:             QuantConnect.Lean.Engine.RealTime.BacktestingRealTimeHandler
+         Results:              QuantConnect.Lean.Engine.Results.BacktestingResultHandler
+         Transactions:         QuantConnect.Lean.Engine.TransactionHandlers.BacktestingTransactionHandler
+         Object Store:         QuantConnect.Lean.Engine.Storage.LocalObjectStore
+         History Provider:     QuantConnect.Lean.Engine.HistoricalData.HistoryProviderManager
+         Brokerage:            QuantConnect.Brokerages.Backtesting.BacktestingBrokerage
+         Data Provider:        QuantConnect.Lean.Engine.DataFeeds.DefaultDataProvider
+
+20261130 03:07:23.080 TRACE:: Event Name "Daily Sampling", scheduled to run.
+20261130 03:07:23.080 TRACE:: AlgorithmManager.Run(): Begin DataStream - Start: 2022/3/17 0:00:00 Stop: 2026/11/1 23:59:59 Time: 2022/1/1 0:00:00 Warmup: True
+20261130 03:07:23.108 TRACE:: Debug: 2022-01-01 00:00:00 Launching analysis for group27-ma60-e7b397748a6c with LEAN Engine v2.5.0.0
+20261130 03:07:23.110 TRACE:: AlgorithmManager.Stream(): Subscriptions count before warm up: 2
+20261130 03:07:23.154 TRACE:: AlgorithmManager.Run(): Subscriptions count after warm up: 2
+20261130 03:07:23.171 TRACE:: Debug: 2022-03-17 00:00:00 Changing account currency from USD to USDT...
+20261130 03:07:23.171 TRACE:: Debug: 2022-01-01 00:00:00 Algorithm starting warm up...
+20261130 03:07:23.194 TRACE:: BrokerageTransactionHandler.HandleOrderEvent(): When buying currency pairs, using Cash account types, fees in base currency will be deducted from the filled quantity so virtual positions reflect actual holdings.
+20261130 03:07:23.233 TRACE:: Debug: 2022-03-17 00:00:00 Algorithm finished warming up.
+20261130 03:07:23.233 TRACE:: Debug: 2022-03-17 00:00:00 When buying currency pairs, using Cash account types, fees in base currency will be deducted from the filled quantity so virtual positions reflect actual holdings.
+20261130 03:07:23.424 TRACE:: Synchronizer.GetEnumerator(): Exited thread.
+20261130 03:07:23.425 TRACE:: AlgorithmManager.Run(): Firing On End Of Algorithm...
+20261130 03:07:23.494 TRACE:: Engine.Run(): Exiting Algorithm Manager
+20261130 03:07:23.495 TRACE:: OrderRequestProcessingPool.Dispose(): completed
+20261130 03:07:23.496 TRACE:: StopSafely(): Waiting for 'Isolator Thread' thread to stop...
+20261130 03:07:23.497 TRACE:: FileSystemDataFeed.Exit(): Start. Setting cancellation token...
+20261130 03:07:23.498 TRACE:: FileSystemDataFeed.Exit(): Exit Finished.
+20261130 03:07:23.498 TRACE:: DataMonitor.Exit(): start...
+20261130 03:07:23.498 TRACE:: StopSafely(): Waiting for '' thread to stop...
+20261130 03:07:23.499 TRACE:: DataMonitor.GenerateReport():
+DATA USAGE:: Total data requests 2
+DATA USAGE:: Succeeded data requests 2
+DATA USAGE:: Failed data requests 0
+DATA USAGE:: Failed data requests percentage 0%
+DATA USAGE:: Total universe data requests 0
+DATA USAGE:: Succeeded universe data requests 0
+DATA USAGE:: Failed universe data requests 0
+DATA USAGE:: Failed universe data requests percentage 0%
+20261130 03:07:23.499 TRACE:: DataMonitor.Exit(): end
+20261130 03:07:23.500 TRACE:: BacktestingResultHandler.Exit(): starting...
+20261130 03:07:23.500 TRACE:: BacktestingResultHandler.Exit(): Saving logs...
+20261130 03:07:23.501 TRACE:: StopSafely(): Waiting for 'Result Thread' thread to stop...
+20261130 03:07:23.501 TRACE:: Log: 2026-11-01 00:00:00 GROUP27 period=60; daily=1691; fills=162; rejected=0; NAV=23474.8490188773; object_store=True
+20261130 03:07:23.501 TRACE:: Debug: 2026-11-01 00:00:00 Algorithm Id:(group27-ma60-e7b397748a6c) completed in 0.43 seconds at 8k data points per second. Processing total of 3,531 data points.
+20261130 03:07:23.501 TRACE:: Debug: 2026-11-01 00:00:00 Your log was successfully created and can be retrieved from: <repo>\build\quantconnect-study\group27-ma60-e7b397748a6c\group27-ma60-e7b397748a6c-log.txt
+20261130 03:07:23.501 TRACE:: BacktestingResultHandler.Run(): Ending Thread...
+20261130 03:07:24.078 TRACE:: Extensions.IsDirectoryEmpty(): directory '<repo>\build\quantconnect-study\data\equity/usa/map_files' not found or empty
+20261130 03:07:24.080 ERROR:: LocalDiskMapFileProvider.GetMapFileResolver(usa): The specified directory does not exist: <repo>\build\quantconnect-study\data\equity/usa/map_files
+20261130 03:07:24.104 TRACE:: Extensions.IsDirectoryEmpty(): directory '<repo>\build\quantconnect-study\data\equity/usa/factor_files' not found or empty
+20261130 03:07:24.127 ERROR:: SubscriptionDataSourceReader.InvalidSource(): File not found: <repo>\build\quantconnect-study\data\equity\usa\daily\spy.zip
+20261130 03:07:24.519 TRACE:: 
+STATISTICS:: Total Orders 162
+STATISTICS:: Average Win 7.73%
+STATISTICS:: Average Loss -1.25%
+STATISTICS:: Compounding Annual Return 20.238%
+STATISTICS:: Drawdown 29.100%
+STATISTICS:: Expectancy 0.953
+STATISTICS:: Start Equity 10000
+STATISTICS:: End Equity 23474.85
+STATISTICS:: Net Profit 134.748%
+STATISTICS:: Sharpe Ratio 0.941
+STATISTICS:: Sortino Ratio 1.206
+STATISTICS:: Probabilistic Sharpe Ratio 36.601%
+STATISTICS:: Loss Rate 73%
+STATISTICS:: Win Rate 27%
+STATISTICS:: Profit-Loss Ratio 6.19
+STATISTICS:: Alpha 0.169
+STATISTICS:: Beta 0.325
+STATISTICS:: Annual Standard Deviation 0.26
+STATISTICS:: Annual Variance 0.067
+STATISTICS:: Information Ratio 0.028
+STATISTICS:: Tracking Error 0.411
+STATISTICS:: Treynor Ratio 0.752
+STATISTICS:: Total Fees ₮818.49
+STATISTICS:: Estimated Strategy Capacity ₮18000000.00
+STATISTICS:: Lowest Capacity Asset ETHUSDT 18N
+STATISTICS:: Portfolio Turnover 3.35%
+STATISTICS:: Drawdown Recovery 423
+STATISTICS:: OrderListHash 13752b4f2451f0bd7c6c6627cb4aac11
+20261130 03:07:24.519 TRACE:: BacktestingResultHandler.SendAnalysisResult(): Processed final packet
+20261130 03:07:24.521 TRACE:: Engine.Run(): Disconnecting from brokerage...
+20261130 03:07:24.521 TRACE:: Engine.Run(): Disposing of setup handler...
+20261130 03:07:24.521 TRACE:: Engine.Main(): Analysis Completed and Results Posted.
+Engine.Main(): Analysis Complete.
+20261130 03:07:24.522 TRACE:: Engine.Main(): Packet removed from queue: group27-ma60-e7b397748a6c
+20261130 03:07:24.522 TRACE:: LeanEngineSystemHandlers.Dispose(): start...
+20261130 03:07:24.524 TRACE:: LeanEngineSystemHandlers.Dispose(): Disposed of system handlers.
+20261130 03:07:24.525 TRACE:: LeanEngineAlgorithmHandlers.Dispose(): start...
+20261130 03:07:24.526 TRACE:: LocalObjectStore.Dispose(): start...
+20261130 03:07:24.532 TRACE:: LocalObjectStore.Dispose(): end
+20261130 03:07:24.532 TRACE:: LeanEngineAlgorithmHandlers.Dispose(): Disposed of algorithm handlers.
+20261130 03:07:24.532 TRACE:: StopSafely(): Waiting for 'CpuPerformance' thread to stop...
+20261130 03:07:24.534 TRACE:: Program.Main(): Exiting Lean...

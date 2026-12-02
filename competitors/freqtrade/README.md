@@ -80,6 +80,6 @@ python competitors/freqtrade/collect_evidence.py
 - **优先做好本地修正与独立验证**：信号、成交、费用、资金和精度的证据要能跟着一个真实Argo运行走。
 - **分析侧做具体问题**：利润集中在哪几笔、哪一年；仓位不同解释了多少差异；费用影响多大。每个数字写明口径，不用模糊的“可信收益”。
 - **让交付核验接上同一次实验**：输入版本、实际构建、结果与凭据能对应。链上匹配与计算正确仍分开显示。
-- **QuantConnect仍未实测**：本轮不把文档查阅写成实操，也不对其功能打叉。
+- **其他工具另列范围**：后续已补[QuantConnect/LEAN本地实测](../quantconnect/README.md)，但没有体验云端IDE，不把两者混为一谈。
 
 官方参考：[回测与导出](https://www.freqtrade.io/en/stable/backtesting/)、[信号分析](https://www.freqtrade.io/en/stable/advanced-backtesting/)、[前视检查](https://www.freqtrade.io/en/stable/lookahead-analysis/)、[预热检查](https://www.freqtrade.io/en/stable/recursive-analysis/)、[Binance公开市场数据域名](https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md)。以上功能结论以本次版本实测为范围，文档网页会继续更新。

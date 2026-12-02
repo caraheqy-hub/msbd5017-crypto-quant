@@ -14,7 +14,7 @@ MA60、EMA20、Williams14 是三个演示案例，用来检验同一研究流程
 
 | 想了解什么 | 阅读入口 |
 |---|---|
-| 竞品实际跑起来怎样、哪些能力已很成熟 | [Freqtrade与vectorbt实测（11月30日）](competitors/README.md) |
+| 竞品实际跑起来怎样、哪些能力已很成熟 | [Freqtrade、vectorbt与QuantConnect/LEAN实测](competitors/README.md) |
 | 终期做什么、修改后引擎在哪、怎么交接 | [终期收口与源码交接（11月30日）](docs/终期收口与源码交接_20261130.md) |
 | Argo 已有、需要修改、我们新增了什么（统一功能入口） | [项目功能清单](docs/项目功能清单.md) |
 | 策略库、实验管理、AI 功能是否重复开发 | [专项源码核查](docs/策略库与实验管理_Argo重复功能核查.md) |
