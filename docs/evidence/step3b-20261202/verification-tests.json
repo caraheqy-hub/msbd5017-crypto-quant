@@ -1,0 +1,81 @@
+{
+  "results": [
+    {
+      "name": "Actual original manifest raw SHA-256",
+      "evidence_kind": "actual files + Web Crypto",
+      "status": "pass"
+    },
+    {
+      "name": "Whitespace change detected",
+      "evidence_kind": "actual altered copy",
+      "status": "pass"
+    },
+    {
+      "name": "Rehashed file plus edited manifest cannot match original commitment",
+      "evidence_kind": "actual altered manifest",
+      "status": "pass"
+    },
+    {
+      "name": "Every actual declared delivery file matches, including executable bytes (not executed)",
+      "evidence_kind": "actual full local delivery + Web Crypto",
+      "status": "pass"
+    },
+    {
+      "name": "Changed sample among complete input set rejected",
+      "evidence_kind": "in-memory altered copy",
+      "status": "pass"
+    },
+    {
+      "name": "Partial selection is MISSING_FILES, not complete MATCH",
+      "evidence_kind": "actual one-file subset",
+      "status": "pass"
+    },
+    {
+      "name": "Oversize and stale asynchronous input rejected",
+      "evidence_kind": "boundary",
+      "status": "pass"
+    },
+    {
+      "name": "Unsafe paths rejected",
+      "evidence_kind": "boundary",
+      "status": "pass"
+    },
+    {
+      "name": "Chain rules: pass",
+      "evidence_kind": "mock RPC (not a live chain result)",
+      "status": "pass"
+    },
+    {
+      "name": "Chain rules: network",
+      "evidence_kind": "mock RPC (not a live chain result)",
+      "status": "pass"
+    },
+    {
+      "name": "Chain rules: absent",
+      "evidence_kind": "mock RPC (not a live chain result)",
+      "status": "pass"
+    },
+    {
+      "name": "Chain rules: hash",
+      "evidence_kind": "mock RPC (not a live chain result)",
+      "status": "pass"
+    },
+    {
+      "name": "Chain rules: publisher",
+      "evidence_kind": "mock RPC (not a live chain result)",
+      "status": "pass"
+    },
+    {
+      "name": "Chain rules: event",
+      "evidence_kind": "mock RPC (not a live chain result)",
+      "status": "pass"
+    },
+    {
+      "name": "Public build contains aggregates, no trade arrays/raw data/source/ZIP",
+      "evidence_kind": "publication boundary",
+      "status": "pass"
+    }
+  ],
+  "matched_declared_files": 48,
+  "total": 15
+}

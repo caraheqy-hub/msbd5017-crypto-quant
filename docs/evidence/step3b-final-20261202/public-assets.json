@@ -1,0 +1,111 @@
+{
+  "file_count": 20,
+  "private_trade_arrays": false,
+  "secret_or_absolute_path_pattern_findings": 0,
+  "guide_contains_developer_commands": false,
+  "zip_sha256": "73ad22a1ec312ad59f094c8a50c83eaaf9af74f8b4b50ee614eb46963c7d2cbf",
+  "zip_bytes": 351190,
+  "zip_matches_public": true,
+  "assets": [
+    {
+      "path": "app.js",
+      "sha256": "d6c05e999c6d99c30324c7746e43cf6921c0eb89e020d99c0624cddab022faf0",
+      "bytes": 38021
+    },
+    {
+      "path": "comparison.html",
+      "sha256": "a82feed9a7584fa5cbb8eefe5e744de0ed450da4fab142dc0a1e82660312913e",
+      "bytes": 1974
+    },
+    {
+      "path": "data/registry-abi.json",
+      "sha256": "f94f52ebf7ad3dd3e6decf92e69c60f09e6a57d3f00a068e3a0fd5e708ae5803",
+      "bytes": 1272
+    },
+    {
+      "path": "data/site.json",
+      "sha256": "360b9182dc245a8029acb64b43062a26e67e9c5955e31a32a73da27bad7c4064",
+      "bytes": 661519
+    },
+    {
+      "path": "delivery.html",
+      "sha256": "4336dabaa7e5ff0c5d2687ba34780974fc9ff908efd37622832e03aeb76dd6fa",
+      "bytes": 1972
+    },
+    {
+      "path": "downloads/delivery-manifest.json",
+      "sha256": "90e02852e76e08129f84c5de8acb77f851001fe8bf9be20c81add3fbe1f49d54",
+      "bytes": 6668
+    },
+    {
+      "path": "downloads/delivery-manifest.TAMPERED.json",
+      "sha256": "99133c2d68ceade59cc0557799feff94899e38f16820e22d1718a05fea3b0a0a",
+      "bytes": 6669
+    },
+    {
+      "path": "downloads/delivery.proof.json",
+      "sha256": "7eae169b0caf6cefd641f8fd5413e2d7ba86a1beb293fe9ba45bb31036b25d08",
+      "bytes": 710
+    },
+    {
+      "path": "downloads/historical-comparison.json",
+      "sha256": "fe4eb10c08e2b683556ab652aa4369571c93b405b69cb84efa18f6765528baac",
+      "bytes": 299
+    },
+    {
+      "path": "downloads/historical-comparison.TAMPERED.json",
+      "sha256": "8fcb3cc8dc0171a9cf811ce1765ea771fb797f17f456e22024543d0b25418fb7",
+      "bytes": 300
+    },
+    {
+      "path": "downloads/public-audit-summary.json",
+      "sha256": "83b8b76658e25c953ef81f800a22606f94a62514837294818929c18c67b68013",
+      "bytes": 1180
+    },
+    {
+      "path": "downloads/public-run-summary.json",
+      "sha256": "08b7dc7ac04de65a666064d98ea9d66a52405c936b1be57e365ab80caeef4056",
+      "bytes": 3039
+    },
+    {
+      "path": "help.html",
+      "sha256": "f10dac920bbae9ffcf3a6271e2e75e4112120345d643434934785a904cf62624",
+      "bytes": 1968
+    },
+    {
+      "path": "index.html",
+      "sha256": "c96391c45abfa0d203096f01a55d7360b6d3a99b7ffde3c883745938c1c1c05b",
+      "bytes": 1969
+    },
+    {
+      "path": "research.html",
+      "sha256": "aca7bb15cfb8fc7ea45d86e436c3aa5fc4fc0615795e2e3d93c15c7d7c6ce780",
+      "bytes": 1972
+    },
+    {
+      "path": "styles.css",
+      "sha256": "3e13aa271bffb6c6e64f54bae6508dd96f9e8b7f99638f5cd089e6e5c79ea115",
+      "bytes": 9979
+    },
+    {
+      "path": "vendor/ethers-LICENSE.md",
+      "sha256": "44eea86637405118248327fbe9d9fa95d04c7a57221c7e8c155f736db9f1b612",
+      "bytes": 1075
+    },
+    {
+      "path": "vendor/ethers.min.js",
+      "sha256": "b016b0c3898c78fd8156466eb1ff1f42c9df951c2f0d64c9bdf799fe745b0a6c",
+      "bytes": 522050
+    },
+    {
+      "path": "verification.html",
+      "sha256": "fb7a5a39375ad57d8e59e9e44a5776935f3e31d8aa228822f04cb99569404f29",
+      "bytes": 1976
+    },
+    {
+      "path": "verify.js",
+      "sha256": "02d9b9f111f3bd7dd182da787dd3eec0776545c0a19a6a7a576e4aa4ffb6690a",
+      "bytes": 8472
+    }
+  ]
+}

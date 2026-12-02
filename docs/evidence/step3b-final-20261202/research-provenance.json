@@ -1,0 +1,76 @@
+{
+  "record_id": 12,
+  "manifest_sha256": "90e02852e76e08129f84c5de8acb77f851001fe8bf9be20c81add3fbe1f49d54",
+  "protected_sources": [
+    {
+      "path": "final_project/cases/ema20/audit_package.json",
+      "sha256": "800c8da47788fdcdf7d9da0f25ab0a2765b3a1aa7e9201aada99ed263f29813b"
+    },
+    {
+      "path": "final_project/cases/ema20/regime_daily.csv",
+      "sha256": "922a20db490eab60981f21985271aed3cc0388088ff00db946ab8269c517a3f4"
+    },
+    {
+      "path": "final_project/cases/ema20/regime_summary.json",
+      "sha256": "bad0340bcfa1eab2d5331c1e4e43a7574c6a0fdb583c38edfe5586766605e777"
+    },
+    {
+      "path": "final_project/cases/ma60/audit_package.json",
+      "sha256": "3d89d380b3194189e5192de470afd00dde20197ab828b1f20eb32437d09ecf8f"
+    },
+    {
+      "path": "final_project/cases/ma60/regime_daily.csv",
+      "sha256": "438798b78c5790b3bea3819a0aa4cd4f230c99570086cffbc53c7a4b17abc053"
+    },
+    {
+      "path": "final_project/cases/ma60/regime_summary.json",
+      "sha256": "7c769d359a5a9eb61f767091c815c9b5226bdb34a3b109fbdb7c697afde4b471"
+    },
+    {
+      "path": "final_project/cases/williams14/audit_package.json",
+      "sha256": "8f80b56b5af5d7122d98c8faf2e943cae2ef87acb875c35632e3e7c3ee38c713"
+    },
+    {
+      "path": "final_project/cases/williams14/regime_daily.csv",
+      "sha256": "fb23ff30c24d1e602d938cc7a2f4a30f3c69ab5ddcb7f10091cdeddf7048ad32"
+    },
+    {
+      "path": "final_project/cases/williams14/regime_summary.json",
+      "sha256": "7ccd7cbe2eb4e8bf9083ba74061f27b071b6159bc59079aaa0867bac6784455c"
+    },
+    {
+      "path": "reports/diagnostics.json",
+      "sha256": "b74bfee7fa0b76a09a5a46d6b2e4fdd6a4a3ccf0366330ec0cec3dd3e1f24abd"
+    },
+    {
+      "path": "run-manifest.json",
+      "sha256": "030844cd12f1660db9f001bdf08e0e73e81b8bf26e55a3209e704f568d4ec4ba"
+    }
+  ],
+  "derived_unregistered": [
+    "data/site.json",
+    "downloads/public-run-summary.json",
+    "downloads/public-audit-summary.json",
+    "HTML/CSS/JS and rendered charts",
+    "website deployment ZIP"
+  ],
+  "note": "SHA-256 links source bytes to the manifest; rendering is a later transformation. The external proof and saved historical audit are not committed by this delivery manifest.",
+  "competitor_sources": [
+    {
+      "path": "competitors/freqtrade/README.md",
+      "sha256": "60a9da10eadf9c9f5e0b5ec1daaf7ed46c5abb89d8f47ae283878cee468955b9"
+    },
+    {
+      "path": "competitors/freqtrade/evidence/summary.json",
+      "sha256": "595680341fe44f455ed64df238f7dd54952d5a0459e26d1030090c405fba893e"
+    },
+    {
+      "path": "competitors/vectorbt/README.md",
+      "sha256": "70bf98135083c61ee6ea631cf52e4414451b1116883202dcbe90f331e8cb462d"
+    },
+    {
+      "path": "competitors/vectorbt/evidence/summary.json",
+      "sha256": "3a7cf78a29fc05e54d5dc6b65c59a5df3cf896231d6615563c3145bb5603a531"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "page": "index",
+      "result": "public build rendered"
+    },
+    {
+      "page": "research",
+      "result": "public build rendered"
+    },
+    {
+      "page": "delivery",
+      "result": "public build rendered"
+    },
+    {
+      "page": "verification",
+      "result": "public build rendered"
+    },
+    {
+      "page": "comparison",
+      "result": "public build rendered"
+    },
+    {
+      "page": "help",
+      "result": "public build rendered"
+    },
+    {
+      "test": "All navigation links including Help clicked",
+      "result": "pass"
+    },
+    {
+      "test": "Public beginner guide and Quick Start present",
+      "result": "pass"
+    },
+    {
+      "test": "Public original manifest works without private data",
+      "result": "MATCH"
+    },
+    {
+      "page": "index",
+      "mobile": "pass"
+    },
+    {
+      "page": "research",
+      "mobile": "pass"
+    },
+    {
+      "page": "delivery",
+      "mobile": "pass"
+    },
+    {
+      "page": "verification",
+      "mobile": "pass"
+    },
+    {
+      "page": "comparison",
+      "mobile": "pass"
+    },
+    {
+      "page": "help",
+      "mobile": "pass"
+    }
+  ],
+  "trade_details_withheld": true,
+  "uncaught_errors": 0,
+  "transactions_sent": 0
+}

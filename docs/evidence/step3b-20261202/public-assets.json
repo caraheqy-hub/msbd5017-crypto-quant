@@ -1,0 +1,108 @@
+{
+  "public_file_count": 19,
+  "literal_secret_or_absolute_path_findings": [],
+  "trade_details_public": false,
+  "aggregate_research_authorized": true,
+  "full_research_zip_public": false,
+  "website_zip_sha256": "356b1c7ec5ba0acf5f8a2374d2e7808795632cb034241454edb82ebb69d53fea",
+  "website_zip_matches_public_files": true,
+  "ethers_version": "6.17.0",
+  "assets": [
+    {
+      "path": "app.js",
+      "bytes": 30660,
+      "sha256": "e138f3ff96baa5a2cc16676c834d84fa0de7fcb45b612f739c1fba25e259dfef"
+    },
+    {
+      "path": "comparison.html",
+      "bytes": 1917,
+      "sha256": "161a1b0f3a8a461235c009af10efc31955411af929246d2833d1c3b3ac2aff55"
+    },
+    {
+      "path": "data/registry-abi.json",
+      "bytes": 1272,
+      "sha256": "f94f52ebf7ad3dd3e6decf92e69c60f09e6a57d3f00a068e3a0fd5e708ae5803"
+    },
+    {
+      "path": "data/site.json",
+      "bytes": 661519,
+      "sha256": "74b95f9dc8bebde5ca0fb4816f7d6990fec64f67eb2224121d3a24a57e079040"
+    },
+    {
+      "path": "delivery.html",
+      "bytes": 1915,
+      "sha256": "f9309c93f78cd9326be114e8c1b6af422df4f621f074099cfb70605d579f3426"
+    },
+    {
+      "path": "downloads/delivery-manifest.json",
+      "bytes": 6668,
+      "sha256": "90e02852e76e08129f84c5de8acb77f851001fe8bf9be20c81add3fbe1f49d54"
+    },
+    {
+      "path": "downloads/delivery-manifest.TAMPERED.json",
+      "bytes": 6669,
+      "sha256": "99133c2d68ceade59cc0557799feff94899e38f16820e22d1718a05fea3b0a0a"
+    },
+    {
+      "path": "downloads/delivery.proof.json",
+      "bytes": 710,
+      "sha256": "7eae169b0caf6cefd641f8fd5413e2d7ba86a1beb293fe9ba45bb31036b25d08"
+    },
+    {
+      "path": "downloads/historical-comparison.json",
+      "bytes": 299,
+      "sha256": "fe4eb10c08e2b683556ab652aa4369571c93b405b69cb84efa18f6765528baac"
+    },
+    {
+      "path": "downloads/historical-comparison.TAMPERED.json",
+      "bytes": 300,
+      "sha256": "8fcb3cc8dc0171a9cf811ce1765ea771fb797f17f456e22024543d0b25418fb7"
+    },
+    {
+      "path": "downloads/public-audit-summary.json",
+      "bytes": 1180,
+      "sha256": "83b8b76658e25c953ef81f800a22606f94a62514837294818929c18c67b68013"
+    },
+    {
+      "path": "downloads/public-run-summary.json",
+      "bytes": 3039,
+      "sha256": "08b7dc7ac04de65a666064d98ea9d66a52405c936b1be57e365ab80caeef4056"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1912,
+      "sha256": "abf11c76482d59442edd7c1c7e6c6b17b4548e5b07937fa98a0be02d8b3789df"
+    },
+    {
+      "path": "research.html",
+      "bytes": 1915,
+      "sha256": "5a6a641975739450a3cb50564078d1b8ffe61535321a832fe6997957ad2515fc"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 9781,
+      "sha256": "c108c73692839ef8be60aaec0b46fd4b83d3fd46b8802565e10960201d8905b9"
+    },
+    {
+      "path": "vendor/ethers-LICENSE.md",
+      "bytes": 1075,
+      "sha256": "44eea86637405118248327fbe9d9fa95d04c7a57221c7e8c155f736db9f1b612"
+    },
+    {
+      "path": "vendor/ethers.min.js",
+      "bytes": 522050,
+      "sha256": "b016b0c3898c78fd8156466eb1ff1f42c9df951c2f0d64c9bdf799fe745b0a6c"
+    },
+    {
+      "path": "verification.html",
+      "bytes": 1919,
+      "sha256": "ddaab05db4bc2975ecaff4bb3a96f1a7a38f0235e78e2b7e05ef94344b0af2fb"
+    },
+    {
+      "path": "verify.js",
+      "bytes": 8472,
+      "sha256": "02d9b9f111f3bd7dd182da787dd3eec0776545c0a19a6a7a576e4aa4ffb6690a"
+    }
+  ],
+  "limitation": "Pattern scanning supplements the explicit publication allowlist; it is not a proof that all conceivable secrets are absent."
+}

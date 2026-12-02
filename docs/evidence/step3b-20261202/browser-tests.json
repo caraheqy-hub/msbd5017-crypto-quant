@@ -1,0 +1,84 @@
+{
+  "browser": "Chrome headless/CDP",
+  "checks": [
+    {
+      "page": "index",
+      "desktop": "pass"
+    },
+    {
+      "page": "research",
+      "desktop": "pass"
+    },
+    {
+      "page": "delivery",
+      "desktop": "pass"
+    },
+    {
+      "page": "verification",
+      "desktop": "pass"
+    },
+    {
+      "page": "comparison",
+      "desktop": "pass"
+    },
+    {
+      "test": "Research case switching uses real values",
+      "result": "pass"
+    },
+    {
+      "test": "Browser Web Crypto actual manifest",
+      "result": "MATCH"
+    },
+    {
+      "test": "Public declared original sample",
+      "result": "1 MATCH; remaining MISSING_FILES"
+    },
+    {
+      "test": "Browser altered sample",
+      "result": "MISMATCH"
+    },
+    {
+      "test": "Altered manifest cannot pass original chain commitment",
+      "result": "MISMATCH; chain blocked"
+    },
+    {
+      "test": "Out-of-order manifest sample fetch does not revive an old MATCH",
+      "result": "pass"
+    },
+    {
+      "test": "Actual entire local delivery chosen through directory input",
+      "result": "48 MATCH"
+    },
+    {
+      "test": "Actual browser CORS/HTTPS/read-only RPC",
+      "result": "MATCH"
+    },
+    {
+      "test": "Explicit browser mock transport failure",
+      "result": "NETWORK_UNAVAILABLE"
+    },
+    {
+      "page": "index",
+      "mobile": "pass"
+    },
+    {
+      "page": "research",
+      "mobile": "pass"
+    },
+    {
+      "page": "delivery",
+      "mobile": "pass"
+    },
+    {
+      "page": "verification",
+      "mobile": "pass"
+    },
+    {
+      "page": "comparison",
+      "mobile": "pass"
+    }
+  ],
+  "uncaught_errors": 0,
+  "user_files_uploaded": false,
+  "transactions_sent": 0
+}

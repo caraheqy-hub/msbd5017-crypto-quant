@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "page": "index",
+      "result": "public build rendered"
+    },
+    {
+      "page": "research",
+      "result": "public build rendered"
+    },
+    {
+      "page": "delivery",
+      "result": "public build rendered"
+    },
+    {
+      "page": "verification",
+      "result": "public build rendered"
+    },
+    {
+      "page": "comparison",
+      "result": "public build rendered"
+    },
+    {
+      "test": "Public original manifest works without private data",
+      "result": "MATCH"
+    }
+  ],
+  "trade_details_withheld": true,
+  "uncaught_errors": 0,
+  "transactions_sent": 0
+}

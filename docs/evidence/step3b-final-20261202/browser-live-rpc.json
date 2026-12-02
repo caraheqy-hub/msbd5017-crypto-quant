@@ -1,0 +1,349 @@
+{
+  "evidence_kind": "Actual Chrome fetch from localhost origin; no wallet or transaction",
+  "origin": "http://127.0.0.1:8780",
+  "result": {
+    "status": "MATCH",
+    "checked_at": "2026-12-02T09:22:21.195Z",
+    "checks": [
+      {
+        "name": "Proof target",
+        "status": "MATCH"
+      },
+      {
+        "name": "Proof commitment",
+        "status": "MATCH"
+      },
+      {
+        "name": "Proof contract",
+        "status": "MATCH"
+      },
+      {
+        "name": "Proof publisher",
+        "status": "MATCH"
+      },
+      {
+        "name": "Proof chain ID",
+        "status": "MATCH"
+      },
+      {
+        "name": "Proof genesis",
+        "status": "MATCH"
+      },
+      {
+        "name": "Live chain ID",
+        "status": "MATCH"
+      },
+      {
+        "name": "Live genesis block",
+        "status": "MATCH"
+      },
+      {
+        "name": "Registry bytecode presence",
+        "status": "MATCH"
+      },
+      {
+        "name": "Record existence",
+        "status": "MATCH"
+      },
+      {
+        "name": "Registry file hash",
+        "status": "MATCH"
+      },
+      {
+        "name": "Stored publisher",
+        "status": "MATCH"
+      },
+      {
+        "name": "Stored record hash",
+        "status": "MATCH"
+      },
+      {
+        "name": "Receipt success",
+        "status": "MATCH"
+      },
+      {
+        "name": "Receipt transaction",
+        "status": "MATCH"
+      },
+      {
+        "name": "Receipt block number",
+        "status": "MATCH"
+      },
+      {
+        "name": "Receipt block hash",
+        "status": "MATCH"
+      },
+      {
+        "name": "Canonical block hash",
+        "status": "MATCH"
+      },
+      {
+        "name": "Transaction sender",
+        "status": "MATCH"
+      },
+      {
+        "name": "Transaction destination",
+        "status": "MATCH"
+      },
+      {
+        "name": "Transaction hash",
+        "status": "MATCH"
+      },
+      {
+        "name": "Transaction function",
+        "status": "MATCH"
+      },
+      {
+        "name": "Transaction argument",
+        "status": "MATCH"
+      },
+      {
+        "name": "Record/event timestamp",
+        "status": "MATCH"
+      },
+      {
+        "name": "Anchoring event",
+        "status": "MATCH"
+      }
+    ],
+    "detail": "Read-only RPC checks completed. Account match is not real-world identity certification. No transaction was sent."
+  },
+  "responses": [
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "content-type",
+        "access-control-allow-methods": "GET,POST",
+        "access-control-allow-origin": "*"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "content-type",
+        "access-control-allow-methods": "GET,POST",
+        "access-control-allow-origin": "*"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "content-type",
+        "access-control-allow-methods": "GET,POST",
+        "access-control-allow-origin": "*"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "content-type",
+        "access-control-allow-methods": "GET,POST",
+        "access-control-allow-origin": "*"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "content-type",
+        "access-control-allow-methods": "GET,POST",
+        "access-control-allow-origin": "*"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "content-type",
+        "access-control-allow-methods": "GET,POST",
+        "access-control-allow-origin": "*"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "content-type",
+        "access-control-allow-methods": "GET,POST",
+        "access-control-allow-origin": "*"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "content-type",
+        "access-control-allow-methods": "GET,POST",
+        "access-control-allow-origin": "*"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "content-type",
+        "access-control-allow-methods": "GET,POST",
+        "access-control-allow-origin": "*"
+      }
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "POST",
+      "postData": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]}"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "POST",
+      "postData": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getBlockByNumber\",\"params\":[\"0x0\",false]}"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "POST",
+      "postData": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x35887245652F53eA72c8D6a9FD595c9bE78Cb284\",\"latest\"]}"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "POST",
+      "postData": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_call\",\"params\":[{\"to\":\"0x35887245652F53eA72c8D6a9FD595c9bE78Cb284\",\"data\":\"0x900407bc\"},\"latest\"]}"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "POST",
+      "postData": "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_call\",\"params\":[{\"to\":\"0x35887245652F53eA72c8D6a9FD595c9bE78Cb284\",\"data\":\"0x6b2fafa9000000000000000000000000000000000000000000000000000000000000000c\"},\"latest\"]}"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "POST",
+      "postData": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"eth_call\",\"params\":[{\"to\":\"0x35887245652F53eA72c8D6a9FD595c9bE78Cb284\",\"data\":\"0x34461067000000000000000000000000000000000000000000000000000000000000000c\"},\"latest\"]}"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "POST",
+      "postData": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"eth_getTransactionReceipt\",\"params\":[\"0xeaca7c7edb05a01da1553a9c64a08a6a3191d283408c4da348097b9fd814ad25\"]}"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "POST",
+      "postData": "{\"jsonrpc\":\"2.0\",\"id\":8,\"method\":\"eth_getBlockByNumber\",\"params\":[\"0x32\",false]}"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "POST",
+      "postData": "{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"eth_getTransactionByHash\",\"params\":[\"0xeaca7c7edb05a01da1553a9c64a08a6a3191d283408c4da348097b9fd814ad25\"]}"
+    },
+    {
+      "url": "https://testnet.chainlab.fun/",
+      "method": "OPTIONS"
+    }
+  ]
+}

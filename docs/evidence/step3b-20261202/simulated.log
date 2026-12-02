@@ -1,0 +1,43 @@
+
+Running Solidity tests
+
+  contracts/BacktestRegistry.t.sol:BacktestRegistryTest
+    ✔ test_RejectMissingRecord()
+    ✔ test_RejectEmptyHash()
+    ✔ test_RecordsAreAppendOnly()
+    ✔ test_EmptyRegistry()
+    ✔ testFuzz_StoreHashAndMetadata(bytes32,address) (runs: 256)
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+Running Mocha tests
+
+
+  Audit integration (simulated chain)
+Submitted transaction: 0xfd119e53997b45623645fef1f81cc1da6972f34195d2ea57e92056a54bc74ffc
+    √ anchors a real package, rejects tampering and invalid proofs, preserves the original (50ms)
+    √ accepts resolved localhost URLs and rejects remote URLs before RPC or signing
+
+  Explicit chainlab tools (no testnet transactions)
+    √ pins endpoint, chain, genesis and contract presence
+    √ rejects changed packages and keeps testnet proof paths separate
+Submitted transaction: 0xfd119e53997b45623645fef1f81cc1da6972f34195d2ea57e92056a54bc74ffc
+    √ exercises submission journal and common proof validation on a simulated chain
+
+  Counter
+    √ Should emit the Increment event when calling the inc() function
+    √ The sum of the Increment events should match the current value
+
+  Delivery manifest registration (in-memory EVM only)
+Submitted transaction: 0xeed2d08d3e9ba1a706245d2c0e4648a03c031c9257aae5a03a63c73e48758610
+    √ anchors ONE manifest and verifies coverage, publisher, receipts and immutable versions (41ms)
+    √ rejects unapproved IDs and path traversal before any network use
+
+
+  9 passing (142ms)
+
+
+17 passing (8 solidity, 9 mocha)
