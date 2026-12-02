@@ -1,0 +1,149 @@
+{
+  "creation": {
+    "status": "created",
+    "delivery_id": "delivery-ca217cb55ea34f6a9f5b88fa3727d76a",
+    "run_id": "run-b5d7a2edb5c84aaa904ac65401779048",
+    "analysis_id": "analysis-fe8acc99426044979d56d9528aa84bd8",
+    "directory": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\run-deliveries\\delivery-ca217cb55ea34f6a9f5b88fa3727d76a",
+    "zip": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\run-deliveries\\delivery-ca217cb55ea34f6a9f5b88fa3727d76a.zip",
+    "zip_sha256": "8de5111607b92ac55273e8a523940e39db6030f753dd1a10ef81639cbc6bb91b",
+    "manifest_sha256": "7b897c8ab146067d4ae1b672c4234f17ff8078644b537c19aa10bb2a109d8c8e",
+    "computation_status": "limited",
+    "diagnostic": "blocked",
+    "replay": "blocked",
+    "provenance": {
+      "build_identity": "unknown",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+      "runtime_input_identity": "unverified",
+      "source_identity": "unknown"
+    },
+    "full_audit_status": "not_claimed",
+    "note": "Keep this manifest digest independently; ZIP verification alone does not authenticate the sender",
+    "files": 12,
+    "zip_bytes": 42067,
+    "isolated_verification": "pass",
+    "other_run_materials": false
+  },
+  "verification": {
+    "delivery_id": "delivery-ca217cb55ea34f6a9f5b88fa3727d76a",
+    "run_id": "run-b5d7a2edb5c84aaa904ac65401779048",
+    "analysis_id": "analysis-fe8acc99426044979d56d9528aa84bd8",
+    "status": "pass",
+    "manifest_sha256": "7b897c8ab146067d4ae1b672c4234f17ff8078644b537c19aa10bb2a109d8c8e",
+    "commitment": "matched_expected_digest",
+    "files": [
+      {
+        "path": "analysis-record.json",
+        "status": "match"
+      },
+      {
+        "path": "audit-material.json",
+        "status": "match"
+      },
+      {
+        "path": "configs/execution.json",
+        "status": "match"
+      },
+      {
+        "path": "configs/strategy.json",
+        "status": "match"
+      },
+      {
+        "path": "materials/results/logs.parquet",
+        "status": "match"
+      },
+      {
+        "path": "materials/results/marks.parquet",
+        "status": "match"
+      },
+      {
+        "path": "materials/results/state.db/orders.parquet",
+        "status": "match"
+      },
+      {
+        "path": "materials/results/state.db/trades.parquet",
+        "status": "match"
+      },
+      {
+        "path": "materials/results/stats.yaml",
+        "status": "match"
+      },
+      {
+        "path": "reports/diagnostic.json",
+        "status": "match"
+      },
+      {
+        "path": "reports/replay.json",
+        "status": "match"
+      },
+      {
+        "path": "run-record.json",
+        "status": "match"
+      },
+      {
+        "path": "delivery-manifest.json",
+        "status": "match"
+      }
+    ],
+    "scope": "File integrity and internal bindings only; no replay, origin authentication or chain query"
+  },
+  "manifest": {
+    "analysis_id": "analysis-fe8acc99426044979d56d9528aa84bd8",
+    "computation_status": "limited",
+    "created_at": "2026-12-02T12:42:50.672516+00:00",
+    "delivery_id": "delivery-ca217cb55ea34f6a9f5b88fa3727d76a",
+    "files": [
+      {
+        "path": "analysis-record.json",
+        "sha256": "9126fbbfeb7ab00ca3f329210efc4083c76297c80ec5e577b2d095e8f2f01fa0"
+      },
+      {
+        "path": "audit-material.json",
+        "sha256": "d7198926afc1843f4c8b82e7329a77e79e35be95612a91c5831e324c0ed95c3b"
+      },
+      {
+        "path": "configs/execution.json",
+        "sha256": "6c1255f2d8779b19644035b69d834a5b45ba7ad920f89f6f35fee3645853fa35"
+      },
+      {
+        "path": "configs/strategy.json",
+        "sha256": "6249f85382bbb06c644bd64d179e8ac8480b0be8a2b8cd3964b85a28131781a0"
+      },
+      {
+        "path": "materials/results/logs.parquet",
+        "sha256": "727d1f22f2c2126787de7ff990836b8cdc6b8fdb2f9c24399069a0ebde0ca8f7"
+      },
+      {
+        "path": "materials/results/marks.parquet",
+        "sha256": "3be4eb305ff687dbebd0b55e2e38179ddcb6236e26a3e5794f275cee76db4724"
+      },
+      {
+        "path": "materials/results/state.db/orders.parquet",
+        "sha256": "0d754374e4eecc15d75ba4a39759b7f30ee48ca8160997d9698823eacc491cae"
+      },
+      {
+        "path": "materials/results/state.db/trades.parquet",
+        "sha256": "94f87ef933619bbe0ffa0727dd1f9e535fa69a06d49151b56f08c17f63f598f5"
+      },
+      {
+        "path": "materials/results/stats.yaml",
+        "sha256": "8f9d824738803e080d49167a07e7fceb53830fcb72c1fd4f1e8f97dcb7a70496"
+      },
+      {
+        "path": "reports/diagnostic.json",
+        "sha256": "2abc9fca3260f5729f4ae56a2555d2cf7c4593f8374b24c67214967cd6f5128d"
+      },
+      {
+        "path": "reports/replay.json",
+        "sha256": "2abc9fca3260f5729f4ae56a2555d2cf7c4593f8374b24c67214967cd6f5128d"
+      },
+      {
+        "path": "run-record.json",
+        "sha256": "01e041e94b5825e2527c55e00892d35c34be3df5a3f6a668cdaa7c430dbecb44"
+      }
+    ],
+    "full_audit_status": "not_claimed",
+    "run_id": "run-b5d7a2edb5c84aaa904ac65401779048",
+    "schema_version": "group27.run-delivery.v1"
+  }
+}

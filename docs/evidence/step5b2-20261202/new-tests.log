@@ -1,0 +1,12 @@
+test_duplicate_and_traversal_and_unexpected_script_rejected (test_run_delivery.RunDeliveryTests.test_duplicate_and_traversal_and_unexpected_script_rejected) ... ok
+test_file_modified_missing_and_manifest_tamper (test_run_delivery.RunDeliveryTests.test_file_modified_missing_and_manifest_tamper) ... ok
+test_input_change_during_freeze_rejected (test_run_delivery.RunDeliveryTests.test_input_change_during_freeze_rejected) ... ok
+test_limited_blocked_and_unsupported_deliveries (test_run_delivery.RunDeliveryTests.test_limited_blocked_and_unsupported_deliveries) ... ok
+test_repeated_delivery_is_unique_and_never_overwrites (test_run_delivery.RunDeliveryTests.test_repeated_delivery_is_unique_and_never_overwrites) ... ok
+test_wrong_pair_and_stale_analysis_rejected (test_run_delivery.RunDeliveryTests.test_wrong_pair_and_stale_analysis_rejected) ... ok
+test_zip_portable_without_original_directories (test_run_delivery.RunDeliveryTests.test_zip_portable_without_original_directories) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 16.180s
+
+OK

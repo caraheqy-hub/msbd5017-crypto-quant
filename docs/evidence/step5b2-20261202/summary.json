@@ -1,0 +1,102 @@
+[
+  {
+    "status": "created",
+    "delivery_id": "delivery-24c5018f48d9493091ebaf39f268a188",
+    "run_id": "run-963eb6dd82a14b26851a3adad6d06bed",
+    "analysis_id": "analysis-db6f07e9b97344079495cd4ccd611811",
+    "directory": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\run-deliveries\\delivery-24c5018f48d9493091ebaf39f268a188",
+    "zip": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\run-deliveries\\delivery-24c5018f48d9493091ebaf39f268a188.zip",
+    "zip_sha256": "f349e1a4038b6fef91d8b08900b8d9fa047e25c3f5c765f22a491507250ceee8",
+    "manifest_sha256": "861da9581a4a6f012b6e2b23d5e69de418e0502a9a6289b8498635579377db40",
+    "computation_status": "verified_within_supported_model",
+    "diagnostic": "pass",
+    "replay": "pass",
+    "provenance": {
+      "build_identity": "unknown",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+      "runtime_input_identity": "unverified",
+      "source_identity": "unverified"
+    },
+    "full_audit_status": "not_claimed",
+    "note": "Keep this manifest digest independently; ZIP verification alone does not authenticate the sender",
+    "files": 14,
+    "zip_bytes": 203858,
+    "isolated_verification": "pass",
+    "other_run_materials": false
+  },
+  {
+    "status": "created",
+    "delivery_id": "delivery-2df9b34f5c50403fa3d2870526c5660c",
+    "run_id": "run-d012c651b1b14bcb8f3df818eefbec41",
+    "analysis_id": "analysis-624452210ded414e838d5f38d2a0e394",
+    "directory": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\run-deliveries\\delivery-2df9b34f5c50403fa3d2870526c5660c",
+    "zip": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\run-deliveries\\delivery-2df9b34f5c50403fa3d2870526c5660c.zip",
+    "zip_sha256": "83e75cd42f77fe1d25bc806d89683e7494de8fa89af805ca5b8e4a8389cd2049",
+    "manifest_sha256": "ce0289d16e6d465fca90e0938683a12ed317d50c722e31ca77d1edeab5708a7c",
+    "computation_status": "verified_within_supported_model",
+    "diagnostic": "pass",
+    "replay": "pass",
+    "provenance": {
+      "build_identity": "unknown",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+      "runtime_input_identity": "unverified",
+      "source_identity": "unverified"
+    },
+    "full_audit_status": "not_claimed",
+    "note": "Keep this manifest digest independently; ZIP verification alone does not authenticate the sender",
+    "files": 14,
+    "zip_bytes": 235281,
+    "isolated_verification": "pass",
+    "other_run_materials": false
+  },
+  {
+    "status": "created",
+    "delivery_id": "delivery-55e995a9e31e43df915e07a933d55549",
+    "run_id": "run-6528ba5e31f248c9b2bac2aa30ffe261",
+    "analysis_id": "analysis-8977979702164e0abc2130af509d8c71",
+    "directory": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\run-deliveries\\delivery-55e995a9e31e43df915e07a933d55549",
+    "zip": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\run-deliveries\\delivery-55e995a9e31e43df915e07a933d55549.zip",
+    "zip_sha256": "18fc1a4d0a16cfc58f6db7eeb580a26079b174bdf1e502089c59bb786a6b1cdd",
+    "manifest_sha256": "5b13cea608e4c82ec46f76da23af8d143c3964f4d7d9dd4da4bfcc53af8473e4",
+    "computation_status": "verified_within_supported_model",
+    "diagnostic": "pass",
+    "replay": "pass",
+    "provenance": {
+      "build_identity": "unknown",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+      "runtime_input_identity": "unverified",
+      "source_identity": "unverified"
+    },
+    "full_audit_status": "not_claimed",
+    "note": "Keep this manifest digest independently; ZIP verification alone does not authenticate the sender",
+    "files": 14,
+    "zip_bytes": 206750,
+    "isolated_verification": "pass",
+    "other_run_materials": false
+  },
+  {
+    "status": "created",
+    "delivery_id": "delivery-ca217cb55ea34f6a9f5b88fa3727d76a",
+    "run_id": "run-b5d7a2edb5c84aaa904ac65401779048",
+    "analysis_id": "analysis-fe8acc99426044979d56d9528aa84bd8",
+    "directory": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\run-deliveries\\delivery-ca217cb55ea34f6a9f5b88fa3727d76a",
+    "zip": "E:\\2026fall\\5017\\msbd5017-crypto-quant\\build\\run-deliveries\\delivery-ca217cb55ea34f6a9f5b88fa3727d76a.zip",
+    "zip_sha256": "8de5111607b92ac55273e8a523940e39db6030f753dd1a10ef81639cbc6bb91b",
+    "manifest_sha256": "7b897c8ab146067d4ae1b672c4234f17ff8078644b537c19aa10bb2a109d8c8e",
+    "computation_status": "limited",
+    "diagnostic": "blocked",
+    "replay": "blocked",
+    "provenance": {
+      "build_identity": "unknown",
+      "note": "All file fingerprints were collected at import; no execution-time or build authentication",
+      "runtime_input_identity": "unverified",
+      "source_identity": "unknown"
+    },
+    "full_audit_status": "not_claimed",
+    "note": "Keep this manifest digest independently; ZIP verification alone does not authenticate the sender",
+    "files": 12,
+    "zip_bytes": 42067,
+    "isolated_verification": "pass",
+    "other_run_materials": false
+  }
+]
