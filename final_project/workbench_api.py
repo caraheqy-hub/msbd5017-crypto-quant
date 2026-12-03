@@ -20,8 +20,8 @@ import run_receiver as rr
 from unified_audit import atomic_new, now, validate_id
 
 JOBS={};GRANTS={};GUARD=threading.Lock();JOB_STORE=ROOT/'build/workbench-jobs'
-KINDS={'run_results','delivery','market_data','strategy_source','strategy_wasm','engine_binary','proof'}
-VERSION='Step 5C.3 · Research & Audit · Run Anchoring Fix'
+KINDS={'run_results','delivery','market_data','strategy_source','strategy_wasm','engine_binary','proof','review_package'}
+VERSION='Step 8A · Research & Audit · Review Package'
 
 
 def proof_binding(directory,proof):
@@ -35,6 +35,13 @@ def proof_download(did):
     data=path.read_bytes()
     if proof_binding(folder,json.loads(data))['status']!='match':raise ValueError('Proof does not bind this delivery')
     return data
+
+
+def review_package_download(did):
+    import review_package
+    proof=proof_download(did)
+    try:return review_package.pack(safe_path(rd.STORE,did),rd.STORE/(did+'.zip'),proof)
+    except review_package.zipfile.BadZipFile as error:raise ValueError('Invalid original Delivery ZIP') from error
 
 
 def run_summary(record):
@@ -182,13 +189,14 @@ def get(resource):
 
 def prepare(action,body):
     if not isinstance(body,dict):raise ValueError('Expected an object')
-    allowed={'pick':{'kind'},'use_delivery':{'delivery_id'},'import':{'directory','market_data','strategy_source','strategy_wasm','engine_binary'},
+    allowed={'pick':{'kind'},'open_package':{'package'},'use_delivery':{'delivery_id'},'import':{'directory','market_data','strategy_source','strategy_wasm','engine_binary'},
              'analyze':{'run_id','mode'},'create':{'run_id','analysis_id'},'registration':{'delivery_id'},
              'inspect_proof':{'directory','proof'},'inspect_delivery':{'directory'},'verify':{'directory','expected_sha256'},'receive':{'directory','expected_sha256','proof','delivery_id','saved_proof_delivery_id'}}
     if action not in allowed or set(body)-allowed[action]:raise ValueError('Unknown action/fields')
     p=dict(body)
     if action=='pick':
         if p.get('kind') not in KINDS:raise ValueError('Unknown picker')
+    if action=='open_package':p['package']=selected(p.get('package'),'review_package')
     if action=='import':
         p['directory']=selected(p.get('directory'),'run_results')
         for k in ['market_data','strategy_source','strategy_wasm','engine_binary']:
@@ -226,6 +234,9 @@ def prepare(action,body):
 
 
 def work(action,p):
+    if action=='open_package':
+        import review_package
+        return review_package.unpack(Path(p['package']))
     if action=='inspect_proof':return proof_binding(Path(p['directory']),rd.read(ri.regular(p['proof'])))
     if action=='inspect_delivery':return inspect_received(Path(p['directory']))
     if action=='use_delivery':
@@ -237,7 +248,8 @@ def work(action,p):
         from tkinter import filedialog
         root=tk.Tk();root.withdraw();root.attributes('-topmost',True)
         filters={'market_data':[('Market data','*.parquet')],'strategy_source':[('Go source','*.go')],
-                 'strategy_wasm':[('WASM','*.wasm')],'engine_binary':[('Engine','*.exe')],'proof':[('Proof JSON','*.json')]}
+                 'strategy_wasm':[('WASM','*.wasm')],'engine_binary':[('Engine','*.exe')],'proof':[('Proof JSON','*.json')],
+                 'review_package':[('Review Package ZIP','*.zip')]}
         try:path=filedialog.askdirectory(title='Select local research directory') if p['kind'] in ('run_results','delivery') else filedialog.askopenfilename(title='Select '+p['kind'],filetypes=filters[p['kind']])
         finally:root.destroy()
         return dict(path=path,kind=p['kind'],cancelled=not bool(path))
@@ -293,6 +305,10 @@ def start(action,body,lock):
             if action in ('pick','use_delivery') and not result.get('cancelled'):
                 chosen=grant(result['path'],result['kind'])
                 result={**chosen,**{k:result[k] for k in ['delivery_id','expected_sha256'] if k in result}}
+            if action=='open_package':
+                directory=grant(result.pop('directory'),'delivery');proof=grant(result.pop('proof'),'proof')
+                result.update(directory_token=directory['token'],proof_token=proof['token'],
+                              label=result['delivery_id'],proof_label=proof['label'])
             status='completed'
         except subprocess.TimeoutExpired:error='Operation timed out; check history before retrying';status='timeout'
         except Exception:error=error or 'Operation failed; check selected IDs, freshness, files and permissions'

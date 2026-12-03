@@ -42,6 +42,7 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(self.request('/legacy')[0],200)
         self.assertEqual(self.request('/workbench.js')[0],200)
         self.assertEqual(self.request('/api/workbench/download/../../.env')[0],400)
+        self.assertEqual(self.request('/api/workbench/review-package/../../.env')[0],400)
         self.assertEqual(self.request('/api/workbench/run/../secret')[0],400)
 
     def test_host_origin_body_and_command_rejected(self):
@@ -50,6 +51,7 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(self.request('/api/workbench/import',{'directory':'C:/private'})[0],400)
         self.assertEqual(self.request('/api/workbench/pick',{'kind':'proof','command':'evil'})[0],400)
         self.assertEqual(self.request('/api/workbench/anchor',{})[0],400)
+        self.assertEqual(self.request('/api/workbench/open_package',{'package':'C:/arbitrary.zip'})[0],400)
 
     def test_grants_bound_to_explicit_role(self):
         p=self.root/'proof.json';p.write_text('{}');token=wb.grant(p,'proof')['token']
