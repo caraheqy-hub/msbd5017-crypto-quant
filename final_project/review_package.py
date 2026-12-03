@@ -93,12 +93,12 @@ def copy_member(archive, item, budget, target=None):
     return digest.hexdigest()
 
 
-def pack(directory, delivery_zip, proof_bytes):
+def pack(directory, delivery_zip, proof_bytes, expected_publisher=None):
     """Verify source ZIP against the frozen inventory; wrap exact original bytes."""
     checked = rd.verify(directory)
     if checked['status'] != 'pass' or len(proof_bytes) > MAX_PROOF:
         raise ValueError('Delivery integrity or proof size failed')
-    if rr.proof_binding(directory, json.loads(proof_bytes))['status'] != 'match':
+    if rr.proof_binding(directory, json.loads(proof_bytes),expected_publisher)['status'] != 'match':
         raise ValueError('Proof does not bind this delivery and trusted profile')
     raw = bounded_file(delivery_zip)
     expected = {e['path']: e['sha256'] for e in rd.read(Path(directory) / 'delivery-manifest.json')['files']}
@@ -119,7 +119,7 @@ def pack(directory, delivery_zip, proof_bytes):
     return output.getvalue()
 
 
-def unpack(path, store=STORE):
+def unpack(path, store=STORE,expected_publisher=None):
     """Return isolated, locally bound inputs; no replay or chain query yet."""
     raw = bounded_file(path)
     base = Path(store).resolve(); base.mkdir(parents=True, exist_ok=True)
@@ -152,9 +152,9 @@ def unpack(path, store=STORE):
         if checked['status'] != 'pass':
             raise ValueError('Received Delivery files do not match manifest')
         proof = receipt / PROOF
-        binding = rr.proof_binding(directory, rd.read(proof))
+        binding = rr.proof_binding(directory, rd.read(proof),expected_publisher)
         if binding['status'] != 'match':
-            raise ValueError('Received Proof does not bind delivery and trusted network profile')
+            raise ValueError('Proof mismatch: check delivery, network and independently expected publisher before selecting ZIP again')
         return dict(directory=str(directory), proof=str(proof), delivery_id=checked['delivery_id'],
                     record_id=binding.get('record_id'), package_sha256=hashlib.sha256(raw).hexdigest())
     except Exception as error:

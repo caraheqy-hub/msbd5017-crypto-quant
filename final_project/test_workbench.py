@@ -102,6 +102,7 @@ class WorkbenchTests(unittest.TestCase):
 
     def test_saved_proof_requires_matching_delivery_but_no_sender_store(self):
         did='delivery-'+'a'*32;folder=self.root/'received';folder.mkdir();(folder/'delivery-manifest.json').write_text(json.dumps(dict(delivery_id=did)))
+        config=self.root/'scripts/chainlab-manifest.json';config.parent.mkdir();config.write_text(json.dumps(dict(expected_account='0x'+'a'*40)))
         proof=self.root/'proofs/run-deliveries'/(did+'.proof.json');proof.parent.mkdir(parents=True);proof.write_text('{}')
         token=wb.grant(folder,'delivery')['token']
         with patch.object(wb,'ROOT',self.root),patch.object(wb,'delivery_info',side_effect=AssertionError('No sender store')):

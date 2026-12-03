@@ -5,6 +5,14 @@ import {join} from 'node:path';
 import {root} from './run-chain-tools.js';
 
 type Connection=Awaited<ReturnType<typeof network.create>>;
+// Public addresses only. Never derive trust from a received Proof or a private key.
+export function trustedPublisher(fallback:string,override?:string){
+ const value=override??fallback;
+ if(!/^0x[0-9a-fA-F]{40}$/.test(value)||/^0x0{40}$/i.test(value))throw Error('INVALID_TRUSTED_PUBLISHER');
+ return value.toLowerCase();
+}
+export function signingPublisher(fallback:string){return trustedPublisher(fallback,process.env.ARGO_PUBLISHER_ADDRESS);}
+export function reviewingPublisher(fallback:string){return trustedPublisher(fallback,process.env.RUN_EXPECTED_PUBLISHER);}
 export function runChainProfile(name=process.env.ARGO_CHAINLAB_PROFILE??'legacy'){
  if(name!=='legacy'&&name!=='recovery-20261203')throw Error('INVALID_TRUSTED_CHAINLAB_PROFILE');
  const file=name==='legacy'?'chainlab-manifest.json':'chainlab-recovery-20261203.json';

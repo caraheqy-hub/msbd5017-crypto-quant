@@ -48,6 +48,7 @@ class ProfileTests(unittest.TestCase):
   info=dict(verification=dict(status='pass',manifest_sha256=digest),proof=None,proof_binding=dict(status='not_supplied'))
   for name in ['legacy','recovery-20261203']:
    with self.subTest(name=name),tempfile.TemporaryDirectory() as temp,patch.object(wb,'ROOT',Path(temp)),patch.dict(os.environ,{'ARGO_CHAINLAB_PROFILE':name}),patch.object(wb,'delivery_info',return_value=info),patch.object(wb.rd,'read',return_value={k:k for k in ['rpc_url','chain_id','genesis_hash','contract_address','expected_account']}),patch.object(wb.subprocess,'run',side_effect=AssertionError('No signing or RPC subprocess')):
+    config=p.trust_path(Path(temp));config.parent.mkdir(parents=True);config.write_text(json.dumps(dict(expected_account='0x'+'a'*40)))
     result=wb.work('registration',{'delivery_id':did})
     self.assertEqual(result['transactions_sent'],0)
     self.assertIn("$env:ARGO_CHAINLAB_PROFILE = '"+name+"'",result['command'])
