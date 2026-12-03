@@ -8,6 +8,12 @@ MSBD5017 · Group 26 · HE Qiyuan、ZHANG Xinyue
 
 MA60、EMA20、Williams14 是三个演示案例，用来检验同一研究流程能否支持不同规则。历史收益是案例输出，项目的目标是完善研究流程，并非推荐收益最高的策略。
 
+## 终期报告
+
+[小组报告协作稿与章节分工](reports/group27/Group27_终期技术报告_协作稿_20261204.md) · [LaTeX源码](reports/group27/latex/main.tex) · [PDF预览](output/pdf/Group27_终期技术报告_协作稿_20261204.pdf)
+
+报告已加入研究demo、竞品实测配图和成员分工。技术章节标为Xinyue初稿，修改入口见[协作说明](reports/group27/README.md)及报告附录B。LaTeX使用XeLaTeX和TeX Live自带字体。
+
 ## 从这里开始
 
 本仓库是两人的**共同开发与研究交接仓库**。本轮网站与新网络恢复交接优先阅读 [Record #0 交接说明](docs/RECORD0_HANDOVER.md)。当前建议先阅读[最终工程交接](docs/FINAL_HANDOVER.md)，再启动本地工作台体验完整流程；不需要先重新运行三案例或再次上链。

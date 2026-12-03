@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-04",
+  "figures": [
+    {
+      "file": "freqtrade-output.png",
+      "type": "Freqtrade原生CLI输出摘录图",
+      "credit": "HE Qiyuan",
+      "source": "build/freqtrade-study/show.log",
+      "sha256": "258030f85a844a50b272417641c75d3de96f02b1a8aa51852859a09c1160f461"
+    },
+    {
+      "file": "vectorbt-study.png",
+      "type": "vectorbt实测结果图",
+      "credit": "HE Qiyuan",
+      "source": "competitors/vectorbt/evidence/study-overview.png",
+      "sha256": "281d28a48bd0ad8d61c40380695fa5a801d8081ce9311e2537d0da3337a8733c"
+    },
+    {
+      "file": "lean-output.png",
+      "type": "LEAN本地原生CLI输出摘录图",
+      "credit": "HE Qiyuan",
+      "source": "build/quantconnect-study/group27-ma60-e7b397748a6c/console.log",
+      "sha256": "0051aa16a4ee7209fcd099a9a2821baf2754d0637f7f58a311f2b9eaf6a5bcb6"
+    },
+    {
+      "file": "researcher-en.png",
+      "type": "本地研究员工作台截图",
+      "credit": "ZHANG Xinyue",
+      "source": "同学提供的公开ZIP assets/researcher-en.png",
+      "sha256": "16984e90d15503bc66bf5d7fef93e826182e4b831acf049417914b89c058be0f"
+    },
+    {
+      "file": "research-nav-drawdown.jpg",
+      "type": "公开Research页面实拍",
+      "credit": "ZHANG Xinyue实现界面，HE Qiyuan采集和解读",
+      "source": "https://argo-research-audit.bcxyz.workers.dev/research.html",
+      "sha256": "889ca663a601b3af94ff038357f5b6cc8a458193fbbed145cb44cd55e1e78aed"
+    },
+    {
+      "file": "research-exposure-concentration.jpg",
+      "type": "公开Research页面实拍",
+      "credit": "ZHANG Xinyue实现界面，HE Qiyuan采集和解读",
+      "source": "https://argo-research-audit.bcxyz.workers.dev/research.html",
+      "sha256": "7d93144e3af0cc21a77651ba7ed88d5d8b5c62c7f34a13b8e1b221b8598b2c33"
+    },
+    {
+      "file": "research-annual-state.jpg",
+      "type": "公开Research页面实拍",
+      "credit": "ZHANG Xinyue实现界面，HE Qiyuan采集和解读",
+      "source": "https://argo-research-audit.bcxyz.workers.dev/research.html",
+      "sha256": "eb48d12d3ec45b7b8d964c402247e3847c1ed95a8e43f731a4a510536b41aaf1"
+    },
+    {
+      "file": "reviewer-en.png",
+      "type": "本地审核员工作台截图",
+      "credit": "ZHANG Xinyue",
+      "source": "同学提供的公开ZIP assets/reviewer-en.png",
+      "sha256": "22cc90290fc66f706ff5b663456d5eff2b506b36c0e55c6c355c4d9d7ee81f40"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# XeLaTeX for fontspec and Chinese text
+$pdf_mode = 5;

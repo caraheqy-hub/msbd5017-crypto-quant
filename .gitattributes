@@ -32,3 +32,7 @@
 /scripts/audit-tools.ts text eol=crlf
 /scripts/delivery-tools.ts text eol=crlf
 /scripts/verify-delivery.ts text eol=crlf
+
+# Report sources use consistent bytes across local and online TeX editors.
+/reports/** text=auto eol=lf
+/output/pdf/*.pdf binary
