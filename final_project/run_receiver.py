@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import uuid
 import sys
+import chainlab_profile as profile
 
 import run_delivery as delivery
 import run_import as runs
@@ -28,12 +29,16 @@ def capture(directory,proof=None):
     if proof:
         try:receipt=dict(state='present',sha256=sha(runs.regular(proof)))
         except (OSError,ValueError):receipt=dict(state='missing_or_unreadable')
-    return dict(files=files,proof=receipt,tools={p:sha(ROOT/p) for p in TOOLS})
+    tools={p:sha(ROOT/p) for p in TOOLS}
+    tools['final_project/chainlab_profile.py']=sha(ROOT/'final_project/chainlab_profile.py')
+    if profile.active_name()!='legacy':
+        for p in ['scripts/chainlab-recovery-20261203.json','scripts/recover-run-delivery-20261203.ts']:tools[p]=sha(ROOT/p)
+    return dict(files=files,proof=receipt,tools=tools,network_profile=profile.active_name())
 
 
 def proof_binding(directory,proof):
     """Local receipt binding only. Never claims a chain lookup or authentic registration."""
-    m=delivery.read(runs.regular(Path(directory)/'delivery-manifest.json'));trust=delivery.read(ROOT/'scripts/chainlab-manifest.json')
+    m=delivery.read(runs.regular(Path(directory)/'delivery-manifest.json'));trust=delivery.read(profile.trust_path(ROOT))
     status='match'
     if not isinstance(proof,dict):return dict(status='verification_failed',stage='local_proof_binding',rpc_queried=False,reason='Proof must be an object')
     if proof.get('schema')!='msbd5017.proof.v1' or proof.get('target')!='run-delivery-manifest':status='verification_failed'
@@ -60,12 +65,16 @@ def chain_check(directory,proof=None):
     node=shutil.which('node')
     if not node:return dict(status='tool_error',reason='Node.js is required for read-only chain verification')
     env=clean_env();env.update(RUN_DELIVERY_ROOT=str(Path(directory).resolve()),RUN_DELIVERY_PROOF=str(Path(proof).resolve()),RUN_DELIVERY_PYTHON=sys.executable)
+    script='scripts/verify-run-delivery.ts'
+    if profile.active_name()!='legacy':
+        script='scripts/recover-run-delivery-20261203.ts';env['CHAINLAB_RECOVERY_ACTION']='verify'
     try:
         p=subprocess.run([node,str(ROOT/'node_modules/hardhat/dist/src/cli.js'),'run','--no-compile',
-                          'scripts/verify-run-delivery.ts','--network','chainlab'],cwd=ROOT,env=env,
+                          script,'--network','chainlab'],cwd=ROOT,env=env,
                          stdin=subprocess.DEVNULL,capture_output=True,text=True,encoding='utf8',timeout=60)
         for line in p.stdout.splitlines():
             if line.startswith('RUN_CHAIN_RESULT '):return json.loads(line[len('RUN_CHAIN_RESULT '):])
+            if line.startswith('RECOVERY_VERIFICATION '):return json.loads(line[len('RECOVERY_VERIFICATION '):])
         return dict(status='tool_error',reason='Trusted read-only tool did not return a result')
     except subprocess.TimeoutExpired:return dict(status='network_unavailable',reason='Read-only query timed out')
     except OSError:return dict(status='tool_error',reason='Read-only chain tool could not start')
