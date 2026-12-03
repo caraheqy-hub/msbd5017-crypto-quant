@@ -160,3 +160,17 @@ bun run test
 ## 演示与协作交接
 
 当前交接入口：[FINAL_HANDOVER.md](docs/FINAL_HANDOVER.md)。历史的[演示与交接说明](docs/演示与交接说明.md)和[文件改动及来源清单](docs/文件改动清单.md)继续保留。存证集成的早期 [PR #1](https://github.com/caraheqy-hub/msbd5017-crypto-quant/pull/1) 已合入共同仓库；上一轮精简交接 PR #3 已合并；本轮 Record #0 分支由双方审阅后决定合并。
+
+
+## Step 8A / 8C：交付体验与本地发布账户
+
+保留上面的共同报告、中文项目说明和公开门户入口。新增功能在本地研究/审核工作台使用，公开门户继续使用已验收的 Record #0 版本。
+
+- **Step 8A**：研究员一键下载含原始 Delivery ZIP 与独立 Proof 的完整 Review Package；审核员直接选择 ZIP，安全解压并复用独立审核。原目录＋Proof 入口仍可使用。
+- **Step 8C**：研究员通过本机 Keystore 的 PRIVATE_KEY 和公开地址配置 ARGO_PUBLISHER_ADDRESS 使用自己的钱包；登记前核对实际签名地址。审核员独立指定预期可信发布者，留空沿用工具默认账户。
+- 新旧 Proof 均可只读核验；Gas Fee 从成功回执计算。登记命令适配 Windows 项目路径与启动工作台的 Python 环境。网页不接收私钥或密码，不发送交易。
+- 用户已验收 Williams14 Record #1 的完整包、172 笔成交和 1,765 日 NAV、错误发布者拒绝及费用显示。第二个真实钱包尚未人工登记；双账户逻辑已通过模拟链测试。
+
+具体使用和限制见 [稳定基线](docs/STEP8_BASELINE.md)、[完整审核包](docs/STEP8A_REVIEW_PACKAGE.md) 与 [本地钱包及独立发布者](docs/STEP8C_LOCAL_PUBLISHER.md)。
+
+升级工作台须重启 Python 服务并在浏览器强制刷新；只刷新网页可能混用旧后端与新页面。

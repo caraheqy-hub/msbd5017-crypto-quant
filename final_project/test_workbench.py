@@ -42,6 +42,7 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(self.request('/legacy')[0],200)
         self.assertEqual(self.request('/workbench.js')[0],200)
         self.assertEqual(self.request('/api/workbench/download/../../.env')[0],400)
+        self.assertEqual(self.request('/api/workbench/review-package/../../.env')[0],400)
         self.assertEqual(self.request('/api/workbench/run/../secret')[0],400)
 
     def test_host_origin_body_and_command_rejected(self):
@@ -50,6 +51,7 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(self.request('/api/workbench/import',{'directory':'C:/private'})[0],400)
         self.assertEqual(self.request('/api/workbench/pick',{'kind':'proof','command':'evil'})[0],400)
         self.assertEqual(self.request('/api/workbench/anchor',{})[0],400)
+        self.assertEqual(self.request('/api/workbench/open_package',{'package':'C:/arbitrary.zip'})[0],400)
 
     def test_grants_bound_to_explicit_role(self):
         p=self.root/'proof.json';p.write_text('{}');token=wb.grant(p,'proof')['token']
@@ -100,6 +102,7 @@ class WorkbenchTests(unittest.TestCase):
 
     def test_saved_proof_requires_matching_delivery_but_no_sender_store(self):
         did='delivery-'+'a'*32;folder=self.root/'received';folder.mkdir();(folder/'delivery-manifest.json').write_text(json.dumps(dict(delivery_id=did)))
+        config=self.root/'scripts/chainlab-manifest.json';config.parent.mkdir();config.write_text(json.dumps(dict(expected_account='0x'+'a'*40)))
         proof=self.root/'proofs/run-deliveries'/(did+'.proof.json');proof.parent.mkdir(parents=True);proof.write_text('{}')
         token=wb.grant(folder,'delivery')['token']
         with patch.object(wb,'ROOT',self.root),patch.object(wb,'delivery_info',side_effect=AssertionError('No sender store')):
