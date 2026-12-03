@@ -1,0 +1,13 @@
+time,bar_time,bar_end_time,symbol,close,ma,action,native_fill_model,native_fee_model,lot_size
+2022-03-17T00:00:00.0000000,2022-03-16T00:00:00.0000000,2022-03-17T00:00:00.0000000,BTCUSDT,41114.0,40019.644,buy,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,1e-05
+2022-03-17T00:00:00.0000000,2022-03-16T00:00:00.0000000,2022-03-17T00:00:00.0000000,ETHUSDT,2773.81,2685.2445,buy,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,0.0001
+2022-03-18T00:00:00.0000000,2022-03-17T00:00:00.0000000,2022-03-18T00:00:00.0000000,BTCUSDT,40917.9,40104.5805,hold,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,1e-05
+2022-03-18T00:00:00.0000000,2022-03-17T00:00:00.0000000,2022-03-18T00:00:00.0000000,ETHUSDT,2811.92,2687.416,hold,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,0.0001
+2022-03-19T00:00:00.0000000,2022-03-18T00:00:00.0000000,2022-03-19T00:00:00.0000000,BTCUSDT,41757.51,40236.62,hold,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,1e-05
+2022-03-19T00:00:00.0000000,2022-03-18T00:00:00.0000000,2022-03-19T00:00:00.0000000,ETHUSDT,2938.92,2695.3885,hold,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,0.0001
+2022-03-20T00:00:00.0000000,2022-03-19T00:00:00.0000000,2022-03-20T00:00:00.0000000,BTCUSDT,42201.13,40461.723,hold,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,1e-05
+2022-03-20T00:00:00.0000000,2022-03-19T00:00:00.0000000,2022-03-20T00:00:00.0000000,ETHUSDT,2950.84,2712.091,hold,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,0.0001
+2022-03-21T00:00:00.0000000,2022-03-20T00:00:00.0000000,2022-03-21T00:00:00.0000000,BTCUSDT,41262.11,40366.8285,hold,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,1e-05
+2022-03-21T00:00:00.0000000,2022-03-20T00:00:00.0000000,2022-03-21T00:00:00.0000000,ETHUSDT,2861.38,2709.1125,hold,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,0.0001
+2022-03-22T00:00:00.0000000,2022-03-21T00:00:00.0000000,2022-03-22T00:00:00.0000000,BTCUSDT,41002.25,40195.881,hold,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,1e-05
+2022-03-22T00:00:00.0000000,2022-03-21T00:00:00.0000000,2022-03-22T00:00:00.0000000,ETHUSDT,2890.03,2704.7975,hold,QuantConnect.Orders.Fills.ImmediateFillModel,QuantConnect.Orders.Fees.BinanceFeeModel,0.0001

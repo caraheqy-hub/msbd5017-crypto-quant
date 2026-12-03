@@ -1,41 +1,52 @@
-# Argo Research & Audit
+# 加密策略研究工具：回测、分析与可验证记录
 
-**A run-based backtest research and review tool.** Researchers select an existing Argo run, explain its results and create a versioned research delivery. Reviewers independently check the received files, replay supported calculations and verify an optional blockchain commitment.
+MSBD5017 · Group 26 · HE Qiyuan、ZHANG Xinyue
 
-HKUST MSBD5017 · Group 27 · HE Qiyuan and ZHANG Xinyue.
+我们基于 Argo 做一个策略研究工具原型。研究者不仅要得到收益曲线，还要检查信号为何产生、交易如何执行、不同实验为什么有差异，并保存能交给别人核查的记录。
 
-Historical backtests are simulations, **not live fund performance**. File integrity, calculation agreement, historical provenance and blockchain registration are separate conclusions.
+**回测记录上链与链上核验是我们项目的功能之一，由 ZHANG Xinyue 主导。** Hardhat 工程及本地验证已接入；三份审计包已在 chainlab 存证，文件指纹、网络、合约和交易凭据已核对，原包通过、修改副本失败、原包再次通过。实际记录与证据见 [测试网结果](docs/chainlab-results.md)。
 
-- Public research and browser verification website: https://argo-research-audit.bcxyz.workers.dev/
-- Full local workbench: http://127.0.0.1:8765/
-- Chinese engineering handover: [FINAL_HANDOVER.md](docs/FINAL_HANDOVER.md)
+MA60、EMA20、Williams14 是三个演示案例，用来检验同一研究流程能否支持不同规则。历史收益是案例输出，项目的目标是完善研究流程，并非推荐收益最高的策略。
 
-## What is implemented
+## 终期报告
 
-- Import one existing Argo results directory; preserve Native Run ID, configuration, available source materials and import-time file fingerprints.
-- Analyze portfolio NAV, benchmark, drawdown, annual returns, market states, exposure, costs, profit concentration and trade traces.
-- Independently replay supported MA, EMA and Williams strategies. Unsupported configurations and missing inputs remain explicit.
-- Freeze one selected Run and Analysis into a unique Research Delivery Package with a relative-path manifest, SHA-256 hashes and ZIP export.
-- Review a received delivery independently of the sender's run/analysis stores. Received programs are never executed.
-- Use the existing BacktestRegistry for explicit terminal-based anchoring and read-only chain verification. Download the corresponding Proof separately from the frozen ZIP.
-- Researcher and Reviewer workspaces, grouped import history, delivery history and English/Chinese display switching. English is the default unless this browser has saved a Chinese preference.
+[小组报告协作稿与章节分工](reports/group27/Group27_终期技术报告_协作稿_20261204.md) · [LaTeX源码](reports/group27/latex/main.tex) · [PDF预览](output/pdf/Group27_终期技术报告_协作稿_20261204.pdf)
 
-The system is **run-based, not case-based**. MA60, EMA20 and Williams14 are evaluation cases. The old three-case batch workflow remains available but is not the normal user entry point.
+报告已加入研究demo、竞品实测配图和成员分工。技术章节标为Xinyue初稿，修改入口见[协作说明](reports/group27/README.md)及报告附录B。LaTeX使用XeLaTeX和TeX Live自带字体。
 
-## Windows prerequisites
+## 从这里开始
 
-Use 64-bit Windows and PowerShell, with Git available for repository and Git-sourced dependency operations. No Docker or paid server is required.
+本仓库是两人的**共同开发与研究交接仓库**。本轮网站与新网络恢复交接优先阅读 [Record #0 交接说明](docs/RECORD0_HANDOVER.md)。当前建议先阅读[最终工程交接](docs/FINAL_HANDOVER.md)，再启动本地工作台体验完整流程；不需要先重新运行三案例或再次上链。
 
-Tested local versions: Python 3.11.5 with Tk 8.6, Node.js 24.21.0, Bun 1.4.2 and Hardhat 3.22.0. This is a local test baseline, not a claim of completed cross-computer installation.
+目前已实现：单次 Argo 回测导入、研究诊断、独立复算、来源与文件检查、独立研究交付 ZIP、可选区块链存证，以及接收方只读审核。系统以某次回测 Run 为单位；三个策略是实验案例，不是要求每次一起运行的固定组成部分。
 
-- **Python analysis / local file review:** Python 3.11 with Tcl/Tk and the packages in `requirements-workbench.txt`.
-- **Read-only blockchain review:** also Node.js, installed project JavaScript dependencies and compiled local contract artifacts. Bun installs dependencies using `bun.lock`.
-- **Argo execution:** requires the separate Argo engine/toolchain. Importing saved results and reviewing a delivery do not require it.
-- **Publishing an anchor:** additionally requires the authorized publisher's signing configuration and test coins. Reviewers need neither a wallet nor a private key.
+- 本地工作台：<http://127.0.0.1:8765/>，分为研究员和审核员模式；界面支持中英文切换，默认英文，可保存语言偏好。
+- 公网展示与核验网站：<https://argo-research-audit.bcxyz.workers.dev/>。它用于研究展示和浏览器文件核验，不在公网运行完整 Python 复算。
+- 终期汇报及报告准备：[提交要求与执行清单](docs/终期提交要求与执行清单_20261202.md)。课程时间和分组的待确认事项仍需按官方要求核对。
 
-## Install and start
+下面保留 Qiyuan 整理的研究与协作入口。早期文档反映各自记录日期的进度，当前运行方法以本页及最终工程交接为准。
 
-Download or clone the agreed project revision. Open PowerShell in its root folder:
+| 想了解什么 | 阅读入口 |
+|---|---|
+| 竞品实际跑起来怎样、哪些能力已很成熟 | [Freqtrade、vectorbt与QuantConnect/LEAN实测](competitors/README.md) |
+| 终期做什么、修改后引擎在哪、怎么交接 | [终期收口与源码交接（11月30日）](docs/终期收口与源码交接_20261130.md) |
+| Argo 已有、需要修改、我们新增了什么（统一功能入口） | [项目功能清单](docs/项目功能清单.md) |
+| 策略库、实验管理、AI 功能是否重复开发 | [专项源码核查](docs/策略库与实验管理_Argo重复功能核查.md) |
+| 项目解决什么问题，当前做到了哪里 | [项目说明](项目说明.md) |
+| Argo 提供什么、我们做了什么、还计划做什么 | [功能范围与开发计划](docs/功能范围与开发计划.md) |
+| 官方 Argo 已有什么、修复依据与体验路线 | [Argo 功能盘点与体验指南](docs/Argo功能盘点与体验指南.md) |
+| 两人的职责与 PR | [分工与验收](docs/分工与验收.md) |
+| 同学可以接着做什么 | [给同学的任务说明](docs/给同学的任务说明.md) |
+| 平台计算有哪些改进 | [平台改进说明](docs/平台改进说明.md) |
+| 三案例的规则和结果 | [实验说明](final_project/README.md)、[结果表](final_project/cases/three_cases.md) |
+| 中期两分钟 PPT 和讲稿 | [汇报材料](presentations/interim/README.md) |
+| 审计包与历史记录 | [审计说明](audit/README.md)、[归档](archive/README.md) |
+
+## 现在可以运行什么
+
+### 安装并启动本地工作台
+
+在 Windows PowerShell 中进入仓库根目录。当前本机验证基线为 Python 3.11.5（含 Tk 8.6）、Node.js 24.21.0、Bun 1.4.2；其他电脑的独立安装仍待 Qiyuan 验收。
 
 ```powershell
 py -3.11 -m venv .venv
@@ -43,140 +54,123 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -c "import tkinter, yaml, numpy, pandas, pyarrow; print('Python dependencies ready')"
 ```
 
-For blockchain verification, install and build the existing contract locally:
+需要只读区块链核验时，还需安装项目 JavaScript 依赖、编译现有合约以生成本地 artifact：
 
 ```powershell
 bun install --frozen-lockfile
 bun run build
 ```
 
-This build generates artifacts; it **does not deploy a contract or send transactions**. The initial installation/build needs Internet access for dependencies and compiler downloads.
+这里是**本地编译，不是部署，不发送交易**。首次安装与编译需要联网下载依赖，Git 也应可用。普通 Python 分析与文件检查不要求钱包；接收方查链同样不需要私钥或测试币。
 
-Start the workbench:
+当前 Chainlab 网络恢复后，正式启动入口如下。该模式读取独立的新网络配置及 Record #0 Proof，不覆盖旧 Record #13：
 
 ```powershell
+$env:ARGO_CHAINLAB_PROFILE = 'recovery-20261203'
 .\.venv\Scripts\python.exe -u final_project/review_server.py
 ```
 
-Open **http://127.0.0.1:8765/**. Keep the terminal open; press Ctrl+C to stop. No activation script or PowerShell execution-policy change is needed. Do not start a second service on an occupied port. After updating an already running installation, stop and restart the server, then refresh the browser with Ctrl+F5.
+浏览器打开 <http://127.0.0.1:8765/>，保持终端运行；Ctrl+C 停止。更新代码后应先停止旧服务再启动，并 Ctrl+F5 刷新页面。不要在已占用的端口重复启动服务。
 
-There is no `setup.ps1` or `start.ps1`; the commands above are the supported entry. `requirements.txt` and `requirements-demo.txt` are retained for historical workflows. Use **requirements-workbench.txt** for the current application; this avoids changing historical approved dependency files.
+没有新增一键安装脚本。当前工作台使用 `requirements-workbench.txt`；旧 `requirements.txt` 与 `requirements-demo.txt` 保留给历史研究流程，避免改动历史来源基线。Python 后端会将自己的解释器传给可信核验子进程，终端适配器也支持项目 `.venv`。
 
-### Python used by chain verification
+### 研究员如何使用
 
-The Python backend passes its own `sys.executable` to the trusted chain verifier as `RUN_DELIVERY_PYTHON`. A terminal caller may set this explicitly to an absolute installed Python path. Without an override, the adapter looks for `.venv`, then the legacy `build/diagnostics-venv`, then PATH `python`.
+1. 在 Argo 完成回测，或准备一份已经存在的原始结果。
+2. 在“研究员工作台”选择/导入直接包含 `stats.yaml` 的目录，关联已取得的行情和策略等来源。
+3. 检查参数与材料，开始研究分析及独立复算，查看明确选定的分析记录与新鲜度。
+4. 为该次 Run 和 Analysis 创建独立交付 ZIP；也可复用已有版本，不覆盖历史。
+5. 重要版本可选择登记。网页只生成供本地终端执行的命令，登记成功后刷新、分别下载 ZIP 和对应 Proof，一起发送给审核员。
 
-This variable selects a locally trusted tool, never an executable from a received delivery. The web API does not accept an arbitrary executable path. Read-only verification strips signing secrets from the child environment and uses an empty signer list.
+导入已有结果不是重新跑回测。未知的历史源码/构建身份不能事后补造；复算通过也不自动认证它们。
 
-## Researcher workflow
+### 审核员如何使用
 
-1. Run a backtest in Argo separately, or obtain an authorized saved Argo result.
-2. Open **Researcher Workspace → Experiment & Provenance**.
-3. Select an imported run, or expand the import section. Choose the directory directly containing `stats.yaml`; associate available market data, strategy source and optional execution exhibits.
-4. Review parameters and file states. Importing a historical run is not a new backtest execution. Repeated imports are grouped by Native Run ID.
-5. Click **Analyze & Independently Replay**. Review the selected Analysis, its time, support limits and freshness in **Return Diagnostics**.
-6. In **Audit & Delivery**, confirm the Run and Analysis and create a separate ZIP. Existing versions can be reused; creating another requires explicit confirmation.
-7. For an important version, inspect anchoring preparation. Only an explicit command executed in the publisher's local terminal can request signing. After success, refresh the saved Proof.
-8. Send the reviewer **the ZIP and its corresponding Proof**. Proof stays outside the frozen delivery. A new delivery never inherits another version's receipt.
+1. 从认可渠道取得审核工具，以及授权的 ZIP 和对应 Proof。当前新网络应使用 `proofs/run-deliveries/recovery-20261203/` 中的 Record #0 凭据；旧 #13 不适用于新网络。
+2. 解压 ZIP，Proof 放在解压目录外。
+3. 进入“审核员工作台”，选择交付目录和 Proof，无需选择发送者的 Run/Analysis。
+4. 使用 Proof 流程时，手动可信 SHA-256 可以留空；点击开始独立审核。
+5. 分别查看文件完整性、区块链版本核验和独立复算。完整 JSON 和历史记录可以展开或下载。
 
-An unregistered ZIP may still be delivered. File verification and supported replay remain available; registration is not established without appropriate evidence.
+接收方不安装完整 Argo，也不需要发布者私钥。新电脑没有本机历史记录是正常情况；Record #13 完整交付 ZIP 位于被忽略的本地 build 中，不会随 Git 克隆取得，需要另行受控交接。
 
-## Reviewer workflow: ZIP + Proof, no private key
+恢复模式由可信本地终端选择，网页或收到的 ZIP 不能决定网络。未设置 `ARGO_CHAINLAB_PROFILE` 时仍使用 legacy 模式，保留历史兼容性；新网络演示请显式设置上述值。
 
-Obtain the reviewer tool from an independently trusted source and confirm its network/contract/publisher policy. Do not execute scripts shipped in a received ZIP.
+### 保留的研究脚本与验证结果
 
-1. Obtain an authorized delivery ZIP and its corresponding Proof through the agreed channel.
-2. Extract the ZIP into a separate folder. Keep Proof outside that folder.
-3. Open **Reviewer Workspace**; no sender Run or Analysis selection is needed.
-4. Select the folder directly containing `delivery-manifest.json`, then select Proof.
-5. Leave the advanced manually trusted SHA-256 field empty when using the Proof workflow.
-6. Click **Start Independent Review** and read the three outcomes separately:
+`build_cases.py`、`independent_replay.py`、`return_diagnostics.py`、`regime_analysis.py` 等原有计算与诊断仍被复用；`inspect_case.py`、`run_record.py` 和三案例联合流程继续保留。历史重建命令应在隔离副本中执行，**不要为普通安装重新生成或覆盖已登记审计包**。
 
-| Check | What it establishes |
-| --- | --- |
-| File Integrity | Declared research files match their manifest hashes and internal identity bindings. |
-| Blockchain Verification | The actual manifest digest and registration evidence match the independently trusted chain, contract and publisher policy. |
-| Independent Replay | Received fills and portfolio NAV agree with a separate Python calculation under supported rules. |
+三案例独立核对共 **730 笔成交、5295 个每日 NAV**（每例 1765 日）：MA60 168 笔，EMA20 390 笔，Williams14 172 笔。研究口径及收益限制见[结果表](final_project/cases/three_cases.md)，不将这些统计解释为投资业绩认证。
 
-A Proof matching locally is **not yet a live chain check**. A chain match does not certify calculations, historical source/build identity, real-world publisher identity or future returns.
+完整本地版本曾通过 104 项 Python、21 项合约/Mocha 和真实 Record #13 审核。本次精简分支的测试方法、实际结果和所需夹具见[测试说明](docs/TESTING.md)。原始日志和截图保留在本机完整分支，不随精简交接新增上传；历史结果不等于跨电脑安装已完成。
 
-Missing inputs, unsupported rules, stale evidence, unregistered versions and unavailable networks have distinct outcomes. Historical results are retained; selecting or translating a historical report does not requery the chain. A tool update can make old local records stale without changing their saved conclusions.
+## 同学从这里开始
 
-An empty installation starts without historical records. The built-in Record #13 shortcut is available only when that managed delivery and its receipt exist locally; a Git clone alone does not supply the ignored delivery ZIP. A reviewer can directly select independently received material instead.
+Qiyuan 可以先按本页启动工作台，再用另行提供的原 MA60 ZIP＋新网络 Record #0 Proof 做接收审核：预期核对 168 笔成交、1765 日净值，并进行真实只读链上查询。网络不可用与版本不匹配必须分开，不沿用历史 PASS 冒充实时结果。
 
-## Evaluation results and evidence
+研究、收益诊断、独立复算和竞品材料与工程集成、存证及审核工作台是同一项目的互补部分；个人贡献由两人结合实际文件、提交和实验共同确认。[最终工程交接](docs/FINAL_HANDOVER.md) 解释核心文件关系、操作顺序、实验依据及尚需确认的问题。
 
-The three saved BTC/ETH daily cases cover 1 January 2022–31 October 2026, with 1,765 portfolio days per case:
+Qiyuan 新增的 [QuantConnect/LEAN 本地实测](competitors/quantconnect/README.md) 已保留，连同 Freqtrade、vectorbt 研究一起作为最终汇报依据。LEAN 本地引擎不等于已体验其云端 IDE；这些实验没有完全统一执行规则，不做收益或速度排行榜。
 
-| Case | Matched fills | Daily NAV comparisons | Simulated return | Maximum daily NAV drawdown |
-| --- | ---: | ---: | ---: | ---: |
-| MA60 | 168 | 1,765 | +114.28% | −31.48% |
-| EMA20 | 390 | 1,765 | +89.27% | −28.00% |
-| Williams14 | 172 | 1,765 | +54.09% | −40.30% |
+后续优先完成跨电脑复查、课程报告和演示准备，不再增加正式策略或重做核心算法。早期[任务说明](docs/给同学的任务说明.md) 与[原型接入准备](docs/原型接入与验收准备.md) 仍可追溯，但不应将旧计划中的“尚未开发”直接当成当前状态。
 
-Total: **730 fills and 5,295 daily NAV comparisons**. These are validation counts, not investment-performance certification or out-of-sample evidence. See [research definitions](final_project/cases/three_cases.md).
-
-Historical packages have Records 9–11. Record #12 anchors the earlier batch delivery manifest. Record #13 anchors the independent MA60 delivery `delivery-e4fefeb784984cd9962924a90386280f`:
+## 目录
 
 ```text
-Manifest SHA-256: 2293f5f084dc7f930393d13994bbfa338ad28d54d57ffdb17627125e63994edb
-Record: 13    Block: 168
+docs/                   研究、分工、终期要求、交接与测试证据
+final_project/          本地工作台、单次运行流程、复算、诊断及历史案例
+scripts/                受控登记与只读核验的 TypeScript 工具
+contracts/、test/       现有合约及模拟链测试
+config/、proofs/        来源/可信网络相关配置与历史登记凭据
+vendor/argo-fixes/      Argo 源码交接补丁；完整 Go 工程在独立 checkout
+competitors/            Qiyuan 的 Freqtrade、vectorbt、QuantConnect/LEAN 实测
+web/argo-research-audit/ 独立公开研究展示网站源码
+audit/                  原 MA60 v1 审计包与历史生成脚本
+presentations/interim/  中期 PPT 和讲稿；终期要求见 docs
+archive/                早期实验与讨论，不代表当前结论
+build/、.venv/          本机生成目录，不作为源码上传
 ```
 
-The JSON network policy is in `scripts/chainlab-manifest.json`; network ID alone is insufficient, so the verifier also checks the genesis, contract, publisher and transaction evidence.
+已完成：三案例研究与计算对照、单次运行导入、来源检查、统一审核、独立研究交付、区块链存证及接收方审核、本地双语工作台和公网展示。当前是 Argo 外部工作流集成，不声称已开发 Argo 原生 macOS 界面或通用策略平台。
 
-Evidence: [run import](docs/Step5A_单次Argo运行导入与操作指南_20261202.md), [analysis](docs/evidence/step5b1-20261202/), [delivery](docs/evidence/step5b2-20261202/), [receiver/Record 13](docs/evidence/step5b3-20261202/), [Proof-only and tampering experiments](docs/evidence/step5c2-20261203/), [bilingual/history UI](docs/evidence/step5c3-20261203/), [latest handover checks](docs/evidence/final-handover-20261203/README.md).
+待共同确认：跨电脑安装、完整研究材料的公开权限、许可证与最终贡献归属。公开批准目前只覆盖聚合曲线和诊断；原始行情、成交、源码快照及完整 ZIP 不因此自动获准公开。仓库中已跟踪的数据也需要复核，`.gitignore` 不会移除历史。旧交接 PR #3 已合并；本轮改动使用独立分支及新 PR 审阅，不直接合并 master。
 
-## Architecture and directories
+## 文件格式与历史复现
 
-```text
-Argo saved run → run_import → run_analysis → run_delivery → ZIP
-                                                        ↘ optional terminal anchor → external Proof
-Received ZIP + Proof → run_receiver → files / replay / read-only chain → local audit record
-Local HTML/JS ↔ review_server + workbench_api ↔ trusted Python/TypeScript modules
-```
+[格式规则与版本说明](docs/reproducibility.md) 保留历史 v1 例外与 v2 指纹口径。`scripts/check-reproducibility.py` 会重建结果，复现应在隔离副本执行，不覆盖正式材料。
 
-| Location | Role |
-| --- | --- |
-| `final_project/review_server.py` | Official loopback workbench entry, port 8765 |
-| `final_project/workbench*` | UI, language dictionary and controlled backend adapter |
-| `final_project/run_import.py` | Immutable snapshot of one existing run |
-| `final_project/run_analysis.py` | Run-scoped diagnostics and independent replay adapter |
-| `final_project/run_delivery.py` | Frozen single-run delivery, manifest verification and ZIP |
-| `final_project/run_receiver.py` | Fresh receiver-side review using received data and trusted local tools |
-| `final_project/independent_replay.py`, `build_cases.py`, `return_diagnostics.py`, `regime_analysis.py` | Reused calculation and diagnostic implementations |
-| `scripts/`, `contracts/`, `test/` | Existing anchoring, trusted read-only verification and simulated tests |
-| `proofs/`, `config/` | Historical receipts and trusted/configuration metadata |
-| `vendor/argo-fixes/` | Argo patch handover; the full Go engine is a separate checkout |
-| `web/argo-research-audit/` | Separate static public research and browser-verification site |
-| `docs/`, `docs/evidence/` | Handover, scope, historical and current test evidence |
-| `competitors/` | Qiyuan's independent competitor studies; not required to start the workbench |
-| `build/` | Local generated runs, analyses, deliveries and audit records; not a distributable installation dependency |
-
-The older batch implementation remains in `review_workflow.py`, `unified_audit.py`, `research_delivery.py` and related modules. It is not replaced by the run-based UI. Historical regeneration commands are not the normal quick start; use isolated copies for those experiments.
-
-## Tests and maintenance
+## 合约集成与测试
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s final_project -p 'test_*.py'
 bun run build
 bun run typecheck
 bun run test
 ```
 
-The contract test command uses a simulated network, not Chainlab transactions. Some historical integration/browser acceptance tests need authorized local fixtures absent from a clean clone. They are not installation scripts or new-computer certification. Browser evidence distinguishes live queries from saved historical fixtures.
+合约测试使用本地模拟链；`demo:local` 也只是模拟演示，不是 Chainlab 凭据。更多说明见[本地合约集成与来源](docs/chain-integration.md)及[历史验证记录](docs/evidence/2026-11-20-chain-integration.json)。
 
-Back up local `build/` records privately if needed. Do not overwrite a frozen package, manifest or Proof. Do not run historical package generators over registered materials during ordinary setup. Keep byte hashes strict; do not autoformat source exhibits to make a check pass.
+## Chainlab 存证与核验
 
-## Limits, data permission and release status
+历史三个审计包的登记见[测试网结果](docs/chainlab-results.md)；Record #12 对应早期联合交付清单，Record #13 对应旧网络的独立 MA60 交付；旧网络身份变化后，同一清单已在新合约重新登记为 Record #0，旧 Proof 和材料保留不动。当前网站及工作台新网络模式使用 Record #0。旧网络配置见 `scripts/chainlab-manifest.json`；当前恢复模式使用 `scripts/chainlab-recovery-20261203.json`，两者独立保留。
 
-- Replay currently supports the validated MA/EMA/Williams model, BTCUSDT/ETHUSDT, 10,000 shared initial cash, fixed fees/order budget and next-open precision-2 average-cost rules. Generic file verification is broader than replay support.
-- Missing historical build/source evidence stays UNKNOWN or UNVERIFIED. An import-time fingerprint does not establish what binary ran historically.
-- This is an external Argo results workflow, not a new Argo engine, native macOS integration, universal strategy platform or live trading service.
-- Full cross-computer Windows installation is **not yet accepted**. Qiyuan must reproduce it separately; current evidence is local Windows testing.
-- The public static site displays approved research and browser-local verification. It does not run the complete Python reviewer or expose the local development server.
-- Chainlab is a test network. Availability, chain identity and preserved records must be checked at query time.
-- Publication approval currently covers aggregate curves/diagnostics; complete trade ledgers, market data, source exhibits and internal delivery ZIPs require separate approval. Do not publish full `build/` or preview-site assets by default.
-- Existing tracked data and historical Git objects require a team publication review. Ignoring files does not remove them from Git history. No repository-wide open-source license has yet been agreed; do not infer redistribution permission from source availability.
+[历史 Chainlab 命令说明](docs/chainlab-commands.md) 保留供追溯。当前单次交付的日常核验优先使用审核员工作台。不要重复登记现成的 #13，也不要把其他交付的 Proof 用于新版本。
 
-For the shared-repository merge and individual contributions, read [FINAL_HANDOVER.md](docs/FINAL_HANDOVER.md). Competitor research and upstream changes must be retained during integration. No push, merge or history rewrite is performed by these setup instructions.
+三项证据分别回答：研究文件是否匹配清单、清单是否匹配认可的链上历史版本、收到的结果是否匹配独立复算。链上匹配不证明计算正确、历史来源已认证、现实身份或未来收益。
+
+## 演示与协作交接
+
+当前交接入口：[FINAL_HANDOVER.md](docs/FINAL_HANDOVER.md)。历史的[演示与交接说明](docs/演示与交接说明.md)和[文件改动及来源清单](docs/文件改动清单.md)继续保留。存证集成的早期 [PR #1](https://github.com/caraheqy-hub/msbd5017-crypto-quant/pull/1) 已合入共同仓库；上一轮精简交接 PR #3 已合并；本轮 Record #0 分支由双方审阅后决定合并。
+
+
+## Step 8A / 8C：交付体验与本地发布账户
+
+保留上面的共同报告、中文项目说明和公开门户入口。新增功能在本地研究/审核工作台使用，公开门户继续使用已验收的 Record #0 版本。
+
+- **Step 8A**：研究员一键下载含原始 Delivery ZIP 与独立 Proof 的完整 Review Package；审核员直接选择 ZIP，安全解压并复用独立审核。原目录＋Proof 入口仍可使用。
+- **Step 8C**：研究员通过本机 Keystore 的 PRIVATE_KEY 和公开地址配置 ARGO_PUBLISHER_ADDRESS 使用自己的钱包；登记前核对实际签名地址。审核员独立指定预期可信发布者，留空沿用工具默认账户。
+- 新旧 Proof 均可只读核验；Gas Fee 从成功回执计算。登记命令适配 Windows 项目路径与启动工作台的 Python 环境。网页不接收私钥或密码，不发送交易。
+- 用户已验收 Williams14 Record #1 的完整包、172 笔成交和 1,765 日 NAV、错误发布者拒绝及费用显示。第二个真实钱包尚未人工登记；双账户逻辑已通过模拟链测试。
+
+具体使用和限制见 [稳定基线](docs/STEP8_BASELINE.md)、[完整审核包](docs/STEP8A_REVIEW_PACKAGE.md) 与 [本地钱包及独立发布者](docs/STEP8C_LOCAL_PUBLISHER.md)。
+
+升级工作台须重启 Python 服务并在浏览器强制刷新；只刷新网页可能混用旧后端与新页面。

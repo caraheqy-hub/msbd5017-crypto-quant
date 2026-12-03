@@ -31,3 +31,6 @@ venv/
 keystore/
 .keystore/
 *.pending.json
+
+# Local test evidence; do not publish screenshots or execution logs by default
+/local-evidence/

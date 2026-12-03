@@ -14,8 +14,8 @@ describe('Delivery manifest registration (in-memory EVM only)',function(){
    const [signer]=await c.ethers.getSigners();const account=await signer!.getAddress();
    const entry=entryFor(id);const dir=mkdtempSync(join(tmpdir(),'delivery-registry-'));
    const file=join(dir,'delivery-manifest.json');
-   // Recreate exact frozen LF fixture bytes from committed evidence; verification itself never normalizes.
-   writeFileSync(file,readFileSync(join(root,'docs/evidence/step2-20261202/delivery-manifest.json'),'utf8').replace(/\r\n/g,'\n'));
+   // Recreate exact frozen LF fixture bytes from the committed test fixture; verification itself never normalizes.
+   writeFileSync(file,readFileSync(join(root,'test/fixtures/batch-delivery-manifest.json'),'utf8').replace(/\r\n/g,'\n'));
    const bytes=readFileSync(file);const proofFile=join(dir,'manifest.proof.json');
    const proof=await anchorDeliveryWithPolicy(c,file,id,entry,proofFile,await registry.getAddress(),account,requireLocal);
    assert.equal(await registry.recordCount(),1n);assert.equal(proof.sha256,fileHash(file));

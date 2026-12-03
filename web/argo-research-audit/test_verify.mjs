@@ -2,16 +2,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const root=process.cwd(),site=path.join(root,'web/argo-research-audit'),out=path.join(root,'docs/evidence/step3b-20261202');fs.mkdirSync(out,{recursive:true});
+const root=process.cwd(),site=path.join(root,'web/argo-research-audit'),out=path.join(root,'build/qa/website');fs.mkdirSync(out,{recursive:true});
 const {checkManifest,checkDeclaredFiles,verifyChain,hashFile,validateManifest,LIMITS}=await import(pathToFileURL(path.join(site,'dist/preview/verify.js')));
 const {Interface}=await import(pathToFileURL(path.join(site,'dist/preview/vendor/ethers.min.js')));
 const d=JSON.parse(fs.readFileSync(path.join(site,'dist/preview/data/site.json'))),results=[];
+d.trust=d.historical_trust; // Preserve the strict legacy Record12 test policy.
 const record=(name,kind)=>results.push({name,evidence_kind:kind,status:'pass'});
 const manifestBytes=fs.readFileSync(path.join(site,'dist/preview/downloads/delivery-manifest.json'));
 const original=await checkManifest(new File([manifestBytes],'delivery-manifest.json'),d.manifest_sha256);assert.equal(original.status,'MATCH');record('Actual original manifest raw SHA-256','actual files + Web Crypto');
 assert.equal((await checkManifest(new File([manifestBytes,Buffer.from(' ')],'delivery-manifest.json'),d.manifest_sha256)).status,'MISMATCH');record('Whitespace change detected','actual altered copy');
 const altered=JSON.parse(manifestBytes);altered.files[0].sha256='0'.repeat(64);assert.equal((await checkManifest(new File([JSON.stringify(altered)],'delivery-manifest.json'),d.manifest_sha256)).status,'MISMATCH');record('Rehashed file plus edited manifest cannot match original commitment','actual altered manifest');
-const delivery=path.join(root,'build/research-runs',d.delivery_id,'delivery');
+const delivery=path.join(process.env.ARGO_SITE_MATERIALS_ROOT||root,'build/research-runs',d.delivery_id,'delivery');
 function walk(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)])}
 const files=walk(delivery).map(p=>new File([fs.readFileSync(p)],path.relative(delivery,p).split(path.sep).join('/')));
 const complete=await checkDeclaredFiles(original.manifest,files);assert.equal(complete.status,'MATCH');assert.equal(complete.matched,d.manifest_files.length);record('Every actual declared delivery file matches, including executable bytes (not executed)','actual full local delivery + Web Crypto');

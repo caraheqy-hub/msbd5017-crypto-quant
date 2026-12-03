@@ -1,0 +1,240 @@
+{
+  "date": "2026-11-30T03:17:33.323928+00:00",
+  "product_scope": "Native local QuantConnect LEAN, C#; cloud IDE not tested",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_commit": "c1c7ef32ed2cbcf65c7b81ad73d7f70bce97a3fb",
+  "dotnet_sdk": "10.0.401",
+  "source_url": "https://github.com/QuantConnect/Lean/tree/c1c7ef32ed2cbcf65c7b81ad73d7f70bce97a3fb",
+  "algorithm_sha256": "0ebbdb6706d2603978f9d7b7697ad96530cb444671134ac1cc7ad9b0a435b53b",
+  "launcher_sha256": "ac08298b0d0d00189bc6ab803debade2c0b61c73a5ebc971131729e9e239f1e9",
+  "engine_sha256": "9f87e6435845ab905a3d6023286a0aba6cdf39b9256bc06ef2dce47d7ad67978",
+  "algorithm_dll_sha256": "1aa511f33e6655af4cde4ac89cc603706aade9e4d5f53cb3840990715b2d2df3",
+  "input": {
+    "source": "final_project/input/btc_eth_daily.parquet",
+    "sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+    "rows": 3530,
+    "format": "Native LEAN crypto/binance/daily/<ticker>_trade.zip, UTC start timestamps, unscaled OHLCV"
+  },
+  "cases": [
+    {
+      "period": 60,
+      "run": {
+        "period": 60,
+        "run_id": "group27-ma60-e7b397748a6c",
+        "folder": "build/quantconnect-study/group27-ma60-e7b397748a6c",
+        "exit_code": 0,
+        "seconds": 3.871,
+        "status": "pass"
+      },
+      "daily_rows": 1691,
+      "fills": 162,
+      "rejected": 0,
+      "final_value": 23474.8490188773,
+      "total_return": 1.34748490188773,
+      "reconstructed_daily_drawdown": -0.29179466224627804,
+      "native_equity_curve_precise_drawdown": -0.29147584456071174,
+      "sampling_check": {
+        "status": "pass",
+        "max_residual": 4.9970798499998637e-05,
+        "explanation": "Native default equity sample precedes same-time order fees; custom daily snapshot follows orders. Native curve values rounded to 4 decimals."
+      },
+      "native_statistics": {
+        "Total Orders": "162",
+        "Average Win": "7.73%",
+        "Average Loss": "-1.25%",
+        "Compounding Annual Return": "20.238%",
+        "Drawdown": "29.100%",
+        "Expectancy": "0.953",
+        "Start Equity": "10000",
+        "End Equity": "23474.85",
+        "Net Profit": "134.748%",
+        "Sharpe Ratio": "0.941",
+        "Sortino Ratio": "1.206",
+        "Probabilistic Sharpe Ratio": "36.601%",
+        "Loss Rate": "73%",
+        "Win Rate": "27%",
+        "Profit-Loss Ratio": "6.19",
+        "Alpha": "0.169",
+        "Beta": "0.325",
+        "Annual Standard Deviation": "0.26",
+        "Annual Variance": "0.067",
+        "Information Ratio": "0.028",
+        "Tracking Error": "0.411",
+        "Treynor Ratio": "0.752",
+        "Total Fees": "₮818.49",
+        "Estimated Strategy Capacity": "₮18000000.00",
+        "Lowest Capacity Asset": "ETHUSDT 18N",
+        "Portfolio Turnover": "3.35%",
+        "Drawdown Recovery": "423"
+      },
+      "mean_close_exposure": 0.38642440611215023,
+      "first_observation": "2022-03-17T00:00:00.0000000",
+      "last_observation": "2026-11-01T00:00:00.0000000",
+      "account_check": {
+        "status": "pass",
+        "errors": {
+          "cash": 5.4569682106375694e-12,
+          "asset": 7.842847465217018e-16,
+          "nav": 7.275957614183426e-12
+        },
+        "scope": "Given native fills only; not independent signal replay."
+      },
+      "object_store": {
+        "key": "group27-group27-ma60-e7b397748a6c",
+        "saved": true,
+        "restored": true
+      },
+      "chart_names": [
+        "Drawdown",
+        "Portfolio Turnover",
+        "Exposure",
+        "Strategy Equity",
+        "Research",
+        "Capacity",
+        "Assets Sales Volume",
+        "Portfolio Margin",
+        "Benchmark"
+      ],
+      "native_analysis": [
+        {
+          "name": "PortfolioMarginUsageAnalysis",
+          "issue": "The algorithm sometimes only utilizes a small proportion of the margin available.",
+          "sample": "Number of days when the 3-day SMA of the margin usage drops below 50%: 1002",
+          "solutions": [
+            "Adjust the strategy logic or position sizing to utilize more margin.",
+            "If the algorithm logic leads to periods of time when the portfolio sits in cash, consider holding a \"risk-free\" asset during these periods."
+          ]
+        },
+        {
+          "name": "StatisticalSignificanceOfDailyReturnsAnalysis",
+          "issue": "The distribution of the strategy's daily returns in excess of the benchmark's daily returns has a p-value above 0.05. Therefore, we fail to reject the null hypothesis that the mean of this distribution is above zero.",
+          "sample": {
+            "pValue": 0.5
+          },
+          "solutions": [
+            "Try adjusting the trading rules and/or the universe to get a strategy that outperforms the benchmark."
+          ]
+        }
+      ],
+      "automatic_diagnostics_status": "not_validated_missing_SPY",
+      "missing_local_data": [
+        "equity/usa/daily/spy.zip (post-run analysis; console evidence)"
+      ],
+      "native_summary_sha256": "07bb0eabf7403e94acbd122bf95f0219c8c960ed21170765976ad416f5c95404"
+    },
+    {
+      "period": 20,
+      "run": {
+        "period": 20,
+        "run_id": "group27-ma20-e931be425e9b",
+        "folder": "build/quantconnect-study/group27-ma20-e931be425e9b",
+        "exit_code": 0,
+        "seconds": 5.466,
+        "status": "pass"
+      },
+      "daily_rows": 1691,
+      "fills": 370,
+      "rejected": 0,
+      "final_value": 14688.9170416952,
+      "total_return": 0.46889170416952,
+      "reconstructed_daily_drawdown": -0.26837730223337164,
+      "native_equity_curve_precise_drawdown": -0.26822822743954944,
+      "sampling_check": {
+        "status": "pass",
+        "max_residual": 4.999369957658928e-05,
+        "explanation": "Native default equity sample precedes same-time order fees; custom daily snapshot follows orders. Native curve values rounded to 4 decimals."
+      },
+      "native_statistics": {
+        "Total Orders": "370",
+        "Average Win": "5.04%",
+        "Average Loss": "-1.22%",
+        "Compounding Annual Return": "8.659%",
+        "Drawdown": "26.800%",
+        "Expectancy": "0.222",
+        "Start Equity": "10000",
+        "End Equity": "14688.92",
+        "Net Profit": "46.889%",
+        "Sharpe Ratio": "0.478",
+        "Sortino Ratio": "0.623",
+        "Probabilistic Sharpe Ratio": "11.735%",
+        "Loss Rate": "76%",
+        "Win Rate": "24%",
+        "Profit-Loss Ratio": "4.14",
+        "Alpha": "0.046",
+        "Beta": "0.331",
+        "Annual Standard Deviation": "0.257",
+        "Annual Variance": "0.066",
+        "Information Ratio": "-0.272",
+        "Tracking Error": "0.405",
+        "Treynor Ratio": "0.371",
+        "Total Fees": "₮1520.74",
+        "Estimated Strategy Capacity": "₮46000000.00",
+        "Lowest Capacity Asset": "ETHUSDT 18N",
+        "Portfolio Turnover": "7.75%",
+        "Drawdown Recovery": "610"
+      },
+      "mean_close_exposure": 0.36165488986191535,
+      "first_observation": "2022-03-17T00:00:00.0000000",
+      "last_observation": "2026-11-01T00:00:00.0000000",
+      "account_check": {
+        "status": "pass",
+        "errors": {
+          "cash": 1.7280399333685637e-11,
+          "asset": 8.881784197001252e-16,
+          "nav": 2.546585164964199e-11
+        },
+        "scope": "Given native fills only; not independent signal replay."
+      },
+      "object_store": {
+        "key": "group27-group27-ma20-e931be425e9b",
+        "saved": true,
+        "restored": true
+      },
+      "chart_names": [
+        "Drawdown",
+        "Portfolio Turnover",
+        "Exposure",
+        "Strategy Equity",
+        "Research",
+        "Capacity",
+        "Assets Sales Volume",
+        "Portfolio Margin",
+        "Benchmark"
+      ],
+      "native_analysis": [
+        {
+          "name": "PortfolioMarginUsageAnalysis",
+          "issue": "The algorithm sometimes only utilizes a small proportion of the margin available.",
+          "sample": "Number of days when the 3-day SMA of the margin usage drops below 50%: 962",
+          "solutions": [
+            "Adjust the strategy logic or position sizing to utilize more margin.",
+            "If the algorithm logic leads to periods of time when the portfolio sits in cash, consider holding a \"risk-free\" asset during these periods."
+          ]
+        },
+        {
+          "name": "StatisticalSignificanceOfDailyReturnsAnalysis",
+          "issue": "The distribution of the strategy's daily returns in excess of the benchmark's daily returns has a p-value above 0.05. Therefore, we fail to reject the null hypothesis that the mean of this distribution is above zero.",
+          "sample": {
+            "pValue": 0.5
+          },
+          "solutions": [
+            "Try adjusting the trading rules and/or the universe to get a strategy that outperforms the benchmark."
+          ]
+        }
+      ],
+      "automatic_diagnostics_status": "not_validated_missing_SPY",
+      "missing_local_data": [
+        "equity/usa/daily/spy.zip (post-run analysis; console evidence)"
+      ],
+      "native_summary_sha256": "15ff296123071609871b8803e553394e3958b7b514ed2ee6f70ecfc75fca3102"
+    }
+  ],
+  "limitations": [
+    "No cloud IDE, subscriptions, optimization UI, or live trading tested.",
+    "Native immediate model fills at the available completed bar price; no order-book/spread data supplied.",
+    "365 trading days/year and constant zero risk-free rate explicitly configured.",
+    "Optional post-run diagnostic suite additionally requests SPY, which is not supplied; its p-value is not strategy evidence.",
+    "Built-in capacity estimate and alpha are not independently validated.",
+    "Do not rank platforms by returns with unmatched execution, timestamps, fees or quantity conventions."
+  ]
+}

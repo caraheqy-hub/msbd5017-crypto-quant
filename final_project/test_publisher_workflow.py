@@ -17,6 +17,17 @@ B='0x'+'b'*40
 
 
 class PublisherTests(unittest.TestCase):
+    def sample_delivery(self):
+        # Generated binding fixture, not a private run or real-chain Proof.
+        import test_run_delivery as fixtures
+        fixture=fixtures.RunDeliveryTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
+        made=fixture.create();folder=Path(made['directory'])
+        trust=rp.rd.read(profile.trust_path(rp.ROOT))
+        proof=dict(schema='msbd5017.proof.v1',target='run-delivery-manifest',
+                   delivery_id=made['delivery_id'],run_id=made['run_id'],sha256='0x'+made['manifest_sha256'],
+                   chain_id=trust['chain_id'],genesis_hash=trust['genesis_hash'],contract_address=trust['contract_address'],
+                   submitter=trust['expected_account'],record_id='0')
+        return folder,Path(made['zip']),proof
     def test_signing_override_never_becomes_reviewer_default(self):
         default=profile.reviewer_account(wb.ROOT)
         with patch.dict(os.environ,ARGO_PUBLISHER_ADDRESS=B):
@@ -27,10 +38,8 @@ class PublisherTests(unittest.TestCase):
             with self.subTest(value=value),self.assertRaises(ValueError):profile.public_address(value)
 
     def test_proof_self_report_is_not_the_expected_publisher(self):
-        did='delivery-f6c179681c52453ab723feb226fb24d7'
         with patch.dict(os.environ,ARGO_CHAINLAB_PROFILE='recovery-20261203',ARGO_PUBLISHER_ADDRESS=B):
-            folder=rp.ROOT/'build/run-deliveries'/did
-            proof=rp.rd.read(profile.proof_path(rp.ROOT,did))
+            folder,archive,proof=self.sample_delivery()
             self.assertEqual(receiver.proof_binding(folder,proof)['status'],'match')
             self.assertEqual(receiver.proof_binding(folder,proof,B)['status'],'publisher_untrusted')
             proof['submitter']=B
@@ -57,16 +66,14 @@ class PublisherTests(unittest.TestCase):
             self.assertNotIn('RUN_DELIVERY_APPROVAL',env)
 
     def test_zip_can_use_explicit_publisher_without_weaker_checks(self):
-        did='delivery-f6c179681c52453ab723feb226fb24d7'
         with patch.dict(os.environ,ARGO_CHAINLAB_PROFILE='recovery-20261203'),tempfile.TemporaryDirectory() as tmp:
-            folder=rp.ROOT/'build/run-deliveries'/did
-            proof=rp.rd.read(profile.proof_path(rp.ROOT,did));proof['submitter']=B
+            folder,archive,proof=self.sample_delivery();proof['submitter']=B
             # Synthetic Proof for local binding tests only; no real registration claimed.
-            raw=rp.pack(folder,folder.with_suffix('.zip'),json.dumps(proof).encode(),B)
+            raw=rp.pack(folder,archive,json.dumps(proof).encode(),B)
             package=Path(tmp)/'package.zip';package.write_bytes(raw)
             with self.assertRaises(ValueError):rp.unpack(package,Path(tmp)/'receipts')
             result=rp.unpack(package,Path(tmp)/'receipts',B)
-            self.assertEqual(result['delivery_id'],did)
+            self.assertEqual(result['delivery_id'],proof['delivery_id'])
             changed=json.loads(Path(result['proof']).read_bytes());self.assertEqual(changed['submitter'],B)
             self.assertEqual(rp.rd.verify(result['directory'])['status'],'pass')
 

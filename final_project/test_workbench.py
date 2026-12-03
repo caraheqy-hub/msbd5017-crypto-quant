@@ -125,36 +125,46 @@ class WorkbenchTests(unittest.TestCase):
             path.write_text(json.dumps(proof));self.assertIsNone(wb.inspect_received(folder)['matching_proof'])
             proof['submitter']='expected';path.write_text(json.dumps(proof));self.assertEqual(wb.inspect_received(folder)['matching_proof'],proof)
 
+    def sample_delivery(self):
+        # Generated unit fixture; no private run store or real registration is required.
+        import test_run_delivery as fixtures
+        f=fixtures.RunDeliveryTests();f.setUp();self.addCleanup(f.doCleanups)
+        made=f.create();folder=Path(made['directory']);sandbox=f.f.base/'trusted-tool';sandbox.mkdir()
+        trust=wb.rd.read(wb.ROOT/'scripts/chainlab-manifest.json')
+        (sandbox/'scripts').mkdir();(sandbox/'scripts/chainlab-manifest.json').write_text(json.dumps(trust))
+        proof=dict(schema='msbd5017.proof.v1',target='run-delivery-manifest',delivery_id=made['delivery_id'],
+                   run_id=made['run_id'],sha256='0x'+made['manifest_sha256'],record_id='0',
+                   chain_id=trust['chain_id'],genesis_hash=trust['genesis_hash'],
+                   contract_address=trust['contract_address'],submitter=trust['expected_account'])
+        path=sandbox/'proofs/run-deliveries'/(made['delivery_id']+'.proof.json');path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(proof)+'\n',encoding='utf-8')
+        return made,folder,sandbox,path
+
     def test_proof_download_is_managed_bound_and_original_bytes(self):
-        import shutil
-        did='delivery-e4fefeb784984cd9962924a90386280f'
-        trusted=wb.ROOT;store=self.root/'deliveries';folder=store/did
-        shutil.copytree(wb.rd.STORE/did,folder)
-        proof=self.root/'proofs/run-deliveries'/(did+'.proof.json');proof.parent.mkdir(parents=True)
-        original=(trusted/'proofs/run-deliveries'/(did+'.proof.json')).read_bytes();proof.write_bytes(original)
-        (self.root/'scripts').mkdir();shutil.copyfile(trusted/'scripts/chainlab-manifest.json',self.root/'scripts/chainlab-manifest.json')
-        with patch.object(wb,'ROOT',self.root),patch.object(wb.rd,'STORE',store):
+        made,folder,sandbox,proof=self.sample_delivery();did=made['delivery_id'];original=proof.read_bytes()
+        with patch.object(wb,'ROOT',sandbox),patch.object(wb.rr,'ROOT',sandbox),patch.object(wb.rd,'STORE',folder.parent):
             self.assertEqual(wb.proof_download(did),original)
             with self.assertRaises(ValueError):wb.proof_download('../.env')
-            p=json.loads(original);p['delivery_id']='delivery-'+'f'*32;proof.write_text(json.dumps(p))
+            value=json.loads(original);value['delivery_id']='delivery-'+'f'*32;proof.write_text(json.dumps(value))
             with self.assertRaises(ValueError):wb.proof_download(did)
             proof.write_bytes(original);manifest=folder/'delivery-manifest.json';manifest.write_bytes(manifest.read_bytes()+b' ')
             with self.assertRaises(ValueError):wb.proof_download(did)
 
     def test_selected_proof_inspection_has_no_rpc_and_no_implicit_trust_hash(self):
-        did='delivery-e4fefeb784984cd9962924a90386280f';folder=wb.rd.STORE/did
-        token=wb.grant(folder,'delivery')['token'];pt=wb.grant(wb.ROOT/'proofs/run-deliveries'/(did+'.proof.json'),'proof')['token']
+        made,folder,sandbox,proof=self.sample_delivery()
+        token=wb.grant(folder,'delivery')['token'];pt=wb.grant(proof,'proof')['token']
         with patch.object(wb.rr,'chain_check',side_effect=AssertionError('No RPC in inspection')):
             result=wb.work('inspect_proof',wb.prepare('inspect_proof',dict(directory=token,proof=pt)))
         self.assertEqual(result['status'],'match');self.assertFalse(result['rpc_queried']);self.assertNotIn('expected_sha256',result)
         p=wb.prepare('receive',dict(directory=token,proof=pt));self.assertIsNone(p['expected_sha256'])
 
     def test_proof_download_route_and_invalid_paths(self):
-        did='delivery-e4fefeb784984cd9962924a90386280f'
-        status,data=self.request('/api/workbench/proof-download/'+did);self.assertEqual(status,200)
-        self.assertEqual(json.loads(data)['record_id'],'13')
-        self.assertEqual(self.request('/api/workbench/proof-download/../../.env')[0],400)
-        self.assertEqual(self.request('/api/workbench/proof-download/not-an-id')[0],400)
+        made,folder,sandbox,proof=self.sample_delivery();did=made['delivery_id']
+        with patch.object(wb,'ROOT',sandbox),patch.object(wb.rr,'ROOT',sandbox),patch.object(wb.rd,'STORE',folder.parent):
+            status,data=self.request('/api/workbench/proof-download/'+did);self.assertEqual(status,200)
+            self.assertEqual(data,proof.read_bytes())
+            self.assertEqual(self.request('/api/workbench/proof-download/../../.env')[0],400)
+            self.assertEqual(self.request('/api/workbench/proof-download/not-an-id')[0],400)
 
 
 if __name__=='__main__':unittest.main()

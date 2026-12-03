@@ -1,0 +1,20 @@
+[
+  {
+    "file": "freqtrade-output.png",
+    "type": "rendered original CLI output excerpt",
+    "source": "build\\freqtrade-study\\show.log",
+    "source_sha256": "d2f1cac7399f67ca6e333ad7b3168b0b01aab86d354d1a24cd500610a6b4c151"
+  },
+  {
+    "file": "lean-output.png",
+    "type": "rendered original CLI output excerpt",
+    "source": "build\\quantconnect-study\\group27-ma60-e7b397748a6c\\console.log",
+    "source_sha256": "7e020c38adf705cbd8fb278ef88cb69c3a0505750e781e3f4d954bf6f9cefc61"
+  },
+  {
+    "file": "vectorbt-study.png",
+    "type": "project chart of actual vectorbt results",
+    "source": "competitors\\vectorbt\\evidence\\study-overview.png",
+    "source_sha256": "281d28a48bd0ad8d61c40380695fa5a801d8081ce9311e2537d0da3337a8733c"
+  }
+]

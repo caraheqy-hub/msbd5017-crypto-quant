@@ -1,0 +1,145 @@
+{
+  "schema": "group27.extended-case-evidence.v1",
+  "price_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+  "method": "Stable fill order; reconcile every cash balance; next-open prices; 10bp fees; daily close NAV.",
+  "signal_replay_cases": [
+    "ma60",
+    "ema20",
+    "williams14"
+  ],
+  "cases": [
+    {
+      "case": "ma20",
+      "source_relative_path": "Search/02_ma20/btc_eth_daily",
+      "fills": 382,
+      "return_total": 0.25743488018000016,
+      "max_drawdown": -0.3057806653759997,
+      "final_nav": 12574.348801800003,
+      "fees": 1411.8647981999993,
+      "nav_days": 1765,
+      "max_cash_error": 1.0913936421275139e-11,
+      "minimum_cash_after_fill": 769.8928608999963,
+      "order_status_counts": {
+        "FILLED": 382
+      },
+      "ledger_sha256": "f7b10efdab3289ef12e76073b3802f78baca902c1a1846a0517290acc9e53679",
+      "orders_sha256": "2ece7d1000d0d99a8ecfb08078f8d0060a2f5c6f6067769222257288b8636b4c",
+      "stats_sha256": "bd629874381d2183ba2fc6ed247fee07a66195536395611b107bcfa9d89750d9",
+      "validation": "shared-account reconstruction from saved fills"
+    },
+    {
+      "case": "ma60",
+      "source_relative_path": "Search/03_ma60/btc_eth_daily",
+      "fills": 168,
+      "return_total": 1.142806868820001,
+      "max_drawdown": -0.3147815519593289,
+      "final_nav": 21428.068688200012,
+      "fees": 797.6419118000002,
+      "nav_days": 1765,
+      "max_cash_error": 1.4551915228366852e-11,
+      "minimum_cash_after_fill": 884.9485105000008,
+      "order_status_counts": {
+        "FILLED": 168
+      },
+      "ledger_sha256": "dddc328938dec43ccdb8110341d7dd56ee9f9b809063b0c98803fa464a52c1b9",
+      "orders_sha256": "86e9d4b313d195cc9e2a938917af2dde3cfff9a6da6844240b61cc98a9584998",
+      "stats_sha256": "a83af9f2d9320fcf65ac35d94803a5be75d1cda07543389b0e74c3f3cc11ec2d",
+      "validation": "shared-account reconstruction from saved fills"
+    },
+    {
+      "case": "ema20",
+      "source_relative_path": "Search/04_ema20/btc_eth_daily",
+      "fills": 390,
+      "return_total": 0.8926838157599997,
+      "max_drawdown": -0.2800217337475679,
+      "final_nav": 18926.838157599996,
+      "fees": 1854.8188424,
+      "nav_days": 1765,
+      "max_cash_error": 1.6370904631912708e-11,
+      "minimum_cash_after_fill": 793.7474265000014,
+      "order_status_counts": {
+        "FILLED": 390
+      },
+      "ledger_sha256": "8401b143097390435702ac48a1353f4e7ff6d47080c2de0409048632ff7952f0",
+      "orders_sha256": "429d5ecf7af566f8947aa252ec8644a1f4730e9f09a60fcf31afd892057bc567",
+      "stats_sha256": "235b07681aa0268f1d36888c580b7340c82ca008eaec7a1908c6b39d2a80f2f5",
+      "validation": "shared-account reconstruction from saved fills"
+    },
+    {
+      "case": "rsi14",
+      "source_relative_path": "Search/05_rsi14/btc_eth_daily",
+      "fills": 89,
+      "return_total": -0.04879802396999933,
+      "max_drawdown": -0.40702439324287665,
+      "final_nav": 9512.019760300007,
+      "fees": 354.92533970000005,
+      "nav_days": 1765,
+      "max_cash_error": 3.637978807091713e-12,
+      "minimum_cash_after_fill": 857.8579307999998,
+      "order_status_counts": {
+        "FILLED": 89
+      },
+      "ledger_sha256": "85291d934f9e3ecb1e0bd1a0a0de6ac9512f3c1e3aa0b6d419e8c9666b1c7f76",
+      "orders_sha256": "4a6043402670e6d5019fc514b9a487bf9c615372a05461e36590c46aec83b621",
+      "stats_sha256": "32c15385d0d40b9be2b005aad99858643be2a6389fe0cc347e363fa21eab6cdd",
+      "validation": "shared-account reconstruction from saved fills"
+    },
+    {
+      "case": "williams14",
+      "source_relative_path": "Search/06_williams14/btc_eth_daily",
+      "fills": 172,
+      "return_total": 0.5408957559899996,
+      "max_drawdown": -0.40298813699661384,
+      "final_nav": 15408.957559899996,
+      "fees": 999.7537401000001,
+      "nav_days": 1765,
+      "max_cash_error": 1.8189894035458565e-11,
+      "minimum_cash_after_fill": 799.8587892,
+      "order_status_counts": {
+        "FILLED": 172
+      },
+      "ledger_sha256": "974b0b54f31b504b0a5045d1fd732ecfabe3d80ceb60e19cd6c39377398ca906",
+      "orders_sha256": "c0f26528afbe4cc5dc40dc0fc46aa53b812154d8cc484f6aed3ee8a969be0a86",
+      "stats_sha256": "e26dc78e90c7b8a9aad5f4b4b29e22619625a58851244fbb9b4f93c37158c868",
+      "validation": "shared-account reconstruction from saved fills"
+    },
+    {
+      "case": "psy14",
+      "source_relative_path": "Search/07_psy14/btc_eth_daily",
+      "fills": 16,
+      "return_total": 0.6907580703300003,
+      "max_drawdown": -0.3737960628751582,
+      "final_nav": 16907.580703300002,
+      "fees": 90.5295967,
+      "nav_days": 1765,
+      "max_cash_error": 3.637978807091713e-12,
+      "minimum_cash_after_fill": 1279.0476115999982,
+      "order_status_counts": {
+        "FILLED": 16
+      },
+      "ledger_sha256": "57b4f5d2ca45d7155be1a8b0fe6b090054a04fedc7826a14822b97efa08a7142",
+      "orders_sha256": "82803cf151b24e6919d12852e2fba01e3e27de49a6b8ac3c9b2a0961d2e2f925",
+      "stats_sha256": "9621df4084b25703e47607596af9bdc6da272ab864921d887ac6e92344f6d7cb",
+      "validation": "shared-account reconstruction from saved fills"
+    },
+    {
+      "case": "macd",
+      "source_relative_path": "01_macd/btc_eth_daily",
+      "fills": 110,
+      "return_total": 0.4910288506999998,
+      "max_drawdown": -0.45361488711123354,
+      "final_nav": 14910.288506999997,
+      "fees": 388.41289299999994,
+      "nav_days": 1765,
+      "max_cash_error": 9.094947017729282e-12,
+      "minimum_cash_after_fill": 676.0255469000012,
+      "order_status_counts": {
+        "FILLED": 110
+      },
+      "ledger_sha256": "15c812fbfda87c4e6c04905fd4222b7cd525d93be55655b7dc4c1b276cee2f55",
+      "orders_sha256": "d0c0c5243c7ca4180bec16389bb1daa6f033de2b7dae8abd417d0935669eca6f",
+      "stats_sha256": "c25e2ece0867982bab89f23cf1e3978fd19ab9bd2913ea33f4f0458d579cedde",
+      "validation": "shared-account reconstruction from saved fills"
+    }
+  ]
+}

@@ -1,0 +1,815 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+% Fonts distributed with TeX Live; compile with XeLaTeX.
+\setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,
+  ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[
+  BoldFont=lmsans10-bold.otf,
+  ItalicFont=lmsans10-oblique.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[
+  BoldFont=FandolSong-Bold.otf,
+  ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{graphicx,array,longtable,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{caption,float,fvextra,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Argo 加密策略研究与审核工作台},pdfauthor={HE Qiyuan and ZHANG Xinyue}}
+\usepackage{bookmark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.15}
+\setlength{\emergencystretch}{4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.3}
+\arrayrulecolor{gray!45}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{目录与章节分工}
+\renewcommand{\figurename}{图}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MSBD5017 \quad Group 27}
+\fancyhead[R]{\small 小组报告协作稿}
+\fancyfoot[L]{\scriptsize HE Qiyuan / ZHANG Xinyue}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\Urlmuskip=0mu plus 1mu
+\begin{document}
+
+\thispagestyle{empty}\begin{center}\vspace*{15mm}{\LARGE\bfseries Argo 加密策略研究与审核工作台\par}\vspace{8mm}\end{center}
+MSBD5017 Final Project Technical Report
+
+
+Group 27 小组报告协作稿
+
+
+成员 HE Qiyuan 与 ZHANG Xinyue
+
+
+版本日期 2026年12月4日
+
+
+本报告按小组共同成果编写。HE Qiyuan主写产品需求、量化研究、收益分析及竞品实测；ZHANG Xinyue主写工作台技术实现、链上集成、安全与工程测试。技术部分已依据现有代码和交接材料整理为初稿，交由ZHANG Xinyue补充和修改。
+
+
+\clearpage{\small\setlength{\parskip}{0pt}\tableofcontents}\clearpage
+
+\section*{I Executive Summary and Problem Statement}
+\addcontentsline{toc}{section}{I Executive Summary and Problem Statement}
+
+\subsection*{1.1 项目摘要}
+\addcontentsline{toc}{subsection}{1.1 项目摘要\quad [Qiyuan主写]}
+
+本项目基于Argo开发加密策略研究与审核工作台。研究者完成回测后，可以导入一次运行，查看收益的年度分布、资金仓位、交易成本和利润集中度，使用独立程序重算信号与成交，并生成固定版本的研究交付包。审核者收到材料后，分别检查文件、计算结果和链上登记版本。
+
+
+项目来自我们使用Argo进行BTC和ETH日线回测的实际经历。研究过程中，我们定位并修正了EMA历史窗口、现金更新、手续费校验、账户估值和数量精度等问题，补充下一根K线开盘成交选项；随后把分析、复算和交付检查组织为可操作的工作台。
+
+
+目前系统包含本地研究员和审核员两种模式，以及公开研究展示网站。三组固定案例共完成730笔成交和5295个每日组合净值的独立核对。扩展实验另包含MA20、MACD、RSI14和PSY14，以及四组均线参数检查。网站可以展示分析结果，运行公开样例文件检查，并只读核对登记版本。[1–5]
+
+
+\subsection*{1.2 具体问题}
+\addcontentsline{toc}{subsection}{1.2 具体问题\quad [Qiyuan主写]}
+
+回测研究通常经历准备行情、确定交易规则、运行模拟、分析结果和交付材料几个步骤。Argo已经提供引擎、指标、图表、成交记录、日志和项目保存等基础功能。[6] 我们的任务集中在研究者和审核者需要继续完成的检查。
+
+
+首先，策略公式、成交方式和账户处理需要相互对应。使用当日收盘信息生成信号时，需要选择信号确定之后的成交价格；连续买单需要使用已更新的现金；手续费需要进入买入资金校验。任何一步与研究假设不一致，都可能影响后续数量和净值。
+
+
+其次，一条收益曲线需要进一步解释。MA60案例全期收益为+114.28\%，但它平均收盘仓位只有37.85\%，759天收盘空仓，利润还集中在少数交易回合。研究者需要知道这些特点，才能理解策略在不同年份和行情中的表现。
+
+
+最后，研究交付需要明确文件和版本关系。审核者要知道收到的是哪次运行，使用了哪份行情和规则，以及后续修改是否改变了当初交付的内容。独立复算和文件检查需要在接收者自己的环境中完成。
+
+
+\subsection*{1.3 解决方案及贡献}
+\addcontentsline{toc}{subsection}{1.3 解决方案及贡献\quad [Qiyuan主写]}
+
+我们围绕一次Argo运行连接三个环节：计算检查、收益诊断和研究交付。计算检查从行情和规则重算信号及成交；收益诊断展示收益形成过程；研究交付固定材料并关联版本证明。链上保存交付清单的摘要，实际研究文件按授权保存在链下。
+
+
+针对Argo的具体增量包括：本地计算修正与回归测试；统一共享账户和基准分析；独立信号重放；单次运行导入、来源检查和历史记录；研究交付包、链上登记与接收方审核。现有Argo的图表、指标和记录继续作为基础能力使用。
+
+
+\subsection*{1.4 目标用户}
+\addcontentsline{toc}{subsection}{1.4 目标用户\quad [Qiyuan主写]}
+
+首批目标用户是使用Argo的小型加密研究团队、课程研究者及开源策略协作者。研究员使用分析功能解释结果；团队审核者和外部研究接收者使用独立工具复核材料；平台开发者使用最小复现和回归测试确认修改效果。
+
+
+\subsection*{1.5 成员贡献}
+\addcontentsline{toc}{subsection}{1.5 成员贡献\quad [共同确认]}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20561\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.42056\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.37383\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{成员} & \textbf{主要交付} & \textbf{本报告中的对应内容} \\ \hline
+HE Qiyuan & 产品需求、策略研究与统一分析口径、独立参考计算与对账、收益诊断、竞品实测、研究文档及部分平台问题定位与修正 & 需求与产品设计、研究实验、诊断解读、竞品和业务分析 \\ \hline
+ZHANG Xinyue & 本地工作台和公开网站、运行与交付流程工程化、合约及链上集成、接收审核、安全处理及相关工程测试 & 系统实现、界面、链上核验和工程测试 \\ \hline
+双方协作 & 功能讨论、交叉复核、材料交接和演示 & 端到端流程与验收 \\ \hline
+\end{tabular}
+\end{table}
+
+本报告将两人的研究与工程工作写在同一条流程中：HE Qiyuan解释需求、研究方法和分析结果，ZHANG Xinyue说明界面、运行交付、链上核验与安全实现。第三章的工程段落为协作初稿，由ZHANG Xinyue修改定稿。
+
+
+\section*{II Business and Market Analysis}
+\addcontentsline{toc}{section}{II Business and Market Analysis\quad [Qiyuan主写]}
+
+\subsection*{2.1 用户需求与使用场景}
+\addcontentsline{toc}{subsection}{2.1 用户需求与使用场景\quad [Qiyuan主写]}
+
+研究员的主要需求是解释结果。例如，策略总收益领先基准，可能与某些下跌年份持有现金有关，也可能依赖少数盈利回合。用户需要将这些特征与参数、费用和仓位放在一起分析。
+
+
+内部审核者关注可复算的研究材料：哪些规则被执行、订单资金是否正确、结果与来源是否对应。外部接收者还需要独立的交付版本参照，便于在双方各自保存文件的情况下确认同一份研究。
+
+
+我们将这些需求转化为四项用户任务：选中一次运行；解释收益和交易；生成明确版本；收到材料后独立检查。工作台围绕任务组织入口，将原本分散的脚本和文件关联起来。
+
+
+研究员的典型操作是：选中MA60的一次运行，检查\nolinkurl{BTC/ETH}、费用和成交方式，打开分析页，先看净值与基准，再看年度差异、仓位和前五笔利润集中度，最后选择同一运行和分析记录生成交付包。
+
+
+审核员的典型操作是：收到解压后的交付目录和Proof，选择材料，运行文件、计算和版本检查，定位差异，再保存自己的审核记录。两个角色通过固定材料衔接，研究过程和审核过程各自保留记录。
+
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20561\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.42056\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.37383\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{用户任务} & \textbf{界面操作} & \textbf{得到的结果} \\ \hline
+明确研究对象 & 选择或导入一次Argo运行 & 参数、时间、来源文件与运行记录 \\ \hline
+解释收益 & 打开Return Diagnostics & 基准、年度、状态、仓位、成本及集中度 \\ \hline
+检查交易计算 & 运行Independent Replay & 成交和每日净值的逐项比较 \\ \hline
+固定交付版本 & 选择Run与Analysis后创建交付 & 独立ZIP和文件清单 \\ \hline
+审核收到的研究 & 选择材料及Proof后开始检查 & 文件、计算、登记版本分别显示结果 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{2.2 目标市场与初期规模}
+\addcontentsline{toc}{subsection}{2.2 目标市场与初期规模\quad [Qiyuan主写]}
+
+量化研究工具已有个人、团队和机构使用场景。QuantConnect官方介绍列出100多只基金及10多个资产类别的应用；其产品提供研究、回测、团队协作和企业部署等服务。[7–8] 这些信息说明相邻市场中已经存在对研究基础设施的机构需求。
+
+
+本项目的进入点是Argo用户及相近的小型研究团队。初期采用可接触团队数、每团队席位和假设服务价格估算试点规模，便于与产品开发和支持成本对应。
+
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{试点情景} & \textbf{团队数} & \textbf{每团队席位} & \textbf{假设每席位月费} & \textbf{年度收入规模} \\ \hline
+小范围试用转付费 & 10 & 3 & 10美元 & 3,600美元 \\ \hline
+初期团队服务 & 30 & 3 & 20美元 & 21,600美元 \\ \hline
+扩展团队服务 & 100 & 5 & 30美元 & 180,000美元 \\ \hline
+\end{tabular}
+\end{table}
+
+表中团队数、席位数和价格均为商业规划假设，年度收入按团队数×席位×月费×12计算。接下来通过Argo用户试用、团队访谈和付费意愿调查细化这些假设。产品首先验证研究交付需求，再决定服务规模和定价。
+
+
+\subsection*{2.3 价值主张}
+\addcontentsline{toc}{subsection}{2.3 价值主张\quad [Qiyuan主写]}
+
+对研究员，工作台提供对照一致的分析：同一账户净值、同一买入持有基准，以及年度、状态、仓位、成本和集中度。对审核者，工作台提供可重复执行的检查和具体异常位置。对双方协作，固定交付包把运行、分析和材料关联到同一版本。
+
+
+后续用户试用将记录完成一次审核的步骤数、所需时间、需要询问发送者的次数，以及异常材料能否被定位。它们能直接反映工作台对研究交接的帮助。
+
+
+\subsection*{2.4 竞品选择和实际比较}
+\addcontentsline{toc}{subsection}{2.4 竞品选择和实际比较\quad [Qiyuan主写]}
+
+我们实际体验了Freqtrade、vectorbt社区版及QuantConnect官方LEAN本地引擎。比较任务包括运行相近策略、查看交易与费用、保存结果、处理参数和重建账户。各实验记录版本、环境、命令和输出。[9–11]
+
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.19672\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.18033\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.32787\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29508\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{工具} & \textbf{实测入口} & \textbf{已体验的功能} & \textbf{对本项目的启发} \\ \hline
+Argo & Go框架及保存结果 & 指标、策略运行、图表、成交、日志、统计与项目记录 & 基础研究能力直接复用 \\ \hline
+Freqtrade 2026.10 & 命令行 & \nolinkurl{MA60/MA20/EMA20}回测、信号分析、历史结果、前视样本和预热检查 & 将交易分析与检查工具放到明确入口 \\ \hline
+vectorbt community 1.2.2 & Python API & MA参数批次、共享现金、仓位、成本、交互图表和保存重开 & 结果分析可围绕同一组合对象展开 \\ \hline
+QuantConnect LEAN & 本地C\#引擎 & 原生订单、Binance费用、统计图表、滚动结果与Object Store & 明确时间、费用和数据保存语义 \\ \hline
+本项目 & Argo外部工作台 & 单次运行、统一诊断、独立复算、固定交付和版本核验 & 连接研究者与接收审核者的操作流程 \\ \hline
+\end{tabular}
+\end{table}
+
+Freqtrade的MA60交易分析导出了83个已平仓回合，10笔样本的前视检查未发现偏差；EMA预热实验使用20、60、120和240根历史。vectorbt对\nolinkurl{MA54/60/66/75}进行批次计算，并实际演示共享资金的币种处理顺序影响分配。LEAN实测进一步显示买入手续费可以按币本位扣除，需要在数量和账户处理中正确对应。
+
+
+这些实验帮助我们将增量集中在Argo使用流程的具体任务上。各工具的执行起点、精度、费用和末期处理分别记录，产品比较主要看任务和操作。QuantConnect的实测环境为官方LEAN本地C\#引擎。[11]
+
+
+\subsection*{2.4.1 竞品实测材料与产品启发}
+\addcontentsline{toc}{subsection}{2.4.1 竞品实测材料与产品启发\quad [Qiyuan主写]}
+
+\textbf{Freqtrade。} 我们用命令行完成三种策略回测、历史结果读取和MA60信号分析。下面摘录保存的原生输出，展示其已有回测统计。产品上的启发是将运行选择、结果查看和交易分析做成相互关联的入口。
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.47\textheight,keepaspectratio]{images/freqtrade-output.png}
+\caption{Freqtrade 2026.10的backtesting-show原始日志摘录，按原文排版。MA60统计包含83个交易回合。原始记录保存在\nolinkurl{build/freqtrade-study/show.log}，对应实测说明见\nolinkurl{competitors/freqtrade/README.md}。}
+\end{figure}
+
+\textbf{vectorbt。} 参数批次和共享现金实验让我们看到了同一规则不同周期的收益、净值和仓位变化。研究者可以围绕同一组合对象导出结果，再继续计算自己需要的诊断。
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.47\textheight,keepaspectratio]{images/vectorbt-study.png}
+\caption{本项目根据vectorbt实测输出绘制的实验图，依次展示\nolinkurl{MA54/60/66/75}、MA60与基准净值，以及每日收盘仓位。运行使用vectorbt社区版1.2.2，2022年3月17日至2026年10月31日，各周期组内共享资金。}
+\end{figure}
+
+\textbf{QuantConnect LEAN。} 我们在本机运行官方C\#引擎，检查成交、费用、组合统计和Object Store保存读取。下图是保存的原生统计输出摘录。它促使我们在Argo工作台中把手续费、数量和日频净值的采样时点明确列出。
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.47\textheight,keepaspectratio]{images/lean-output.png}
+\caption{QuantConnect官方LEAN本地C\#实测的原始统计日志摘录。输出记录162笔订单，以及费用和账户统计；结果对应本次LEAN配置。原始文件为\nolinkurl{build/quantconnect-study/group27-ma60-e7b397748a6c/console.log}。}
+\end{figure}
+
+三个竞品实测之后，我们将产品重点放在一次Argo运行的研究交接：把分析、独立复算、来源检查和交付版本放到连续操作中。这样可以直接利用成熟引擎的基础能力，同时让审核任务更容易完成。
+
+
+\subsection*{2.5 差异化与增长方式}
+\addcontentsline{toc}{subsection}{2.5 差异化与增长方式\quad [Qiyuan主写]}
+
+我们的差异化是把研究分析、独立计算检查和交付版本审核组织成连续流程。用户可以从一次运行进入分析，再将同一组材料交给另一人复查。平台修正和参考实现也为这一流程提供了具体案例。
+
+
+初期增长以开源示例和小范围试用为主。先邀请Argo用户完成一项真实审核任务，记录步骤与反馈，再整理成可向上游提交的问题和改进。后续可围绕团队部署、长期记录维护和支持服务提供付费方案，研究与审核核心逻辑保持可复查。
+
+
+\section*{III Technical Solutions and Design}
+\addcontentsline{toc}{section}{III Technical Solutions and Design}
+
+\subsection*{3.1 系统整体结构　Xinyue初稿}
+\addcontentsline{toc}{subsection}{3.1 系统整体结构\quad [Xinyue修改初稿]}
+
+系统由Argo执行层、本地研究与审核工作台、链下交付材料、链上登记合约和公开网站组成。Argo产生原始运行结果；工作台导入结果与来源，调用诊断和参考程序；交付模块固定材料；审核端重新检查收到的内容；网站展示批准公开的研究汇总和样例核验。
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=12mm and 12mm,box/.style={draw=gray!60,fill=blue!3,rounded corners=1pt,text width=36mm,minimum height=15mm,align=center,font=\small},arr/.style={-{Stealth[length=2mm]},gray!75}]
+\node[box] (argo) {Argo回测\\原始运行结果};
+\node[box,right=of argo] (work) {本地工作台\\导入 分析 复算};
+\node[box,right=of work] (package) {固定交付包\\材料及清单};
+\node[box,below=of argo] (public) {公开研究页\\聚合结果展示};
+\node[box,below=of work] (review) {接收方审核\\文件 计算 版本};
+\node[box,below=of package] (chain) {链上登记\\摘要及记录};
+\draw[arr] (argo)--(work);\draw[arr] (work)--(package);
+\draw[arr] (work.south west)--(public.north east);
+\draw[arr] (package.south west)--(review.north east);
+\draw[arr] (package)--(chain);\draw[arr] (chain)--(review);
+\end{tikzpicture}
+\end{figure}
+
+本地工作台默认运行在127.0.0.1:8765，提供研究员和审核员两种模式；公开网站独立部署。完整行情、策略和账本按授权用于本地计算，公网主要展示聚合数据和公开核验材料。[1–2]
+
+
+\subsection*{3.2 原有能力与本项目模块　Xinyue初稿}
+\addcontentsline{toc}{subsection}{3.2 原有能力与本项目模块\quad [Xinyue修改初稿]}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20561\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.42056\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.37383\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{模块} & \textbf{主要文件或组件} & \textbf{职责} \\ \hline
+回测执行 & Argo Go框架与本地修复补丁 & 计算指标、处理订单和账户 \\ \hline
+运行导入 & run\_import.py & 保存原运行、配置、文件快照和摘要 \\ \hline
+收益诊断 & return\_diagnostics.py、regime\_analysis.py & 年度、基准、状态、仓位、费用和集中度 \\ \hline
+独立复算 & independent\_replay.py、run\_analysis.py & 从行情和规则生成信号、成交及净值 \\ \hline
+研究交付 & run\_delivery.py & 绑定运行和分析，生成清单及独立ZIP \\ \hline
+接收审核 & run\_receiver.py & 使用收到的材料重新检查和复算 \\ \hline
+本地界面 & review\_server.py、workbench\_api.py及前端 & 双角色、双语、历史及任务操作 \\ \hline
+链上登记与核验 & BacktestRegistry.sol及TypeScript脚本 & 登记摘要、读取记录、检查Proof绑定 \\ \hline
+公开门户 & \nolinkurl{web/argo-research-audit} & 研究展示、比较和浏览器样例核验 \\ \hline
+\end{tabular}
+\end{table}
+
+Argo原有指标、图表和项目记录继续使用。我们在外部工作台中补充统一分析、独立参考验证和交付审核入口，并通过源码补丁交接平台修改。[1、6、12]
+
+
+\subsection*{3.3 计算问题及修改　共同复核}
+\addcontentsline{toc}{subsection}{3.3 计算问题及修改\quad [共同复核]}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20561\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.42056\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.37383\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{问题} & \textbf{触发方式和影响} & \textbf{修改及检查} \\ \hline
+EMA取数窗口 & 只取period根初始化后，递推循环无后续数据 & 扩大历史窗口；核对EMA与MA及预热路径 \\ \hline
+现金更新 & 成交后后续订单继续使用旧现金 & 成功成交后同步现金及BuyingPower \\ \hline
+含费资金校验 & 本金够支付，加入手续费后超额 & 预算和实际成交检查本金加费用 \\ \hline
+多币种Equity & 账户估值与共享现金及持仓市值定义不一致 & 用现金加各币持仓市值核对 \\ \hline
+数量精度 & 浮点残差使0.09向下截为0.08 & 调整边界处理并加入高精度回归 \\ \hline
+收盘信号成交方式 & 信号在K线结束确定，需要随后成交模型 & 增加下一根K线开盘成交选项 \\ \hline
+\end{tabular}
+\end{table}
+
+手续费问题可以用一个简单例子说明：账户现金1000 USDT，订单买入10个单位，每单位100 USDT，手续费0.1\%另从USDT扣除。本金1000、手续费1，所需现金1001。修改后在实际成交时按最终价格计算总额，资金不足则拒单。仓位预算也可以预留费用：1000÷1.001约为999.001的本金预算，之后再按数量精度取整。预算调整由策略决定，拒单保护由引擎执行。
+
+
+这项测试在补丁中对应 \nolinkurl{TestFeeMakesAffordableOrderUnaffordable}，模拟下一根价格100时本金恰好等于现金、费用导致超额的情况。[12] 当前案例采用手续费另从USDT扣除的模型；其他扣费币种在各平台适配中处理。
+
+
+加密市场连续交易，本项目的日线“开盘”是UTC日线区间起始价。例如，当日收盘110、指标100，收盘后规则确定买入；程序把市价单交给下一根K线，使用其起始价模拟成交。该选项目前作用于市价单，限价单继续按现有\nolinkurl{High/Low}触发规则处理。
+
+
+\subsection*{3.4 运行导入与来源检查　Xinyue初稿}
+\addcontentsline{toc}{subsection}{3.4 运行导入与来源检查\quad [Xinyue修改初稿]}
+
+研究员选择直接包含stats.yaml的目录，并关联行情、策略源码以及可选的WASM和引擎文件。系统保存原生运行ID、执行时间、导入时间、配置、路径与文件摘要。
+
+
+运行、分析和交付分别保存。重复导入同一次运行会保留独立导入记录；每次分析也取得单独ID。用户选择要查看或交付的版本，界面显示对应材料。
+
+
+分析前后检查输入与工具指纹。文件变化时，旧记录继续保存，界面显示stale并提示重新检查。导入时收集的来源身份及历史构建信息单独列出，便于后续补充执行时记录。[1–2]
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.47\textheight,keepaspectratio]{images/researcher-en.png}
+\caption{同学提供的本地Researcher Workspace截图。左侧按实验与来源、收益诊断、审核与交付组织三步操作。截图由ZHANG Xinyue实现并提供；HE Qiyuan在本报告说明对应需求和研究分析用途。}
+\end{figure}
+
+\subsection*{3.5 研究数据与交易模型}
+\addcontentsline{toc}{subsection}{3.5 研究数据与交易模型\quad [Qiyuan主写]}
+
+行情使用BTCUSDT和ETHUSDT日线，2022年1月1日至2026年10月31日，共1765天、3530条币种日线。来源文件SHA-256记录在实验与交付清单中。
+
+
+两个币共用10000 USDT。每次买入按信号时可用现金的45\%和当时收盘价确定数量，向下保留两位小数；订单在下一根日线开盘执行，并按实际成交价格检查现金和费用。卖出按规则关闭该币已有持仓。手续费单边0.1\%，组合每天按现金加持仓收盘市值估值。[3–4]
+
+
+共享现金下，同一时点订单处理顺序会影响后续可用资金；参考实现保留案例中的币种顺序和原账本同时间戳顺序。成交账本稳定排序后逐笔核对现金，日末重建组合净值。
+
+
+\subsection*{3.6 收益诊断方法}
+\addcontentsline{toc}{subsection}{3.6 收益诊断方法\quad [Qiyuan主写]}
+
+\textbf{统一基准。} 初始本金在首个日线开盘等分买入BTC和ETH，买入费用进入预算，之后持有。基准全期收益为+14.50\%。策略与基准的收益率差以百分点表示，另可展示期末财富比。
+
+
+\textbf{年度对照。} 当年最后一天净值除以上年最后一天净值减一，首年使用10000初始资金。各年收益连乘后应与全期收益一致；2026年的统计截至10月31日。
+
+
+\textbf{近期市场状态。} 第t日标签使用截至t-1的BTC收盘价，计算过去30天收益；超过10\%为近期上涨，低于-10\%为近期下跌，其余为震荡。前31天单列，三类天数分别445、329、960。标签描述近期行情，之后的交易日可以继续上涨或反弹。
+
+
+\textbf{仓位和空仓。} 每日收盘仓位按持仓市值除以账户净值计算；按日期统计收盘有仓或空仓。损益解释另外重放开盘前已有持仓和当日成交后的持仓，分解隔夜及日内价格变化。
+
+
+\textbf{价格和费用。} 将价格变动产生的损益与手续费分别记录，核对“价格损益-手续费=净值变化”。状态表按日均收益贡献展示，费用以扣减项解释。
+
+
+\textbf{利润集中度。} 将完整已平仓交易回合按扣除买卖费用后的净利润排序，计算前N个盈利回合占已平仓净利润，以及占全部盈利回合利润的比例。未平仓损益另列，并与期末账户利润对账。
+
+
+\subsection*{3.7 主案例结果及解释}
+\addcontentsline{toc}{subsection}{3.7 主案例结果及解释\quad [Qiyuan主写]}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{主案例} & \textbf{独立核对成交} & \textbf{每日净值数} & \textbf{全期收益} & \textbf{最大日频回撤} \\ \hline
+MA60 & 168 & 1765 & +114.28\% & -31.48\% \\ \hline
+EMA20 & 390 & 1765 & +89.27\% & -28.00\% \\ \hline
+Williams14 & 172 & 1765 & +54.09\% & -40.30\% \\ \hline
+\end{tabular}
+\end{table}
+
+MA60用于检查简单趋势规则、次根成交和账户变化；EMA20用于检查历史窗口、初始化和递推；Williams14用于检查高低区间和阈值信号。这些案例经过历史探索后固定，用于工作台功能与计算一致性验收。[3–4]
+
+
+独立程序从行情和规则开始模拟，完成后再读取Argo账本比较。三组数量、价格和费用逐笔一致；现金最大差分别约1.46e-11、1.64e-11和1.82e-11 USDT，每日净值最大差均约1.1e-11 USDT以内。
+
+
+EMA20按当前修复版的具体窗口处理：历史不足60根时回退最近20根SMA；满60根后，以最近60根中的前20根均值初始化，再递推后40根。参考实现采用相同约定，得到390笔成交。
+
+
+MA60的年度分析显示，2022、2025及2026年阶段领先基准，2023、2024年落后。年度表让研究者直接看到收益差随行情变化的情况。
+
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.19672\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.18033\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.32787\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29508\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{年度} & \textbf{MA60} & \textbf{买入持有基准} & \textbf{收益差} \\ \hline
+2022 & -26.84\% & -65.87\% & +39.03个百分点 \\ \hline
+2023 & +60.52\% & +124.73\% & -64.22个百分点 \\ \hline
+2024 & +30.17\% & +90.98\% & -60.80个百分点 \\ \hline
+2025 & +26.15\% & -7.77\% & +33.92个百分点 \\ \hline
+2026至10月31日 & +11.10\% & -15.25\% & +26.36个百分点 \\ \hline
+\end{tabular}
+\end{table}
+
+MA60平均收盘仓位37.85\%，759天收盘空仓，84个完整回合中前五个盈利回合贡献约11792.55 USDT，占已平仓净利润103.19\%；其余79个回合合计约-364.48 USDT。研究者由此可同时看到持有现金的作用、年度差异和利润集中程度。
+
+
+三案例在“近期下跌”状态下的开盘持仓特点也不同，展示了同一市场标签下的不同资金使用方式：
+
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20561\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.42056\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.37383\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{案例} & \textbf{329天中有仓天数} & \textbf{平均开盘成交后敞口} \\ \hline
+MA60 & 11 & 1.52\% \\ \hline
+EMA20 & 27 & 5.43\% \\ \hline
+Williams14 & 303 & 61.26\% \\ \hline
+\end{tabular}
+\end{table}
+
+这个表用于结合价格损益和费用解释账户收益。近期下跌标签对应过去行情，在这些日期之后基准仍可能反弹。
+
+
+\subsection*{3.7.1 收益分析demo及操作解释}
+\addcontentsline{toc}{subsection}{3.7.1 收益分析demo及操作解释\quad [Qiyuan主写]}
+
+研究者打开Research并选择MA60，先查看净值和回撤。绿色曲线是MA60，蓝色是同一套买入持有基准；下面的回撤图显示账户距此前最高净值的下降幅度。
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.47\textheight,keepaspectratio,trim=280bp 92bp 55bp 0bp,clip]{images/research-nav-drawdown.jpg}
+\caption{2026年12月4日公开Research页面实拍，截取MA60净值和日频回撤区域。图表使用已保存的1765天分析结果，页面由ZHANG Xinyue实现。}
+\end{figure}
+
+接着打开仓位与集中度区域。MA60平均收盘仓位37.85\%，759天收盘空仓，前五个盈利回合占已平仓净利润103.19\%。这些数字帮助研究者理解：账户持有现金的时间较长，盈利也集中在少数回合。
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.47\textheight,keepaspectratio,trim=295bp 197bp 70bp 65bp,clip]{images/research-exposure-concentration.jpg}
+\caption{MA60的执行假设、买入持有基准、平均收盘仓位、空仓天数和利润集中度。需求与统计口径由HE Qiyuan整理，界面由ZHANG Xinyue实现。}
+\end{figure}
+
+最后查看年度和近期状态对照。2023、2024年MA60落后基准，2022、2025和2026年阶段领先。状态表再结合仓位与成本，帮助解释同一规则在不同近期行情中的资金使用方式。
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.47\textheight,keepaspectratio,trim=295bp 7bp 70bp 75bp,clip]{images/research-annual-state.jpg}
+\caption{公开Research页面的年度收益和市场状态表。图中Annual return attribution对应本报告的年度收益对照；状态表Mean exposure采用平均收盘仓位。截图保留页面当时的文字，方法定义见3.6。}
+\end{figure}
+
+这段demo将“总收益是多少”展开为几项可以检查的问题：在哪些年份领先、投入多少资金、空仓多久、费用多少、利润靠哪些回合。研究者可以据此决定下一步做新时段、参数或成本实验。
+
+
+\subsection*{3.8 扩展策略与参数实验}
+\addcontentsline{toc}{subsection}{3.8 扩展策略与参数实验\quad [Qiyuan主写]}
+
+早期回测除三个主案例外，还运行了MA20、MACD、RSI14和PSY14。2026年12月3日重新读取七组保存账本，按稳定顺序核对每笔现金、开盘成交价和0.1\%费用，再构建每日组合净值。七组共1327笔成交，均完成该账户重建检查。[5]
+
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{扩展案例} & \textbf{覆盖的研究特点} & \textbf{成交笔数} & \textbf{全期收益} & \textbf{最大日频回撤} \\ \hline
+MA20 & 与MA60比较周期和交易频率 & 382 & +25.74\% & -30.58\% \\ \hline
+MACD \nolinkurl{12/26/9} & 复合指标与交叉信号 & 110 & +49.10\% & -45.36\% \\ \hline
+RSI14 & 振荡阈值规则与负收益输出 & 89 & -4.88\% & -40.70\% \\ \hline
+PSY14 & 稀疏信号 & 16 & +69.08\% & -37.38\% \\ \hline
+\end{tabular}
+\end{table}
+
+三个主案例完成了从行情生成信号的独立复算；其他四组本轮完成的是给定成交后的账户重建。接下来可按MACD复合信号、RSI阈值和PSY稀疏成交顺序增加信号适配，接入相同的诊断与交付流程。
+
+
+参数实验使用Python参考程序运行\nolinkurl{MA54/60/66/75}，按各周期的历史需求预热。MA60先与固定案例一致，再比较附近参数的结果。[13]
+
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.16667\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{均线周期} & \textbf{全期收益} & \textbf{最大日频回撤} & \textbf{成交笔数} & \textbf{费用 USDT} \\ \hline
+54 & +144.03\% & -30.89\% & 162 & 946.67 \\ \hline
+60 & +114.28\% & -31.48\% & 168 & 797.64 \\ \hline
+66 & +98.21\% & -31.18\% & 162 & 788.57 \\ \hline
+75 & +60.48\% & -38.49\% & 150 & 636.54 \\ \hline
+\end{tabular}
+\end{table}
+
+结果说明周期变化会改变交易、费用和收益。该实验使用已观察的历史数据，适合作为参数敏感性演示。新的时间区间与更丰富执行成本将在后续研究中加入。
+
+
+\subsection*{3.9 新运行与边界测试　Xinyue初稿}
+\addcontentsline{toc}{subsection}{3.9 新运行与边界测试\quad [Xinyue修改初稿]}
+
+工作台测试另外生成2024年1月开始的65天双币行情，使用MA3和独立构造的成交表，检查新日期、新周期和不同成交数量的运行能否被导入和分析。该数据为合成测试夹具，用于验证流程适配。[14]
+
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20561\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.42056\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.37383\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{测试场景} & \textbf{检查内容} & \textbf{预期结果} \\ \hline
+MA3新运行 & 独立ID、65日净值与新成交数量 & 分析和重放通过 \\ \hline
+平价零成交 & 只有现金、没有订单 & 正常保存零成交结果 \\ \hline
+缺行情或规则待适配 & 输入完整性及策略支持范围 & 显示具体缺失或待适配项目 \\ \hline
+成交数量被改 & 给定文件内部一致性与计算关系 & 重放显示差异 \\ \hline
+分析中途改文件 & 结果与输入版本关系 & 保存记录并标记stale \\ \hline
+发送者历史目录移走 & 接收者使用收到的包 & 独立审核继续运行 \\ \hline
+文件及清单同时改 & 与原可信摘要或Proof的绑定 & 显示版本不一致 \\ \hline
+错配Proof或网络不可用 & 核验前提和查询状态 & 分别提示具体原因 \\ \hline
+\end{tabular}
+\end{table}
+
+工程交接文档记录104项Python检查通过、8项Solidity与12项Mocha检查通过，另有1项依赖私有完整ZIP的测试跳过。测试结果对应2026年12月3日精简交接环境；跨电脑安装作为后续独立验收项。[2]
+
+
+\subsection*{3.10 研究交付包和接收审核　Xinyue初稿}
+\addcontentsline{toc}{subsection}{3.10 研究交付包和接收审核\quad [Xinyue修改初稿]}
+
+用户明确选择Run和Analysis，生成固定交付包。包内保存清单、运行和分析记录，以及授权提供的行情、源码、账本和报告。每个版本有独立交付ID和清单摘要；登记证明单独保存并与该版本绑定。
+
+
+接收审核按三项结果展示：文件是否匹配清单、当前材料能否独立复算、清单是否匹配认可的登记版本。材料和工具变化时，历史记录保留并显示状态变化。
+
+
+公开门户目前提供一个汇总研究文件用于演示，清单共声明14个文件。原样例文件匹配时显示\nolinkurl{1/14}及其他材料缺失；完整材料的独立复算在本地审核端运行。
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.47\textheight,keepaspectratio]{images/reviewer-en.png}
+\caption{同学提供的Reviewer Workspace截图，依次选择交付材料和Proof，再开始独立审核。界面、材料选择和审核流程由ZHANG Xinyue实现；本节由她结合最终运行版本补充。}
+\end{figure}
+
+\subsection*{3.11 区块链设计与合约　Xinyue初稿}
+\addcontentsline{toc}{subsection}{3.11 区块链设计与合约\quad [Xinyue修改初稿]}
+
+BacktestRegistry保存dataHash、submitter和timestamp，以recordId查询记录。anchorBacktest接收非零bytes32摘要，创建记录并发出BacktestAnchored事件；getHash读取已存在记录的摘要。发布者通过终端显式发起登记，网页提供只读核验。[15]
+
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20561\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.42056\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.37383\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{数据} & \textbf{存放位置} & \textbf{用途} \\ \hline
+行情、策略、配置、账本、净值与诊断 & 链下交付包或本地研究记录 & 分析和独立复算 \\ \hline
+文件清单及逐项SHA-256 & 链下固定版本 & 检查文件及材料关系 \\ \hline
+清单摘要、提交账户、区块时间 & 链上登记 & 提供交付版本参照 \\ \hline
+交易、区块、合约及记录号 & 独立Proof & 定位和核对登记记录 \\ \hline
+\end{tabular}
+\end{table}
+
+文件检查与登记检查共同处理两种修改：只改文件时，文件与原清单不一致；同时修改文件和清单时，新的清单与原登记承诺不一致。接收工具使用认可的网络、创世块、合约及发布账户，核对收到的Proof。
+
+
+2026年12月3日网页检查中，原清单的只读查询显示MATCH；修改文件后文件检查显示MISMATCH；同步修改清单的场景在Proof绑定阶段显示MISMATCH及RPC NOT QUERIED。网站当前配置为Chainlab RPC、record 0、block 7。最新工程交接记录说明，当前端点的网络身份已变化，同一份MA60交付清单在新网络重新登记为Record 0；原Record 13及其Proof保留为历史材料。工作台通过recovery-20261203模式选择新网络配置和对应Proof。[16–17]
+
+
+\subsection*{3.12 安全与操作设计　Xinyue初稿}
+\addcontentsline{toc}{subsection}{3.12 安全与操作设计\quad [Xinyue修改初稿]}
+
+本地服务绑定loopback地址，检查Host和Origin；文件选择通过明确授权的路径和角色管理；后端使用固定任务入口，管理并发、超时和结果。网页登记入口生成操作信息，签名环境留在用户本机终端。
+
+
+审核端从可信工具配置读取核验对象，分别记录文件检查、复算和网络查询。来源身份和历史构建身份有各自状态；当前指纹用于确认导入材料与后续分析对应。公开网站按发布策略展示批准的聚合数据，完整研究包按授权交接。[1–2、14]
+
+
+\subsection*{3.13 设计局限和后续工作　共同完善}
+\addcontentsline{toc}{subsection}{3.13 设计局限和后续工作\quad [共同复核]}
+
+当前独立复算适配\nolinkurl{BTCUSDT/ETHUSDT}完整UTC日线、已识别策略源码和\nolinkurl{MA/EMA/Williams}规则，以及固定共享资金、费用和数量精度模型。扩展策略的账户分析已有结果，信号适配将逐组增加。
+
+
+研究诊断使用历史探索后固定的案例，市场状态采用透明阈值分类。后续优先增加新时段、参数、成本和执行边界，并记录预先确定的实验规则。
+
+
+当前工作台通过外部入口读取Argo结果；原生应用入口和上游合入属于后续整合工作。导入时来源摘要已经保存，执行时源码、WASM和引擎构建的身份关联仍可进一步加强。
+
+
+工程测试已覆盖核心流程及多种异常；后续安排第二台电脑安装、完整包接收审核、实际用户任务观察，以及更系统的安全测试。测试网部署及材料版本在最终演示时统一记录。
+
+
+\subsection*{3.14 对中期反馈的回应}
+\addcontentsline{toc}{subsection}{3.14 对中期反馈的回应\quad [Qiyuan主写]}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20561\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.42056\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.37383\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{老师反馈} & \textbf{本轮进展} & \textbf{下一步} \\ \hline
+Argo workflow integration & 单次原生运行导入、本地双角色工作台、分析与交付串联 & 原生入口与新电脑验收 \\ \hline
+Automated source checks & 输入和工具指纹、缺失与变化检查、固定交付清单 & 关联执行时构建身份 \\ \hline
+Larger test set & 七组账本、四组参数、MA3新日期夹具、零成交及异常检查 & 新策略信号、新时段和执行边界 \\ \hline
+Hands-on competitor comparison & Freqtrade、vectorbt、LEAN本地实测及证据 & 用同一审核任务开展用户体验对照 \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{IV Tokenomics and Incentives}
+\addcontentsline{toc}{section}{IV Tokenomics and Incentives}
+
+本项目采用常规研究工具与服务模式。合约登记使用测试网原生交易费用；用户获取分析、交付和审核功能。后续团队部署和支持服务的收费方式按实际使用需求评估。
+
+
+\section*{V Source Code and Testing Instructions}
+\addcontentsline{toc}{section}{V Source Code and Testing Instructions}
+
+\subsection*{5.1 公共源码与运行入口}
+\addcontentsline{toc}{subsection}{5.1 公共源码与运行入口\quad [Xinyue核对初稿]}
+
+公共仓库：\url{https://github.com/caraheqy-hub/msbd5017-crypto-quant}
+
+
+公开网站：\url{https://argo-research-audit.bcxyz.workers.dev/}
+
+
+本报告工程说明参考仓库4d1df44f261ba44c4a1c1696d946cea4b3fbb5c0的研究工作台，以及6fca7df的Record 0恢复交接；配图来自12月3日网站材料及12月4日页面截图。安装以仓库README及\nolinkurl{docs/FINAL_HANDOVER.md}为入口。
+
+
+\subsection*{5.2 安装与启动}
+\addcontentsline{toc}{subsection}{5.2 安装与启动\quad [Xinyue核对初稿]}
+
+已记录的工作台环境为Windows、Python 3.11.5与Tk 8.6、Node.js 24.21.0、Bun 1.4.2。在仓库根目录运行：
+
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\small]
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-workbench.txt
+bun install --frozen-lockfile
+bun run build
+$env:ARGO_CHAINLAB_PROFILE = 'recovery-20261203'
+.\.venv\Scripts\python.exe -u final_project/review_server.py
+\end{Verbatim}
+
+打开\url{http://127.0.0.1:8765}，选择研究员或审核员。当前Record 0演示使用recovery-20261203配置和\nolinkurl{proofs/run-deliveries/recovery-20261203}/中的Proof。真实查链需要Node依赖和编译生成的合约artifact。登记密钥在发布者本机配置，接收方使用只读查询。
+
+
+\subsection*{5.3 自动化检查}
+\addcontentsline{toc}{subsection}{5.3 自动化检查\quad [Xinyue核对初稿]}
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\small]
+.\.venv\Scripts\python.exe -m unittest discover -s final_project -p 'test_*.py'
+bun run build
+bun run typecheck
+bun run test
+\end{Verbatim}
+
+Python测试生成隔离数据，合约测试使用本地模拟环境。经授权的完整真实交付包通过独立流程传给审核者，用于材料、计算和测试网记录的端到端检查。
+
+
+\subsection*{5.4 研究结果复算}
+\addcontentsline{toc}{subsection}{5.4 研究结果复算\quad [Qiyuan主写]}
+
+在研究材料的工作副本中执行：
+
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\small]
+python final_project/independent_replay.py
+python final_project/parameter_sensitivity.py
+\end{Verbatim}
+
+三案例结果见\nolinkurl{final_project/cases/independent_validation.json}，参数结果见\nolinkurl{final_project/diagnostics/parameter_sensitivity.json}。扩展账本复查脚本接受保存运行根目录和行情路径：
+
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\small]
+python final_project/report_extended_cases.py --runs <保存运行根目录> --prices <行情parquet路径> --output <汇总JSON路径>
+\end{Verbatim}
+
+本轮七组汇总保存在\nolinkurl{docs/evidence/2026-12-03-extended-cases.json}，记录源账本、订单与统计文件的摘要、每笔现金最大误差、成交数和日频账户结果。
+
+
+\subsection*{5.5 Argo修复工程}
+\addcontentsline{toc}{subsection}{5.5 Argo修复工程\quad [Xinyue核对初稿]}
+
+完整Go工程从官方仓库取得，固定基线5000407e138e3d38bfa98f3318e02dd4fdbcaa17，应用\nolinkurl{vendor/argo-fixes}中的补丁，再按官方工具链生成依赖和测试夹具。关键检查命令如下：
+
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\small]
+go test ./internal/backtest/engine/engine_v1 ./internal/indicator ./internal/utils
+make -C e2e/backtest/wasm build
+go test ./...
+\end{Verbatim}
+
+修复源码交接、构建和专项回归详见\nolinkurl{vendor/argo-fixes/README.md}及相应Windows补充目录。Python参考计算与Go工程测试各自保存结果。
+
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+[1] Group 27. FINAL\_HANDOVER. 固定工程版本的\href{https://github.com/caraheqy-hub/msbd5017-crypto-quant/blob/4d1df44f261ba44c4a1c1696d946cea4b3fbb5c0/docs/FINAL_HANDOVER.md}{交接说明}，2026-12-03。
+
+
+[2] Group 27. TESTING. 固定工程版本的\href{https://github.com/caraheqy-hub/msbd5017-crypto-quant/blob/4d1df44f261ba44c4a1c1696d946cea4b3fbb5c0/docs/TESTING.md}{测试与夹具记录}，2026-12-03。
+
+
+[3] Group 27. 三案例独立计算结果，\nolinkurl{final_project/cases/independent_validation.json}。
+
+
+[4] Group 27. 收益诊断方法与结果，\nolinkurl{final_project/diagnostics/README.md}及return\_diagnostics.json。
+
+
+[5] Group 27. 七组历史账本账户复查，\nolinkurl{docs/evidence/2026-12-03-extended-cases.json}及\nolinkurl{final_project/report_extended_cases.py}，2026-12-03。
+
+
+[6] rxtech-lab. \href{https://github.com/rxtech-lab/argo-trading}{Argo Trading Strategy Framework}。查阅日期2026-12-03。
+
+
+[7] QuantConnect. \href{https://www.quantconnect.com/about/}{About QuantConnect}。机构与资产类别信息为官网自述，查阅日期2026-12-03。
+
+
+[8] QuantConnect. \href{https://www.quantconnect.com/pricing}{Pricing and platform services}。用于了解行业服务分层，查阅日期2026-12-03。
+
+
+[9] HE Qiyuan. Freqtrade实测，\nolinkurl{competitors/freqtrade/README.md}及evidence目录，2026-11-30。官方工具说明见\href{https://www.freqtrade.io/en/latest/strategy-101/}{Strategy Quickstart}。
+
+
+[10] HE Qiyuan. vectorbt实测，\nolinkurl{competitors/vectorbt/README.md}及evidence目录，2026-11-30。
+
+
+[11] HE Qiyuan. QuantConnect官方LEAN本地引擎实测，\nolinkurl{competitors/quantconnect/README.md}及evidence目录，2026-11-30。
+
+
+[12] Group 27. Argo修复补丁及测试，\nolinkurl{vendor/argo-fixes/argo-fixes.patch}；手续费测试TestFeeMakesAffordableOrderUnaffordable。
+
+
+[13] Group 27. \nolinkurl{MA54/60/66/75}参数检查，\nolinkurl{final_project/diagnostics/parameter_sensitivity.json}。
+
+
+[14] Group 27. 新运行与审核边界测试，固定工程版本\nolinkurl{final_project/test_run_analysis.py}、test\_run\_receiver.py、test\_workbench.py。
+
+
+[15] Group 27. BacktestRegistry.sol，\nolinkurl{contracts/BacktestRegistry.sol}。
+
+
+[16] Group 27. 公开网站与授权公开ZIP，2026-12-03；本次查看Research、Comparison并运行Verification三个场景。
+
+
+[17] ZHANG Xinyue. Record 0恢复交接，\nolinkurl{docs/RECORD0_HANDOVER.md}，仓库6fca7df，2026-12-03。
+
+
+\section*{附录A 配图与材料来源}
+\addcontentsline{toc}{section}{附录A 配图与材料来源}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.20561\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.42056\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.37383\linewidth-2\tabcolsep-1.6\arrayrulewidth\relax}|}
+\hline
+\rowcolor{blue!7}\textbf{图号} & \textbf{材料类型与来源} & \textbf{内容与实现归属} \\ \hline
+图1 & Freqtrade原生CLI日志摘录图 & Qiyuan完成竞品实验并整理输出 \\ \hline
+图2 & vectorbt真实实验结果图 & Qiyuan完成实验与分析绘图 \\ \hline
+图3 & LEAN原生CLI统计日志摘录图 & Qiyuan完成本地C\#引擎实验并整理输出 \\ \hline
+图4 & 同学公开ZIP内researcher-en.png & Xinyue实现并提供的工作台截图 \\ \hline
+图5–7 & 2026年12月4日公开网站实拍 & Xinyue实现界面，Qiyuan整理研究口径与报告解读 \\ \hline
+图8 & 同学公开ZIP内reviewer-en.png & Xinyue实现并提供的审核工作台截图 \\ \hline
+\end{tabular}
+\end{table}
+
+竞品日志摘录图保留原始数值和字段，图源摘要记录在\nolinkurl{assets/competitor-figure-sources.json}。Research截图保存在assets目录，可随报告继续替换为最终界面版本。
+
+
+\clearpage
+\section*{附录B Xinyue技术部分修改清单}
+\addcontentsline{toc}{section}{附录B Xinyue技术部分修改清单}
+
+这份协作稿已为工程部分写出初稿。ZHANG Xinyue主要修改以下内容：
+
+
+1. \textbf{3.1–3.2系统结构。} 确认模块调用关系，补充运行导入、异步任务、诊断、交付与审核的数据流。可以替换成最终架构图。
+
+
+2. \textbf{3.3平台修改。} 核对最终补丁、构建版本及回归测试；补充本人实现或复核的具体工作。
+
+
+3. \textbf{3.4运行与来源。} 确认Run、Analysis、Delivery的记录关系，以及材料变化后的界面处理；可补选中真实运行后的截图。
+
+
+4. \textbf{3.9测试。} 更新最终Python、Go、合约和浏览器检查结果，记录环境、日期、命令及对应日志。
+
+
+5. \textbf{3.10–3.12交付与安全。} 确认ZIP、清单、Proof及可信配置的关系，补充异常流程、权限处理和私钥使用方式。
+
+
+6. \textbf{链上最终凭据。} 统一演示采用的网络、合约、记录号与Proof；用最终版本更新3.11，并补原包和修改样例的结果截图。
+
+
+7. \textbf{第五章复现步骤。} 在最终工程版本复核安装、启动、测试和接收审核命令，补充跨电脑运行结果。
+
+
+8. \textbf{1.5贡献表。} 按实际提交、模块和测试记录补齐本人交付，与Qiyuan共同确认。
+
+
+9. \textbf{组号与界面标识。} 按最终课程名单确认组号，统一报告封面与网站标识。当前报告沿用Group 27，最新工程交接及网站展示Group 26。
+
+
+HE Qiyuan继续负责第二章、3.5–3.8研究与demo，以及3.14反馈回应；工程修改完成后，两人共同核对术语、版本、结果和配图。
+
+
+\end{document}
