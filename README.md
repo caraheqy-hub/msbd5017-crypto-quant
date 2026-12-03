@@ -1,6 +1,6 @@
 # 加密策略研究工具：回测、分析与可验证记录
 
-MSBD5017 · Group 27 · HE Qiyuan、ZHANG Xinyue
+MSBD5017 · Group 26 · HE Qiyuan、ZHANG Xinyue
 
 我们基于 Argo 做一个策略研究工具原型。研究者不仅要得到收益曲线，还要检查信号为何产生、交易如何执行、不同实验为什么有差异，并保存能交给别人核查的记录。
 
@@ -10,7 +10,7 @@ MA60、EMA20、Williams14 是三个演示案例，用来检验同一研究流程
 
 ## 从这里开始
 
-本仓库是两人的**共同开发与研究交接仓库**。当前建议先阅读[最终工程交接](docs/FINAL_HANDOVER.md)，再启动本地工作台体验完整流程；不需要先重新运行三案例或再次上链。
+本仓库是两人的**共同开发与研究交接仓库**。本轮网站与新网络恢复交接优先阅读 [Record #0 交接说明](docs/RECORD0_HANDOVER.md)。当前建议先阅读[最终工程交接](docs/FINAL_HANDOVER.md)，再启动本地工作台体验完整流程；不需要先重新运行三案例或再次上链。
 
 目前已实现：单次 Argo 回测导入、研究诊断、独立复算、来源与文件检查、独立研究交付 ZIP、可选区块链存证，以及接收方只读审核。系统以某次回测 Run 为单位；三个策略是实验案例，不是要求每次一起运行的固定组成部分。
 
@@ -57,9 +57,10 @@ bun run build
 
 这里是**本地编译，不是部署，不发送交易**。首次安装与编译需要联网下载依赖，Git 也应可用。普通 Python 分析与文件检查不要求钱包；接收方查链同样不需要私钥或测试币。
 
-正式启动入口：
+当前 Chainlab 网络恢复后，正式启动入口如下。该模式读取独立的新网络配置及 Record #0 Proof，不覆盖旧 Record #13：
 
 ```powershell
+$env:ARGO_CHAINLAB_PROFILE = 'recovery-20261203'
 .\.venv\Scripts\python.exe -u final_project/review_server.py
 ```
 
@@ -79,13 +80,15 @@ bun run build
 
 ### 审核员如何使用
 
-1. 从认可渠道取得审核工具，以及授权的 ZIP 和对应 Proof。
+1. 从认可渠道取得审核工具，以及授权的 ZIP 和对应 Proof。当前新网络应使用 `proofs/run-deliveries/recovery-20261203/` 中的 Record #0 凭据；旧 #13 不适用于新网络。
 2. 解压 ZIP，Proof 放在解压目录外。
 3. 进入“审核员工作台”，选择交付目录和 Proof，无需选择发送者的 Run/Analysis。
 4. 使用 Proof 流程时，手动可信 SHA-256 可以留空；点击开始独立审核。
 5. 分别查看文件完整性、区块链版本核验和独立复算。完整 JSON 和历史记录可以展开或下载。
 
 接收方不安装完整 Argo，也不需要发布者私钥。新电脑没有本机历史记录是正常情况；Record #13 完整交付 ZIP 位于被忽略的本地 build 中，不会随 Git 克隆取得，需要另行受控交接。
+
+恢复模式由可信本地终端选择，网页或收到的 ZIP 不能决定网络。未设置 `ARGO_CHAINLAB_PROFILE` 时仍使用 legacy 模式，保留历史兼容性；新网络演示请显式设置上述值。
 
 ### 保留的研究脚本与验证结果
 
@@ -97,7 +100,7 @@ bun run build
 
 ## 同学从这里开始
 
-Qiyuan 可以先按本页启动工作台，再用另行提供的 MA60 Record #13 ZIP＋Proof 做接收审核：预期核对 168 笔成交、1765 日净值，并进行真实只读链上查询。网络不可用与版本不匹配必须分开，不沿用历史 PASS 冒充实时结果。
+Qiyuan 可以先按本页启动工作台，再用另行提供的原 MA60 ZIP＋新网络 Record #0 Proof 做接收审核：预期核对 168 笔成交、1765 日净值，并进行真实只读链上查询。网络不可用与版本不匹配必须分开，不沿用历史 PASS 冒充实时结果。
 
 研究、收益诊断、独立复算和竞品材料与工程集成、存证及审核工作台是同一项目的互补部分；个人贡献由两人结合实际文件、提交和实验共同确认。[最终工程交接](docs/FINAL_HANDOVER.md) 解释核心文件关系、操作顺序、实验依据及尚需确认的问题。
 
@@ -124,7 +127,7 @@ build/、.venv/          本机生成目录，不作为源码上传
 
 已完成：三案例研究与计算对照、单次运行导入、来源检查、统一审核、独立研究交付、区块链存证及接收方审核、本地双语工作台和公网展示。当前是 Argo 外部工作流集成，不声称已开发 Argo 原生 macOS 界面或通用策略平台。
 
-待共同确认：跨电脑安装、完整研究材料的公开权限、许可证与最终贡献归属。公开批准目前只覆盖聚合曲线和诊断；原始行情、成交、源码快照及完整 ZIP 不因此自动获准公开。仓库中已跟踪的数据也需要复核，`.gitignore` 不会移除历史。本地整合不代表已 push、创建 PR 或合并 master。
+待共同确认：跨电脑安装、完整研究材料的公开权限、许可证与最终贡献归属。公开批准目前只覆盖聚合曲线和诊断；原始行情、成交、源码快照及完整 ZIP 不因此自动获准公开。仓库中已跟踪的数据也需要复核，`.gitignore` 不会移除历史。旧交接 PR #3 已合并；本轮改动使用独立分支及新 PR 审阅，不直接合并 master。
 
 ## 文件格式与历史复现
 
@@ -142,7 +145,7 @@ bun run test
 
 ## Chainlab 存证与核验
 
-历史三个审计包的登记见[测试网结果](docs/chainlab-results.md)；Record #12 对应早期联合交付清单，Record #13 对应独立 MA60 交付。网络、创世块、合约与预期发布账户配置见 `scripts/chainlab-manifest.json`。
+历史三个审计包的登记见[测试网结果](docs/chainlab-results.md)；Record #12 对应早期联合交付清单，Record #13 对应旧网络的独立 MA60 交付；旧网络身份变化后，同一清单已在新合约重新登记为 Record #0，旧 Proof 和材料保留不动。当前网站及工作台新网络模式使用 Record #0。旧网络配置见 `scripts/chainlab-manifest.json`；当前恢复模式使用 `scripts/chainlab-recovery-20261203.json`，两者独立保留。
 
 [历史 Chainlab 命令说明](docs/chainlab-commands.md) 保留供追溯。当前单次交付的日常核验优先使用审核员工作台。不要重复登记现成的 #13，也不要把其他交付的 Proof 用于新版本。
 
@@ -150,4 +153,4 @@ bun run test
 
 ## 演示与协作交接
 
-当前交接入口：[FINAL_HANDOVER.md](docs/FINAL_HANDOVER.md)。历史的[演示与交接说明](docs/演示与交接说明.md)和[文件改动及来源清单](docs/文件改动清单.md)继续保留。存证集成的早期 [PR #1](https://github.com/caraheqy-hub/msbd5017-crypto-quant/pull/1) 已合入共同仓库；本次独立交接分支仍待双方审阅，暂不 push 或合并 master。
+当前交接入口：[FINAL_HANDOVER.md](docs/FINAL_HANDOVER.md)。历史的[演示与交接说明](docs/演示与交接说明.md)和[文件改动及来源清单](docs/文件改动清单.md)继续保留。存证集成的早期 [PR #1](https://github.com/caraheqy-hub/msbd5017-crypto-quant/pull/1) 已合入共同仓库；上一轮精简交接 PR #3 已合并；本轮 Record #0 分支由双方审阅后决定合并。

@@ -10,6 +10,7 @@ import re
 import io
 import contextlib
 import os
+import chainlab_profile as profile
 
 from review_workflow import ROOT, sha, safe_path
 import run_import as ri
@@ -30,7 +31,7 @@ def proof_download(did):
     from research_delivery import valid_id
     valid_id(did);folder=safe_path(rd.STORE,did)
     if rd.verify(folder)['status']!='pass':raise ValueError('Frozen delivery integrity failed')
-    path=ri.regular(safe_path(ROOT/'proofs/run-deliveries',did+'.proof.json'))
+    path=ri.regular(profile.proof_path(ROOT,did))
     data=path.read_bytes()
     if proof_binding(folder,json.loads(data))['status']!='match':raise ValueError('Proof does not bind this delivery')
     return data
@@ -62,11 +63,11 @@ def run_list():
 def inspect_received(directory):
     checked=rd.verify(directory);m=rd.read(Path(directory)/'delivery-manifest.json')
     run=rd.read(Path(directory)/'run-record.json');a=rd.read(Path(directory)/'analysis-record.json')
-    proof_path=ROOT/'proofs/run-deliveries'/(m['delivery_id']+'.proof.json')
+    proof_path=profile.proof_path(ROOT,m['delivery_id'])
     proof=rd.read(proof_path) if proof_path.is_file() else None
     match=bool(proof and proof.get('delivery_id')==m['delivery_id'] and proof.get('run_id')==m['run_id'] and
                proof.get('target')=='run-delivery-manifest' and proof.get('sha256')=='0x'+checked['manifest_sha256'])
-    trust=rd.read(ROOT/'scripts/chainlab-manifest.json')
+    trust=rd.read(profile.trust_path(ROOT))
     if match:
         match=all(str(proof.get(k,'')).lower()==str(trust[t]).lower() for k,t in
                   [('chain_id','chain_id'),('genesis_hash','genesis_hash'),('contract_address','contract_address'),('submitter','expected_account')])
@@ -112,8 +113,8 @@ def delivery_list():
         for p in sorted(rd.STORE.glob('delivery-*/delivery-manifest.json')):
             m=rd.read(p);items.append(dict(delivery_id=m['delivery_id'],run_id=m['run_id'],analysis_id=m['analysis_id'],
                                           created_at=m['created_at'],manifest_sha256=sha(p),
-                                          record_id=rd.read(ROOT/'proofs/run-deliveries'/(m['delivery_id']+'.proof.json'))['record_id']
-                                          if (ROOT/'proofs/run-deliveries'/(m['delivery_id']+'.proof.json')).is_file() else None,
+                                          record_id=rd.read(profile.proof_path(ROOT,m['delivery_id']))['record_id']
+                                          if (profile.proof_path(ROOT,m['delivery_id'])).is_file() else None,
                                           computation_status=m.get('computation_status'),summary=run_summary(rd.read(p.parent/'run-record.json'))))
     return items
 
@@ -121,7 +122,7 @@ def delivery_list():
 def delivery_info(did):
     from research_delivery import valid_id
     valid_id(did);folder=safe_path(rd.STORE,did)
-    checked=rd.verify(folder);proof=ROOT/'proofs/run-deliveries'/(did+'.proof.json')
+    checked=rd.verify(folder);proof=profile.proof_path(ROOT,did)
     return dict(manifest=rd.read(folder/'delivery-manifest.json'),verification=checked,summary=run_summary(rd.read(folder/'run-record.json')),
                 proof=rd.read(proof) if proof.is_file() else None,proof_scope='Saved receipt only; use receiver audit for a new live query',
                 zip_available=(rd.STORE/(did+'.zip')).is_file(),
@@ -165,7 +166,7 @@ def analysis_info(aid):
 
 
 def get(resource):
-    if resource=='bootstrap':return dict(version=VERSION,runs=run_list(),deliveries=delivery_list(),audits=audit_list())
+    if resource=='bootstrap':return dict(version=VERSION+" · "+profile.active_name(),network_profile=profile.active_name(),runs=run_list(),deliveries=delivery_list(),audits=audit_list())
     kind,_,identity=resource.partition('/')
     if kind=='run':return ri.show_run(identity)
     if kind=='analyses':return analysis_list(identity)
@@ -211,14 +212,14 @@ def prepare(action,body):
             # Only a locally stored matching receipt can be used via a known delivery ID.
             info=delivery_info(p['delivery_id']);m=rd.read(Path(p['directory'])/'delivery-manifest.json')
             if m['delivery_id']!=p['delivery_id']:raise ValueError('Receipt belongs to another delivery')
-            proof=ROOT/'proofs/run-deliveries'/(p['delivery_id']+'.proof.json')
+            proof=profile.proof_path(ROOT,p['delivery_id'])
             if proof.is_file() and 'proof' not in p:p['proof']=str(proof)
             p.pop('delivery_id')
         if p.get('saved_proof_delivery_id'):
             from research_delivery import valid_id
             did=valid_id(p.pop('saved_proof_delivery_id'));m=rd.read(Path(p['directory'])/'delivery-manifest.json')
             if did!=m['delivery_id']:raise ValueError('Receipt belongs to another delivery')
-            proof=ROOT/'proofs/run-deliveries'/(did+'.proof.json')
+            proof=profile.proof_path(ROOT,did)
             if not proof.is_file():raise ValueError('Saved proof unavailable')
             p['proof']=str(proof)
     return p
@@ -250,7 +251,8 @@ def work(action,p):
         info=delivery_info(p['delivery_id']);v=info['verification']
         if v['status']!='pass':raise ValueError('Frozen delivery integrity failed')
         if info.get('proof_binding',{}).get('status') not in (None,'match','not_supplied'):raise ValueError('Saved proof binding failed')
-        trust=rd.read(ROOT/'scripts/chainlab-manifest.json');did=p['delivery_id'];digest=v['manifest_sha256']
+        trust=rd.read(profile.trust_path(ROOT));did=p['delivery_id'];digest=v['manifest_sha256']
+        if profile.active_name()!='legacy' and not info['proof']:raise ValueError('Recovery mode requires an existing recovery Proof; prepare other registrations separately')
         return dict(delivery_id=did,manifest_sha256=digest,network={k:trust[k] for k in ['rpc_url','chain_id','contract_address','expected_account']},
                     saved_proof=info['proof'],transactions_sent=0,
                     warning='Terminal command only. Executing it signs and sends ONE transaction. Do not re-register an already registered version.',
