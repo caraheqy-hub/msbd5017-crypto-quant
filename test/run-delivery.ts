@@ -21,6 +21,55 @@ function fixture(){
 }
 describe('Run-based delivery registration (isolated simulated EVM)',function(){
  this.timeout(60000);
+ it('supports two independent real simulated signers, rejects wrong trust and derives fees from receipts',async function(){
+  const f=fixture(),c=await network.create('hardhatMainnet');try{
+   const [alice,bob]=await c.ethers.getSigners();assert.ok(alice&&bob);
+   const registry=await c.ethers.deployContract('BacktestRegistry');await registry.waitForDeployment();
+   const address=await registry.getAddress();
+   // Adapt only the local wallet selection. Both transact on the real simulated EVM.
+   const forBob={...c,ethers:{...c.ethers,getSigners:async()=>[bob],
+    getContractAt:async(name:string,at:string)=>c.ethers.getContractAt(name,at,bob)}} as typeof c;
+   await assert.rejects(anchorRun(c,f.folder,f.digest,join(f.base,'wrong.json'),address,bob.address,requireLocal),/PUBLISHER_UNTRUSTED/);
+   assert.equal(await registry.recordCount(),0n);assert.ok(!existsSync(join(f.base,'wrong.json.pending.json')));
+   const a=await anchorRun(c,f.folder,f.digest,join(f.base,'alice.json'),address,alice.address,requireLocal);
+   const balanceBefore=await c.ethers.provider.getBalance(bob.address);
+   const b=await anchorRun(forBob,f.folder,f.digest,join(f.base,'bob.json'),address,bob.address,requireLocal);
+   const balanceAfter=await c.ethers.provider.getBalance(bob.address);
+   assert.equal(await registry.recordCount(),2n);assert.equal(a.submitter,alice.address);assert.equal(b.submitter,bob.address);
+   assert.equal(balanceBefore-balanceAfter,BigInt(b.gas_cost!.fee_wei));
+   const receipt=await c.ethers.provider.getTransactionReceipt(b.transaction_hash);assert.ok(receipt);
+   assert.equal(b.gas_cost!.fee_wei,(receipt.gasUsed*receipt.gasPrice).toString());
+   await verifyRun(c,f.folder,a,address,alice.address,requireLocal);
+   await verifyRun(c,f.folder,b,address,bob.address,requireLocal);
+   await assert.rejects(verifyRun(c,f.folder,b,address,alice.address,requireLocal),/PUBLISHER_UNTRUSTED/);
+   await assert.rejects(verifyRun(c,f.folder,{...b,submitter:alice.address},address,alice.address,requireLocal),/Proof does not match anchoring event/);
+   await assert.rejects(verifyRun(c,f.folder,{...b,transaction_hash:a.transaction_hash},address,bob.address,requireLocal),/Proof transaction|Proof does not match/);
+   const {gas_cost:_,...legacy}=b;
+   assert.deepEqual(await verifyRun(c,f.folder,legacy,address,bob.address,requireLocal),b.gas_cost);
+   assert.deepEqual(await verifyRun(c,f.folder,{...b,gas_cost:{...b.gas_cost!,fee_wei:'0'}},address,bob.address,requireLocal),b.gas_cost);
+   await assert.rejects(anchorRun(forBob,f.folder,f.digest,join(f.base,'bob-again.json'),address,bob.address,requireLocal),/ALREADY_REGISTERED/);
+   await assert.rejects(anchorRun(forBob,f.folder,f.digest,join(f.base,'bob.json'),address,bob.address,requireLocal),/PROOF_OR_PENDING/);
+  }finally{await c.close();}
+ });
+ it('registers and reads the new Williams14 delivery only on an isolated simulated EVM',async function(){
+  const id='delivery-f6c179681c52453ab723feb226fb24d7';
+  const folder=join(root,'build/run-deliveries',id);
+  if(!existsSync(folder))this.skip();
+  const digest=fileHash(join(folder,'delivery-manifest.json')).slice(2);
+  const before=readFileSync(join(folder,'delivery-manifest.json'));
+  const c=await network.create('hardhatMainnet');try{
+   const registry=await c.ethers.deployContract('BacktestRegistry');await registry.waitForDeployment();
+   const address=await registry.getAddress(),account=await (await c.ethers.getSigners())[0]!.getAddress();
+   const temp=mkdtempSync(join(tmpdir(),'williams-simulated-'));
+   const proof=await anchorRun(c,folder,digest,join(temp,'proof.json'),address,account,requireLocal);
+   await verifyRun(c,folder,proof,address,account,requireLocal);
+   assert.equal(proof.delivery_id,id);assert.equal(proof.run_id,'run-21bd4336154a46b396f9bbccbacd2ae7');
+   assert.equal(await registry.recordCount(),1n);
+   assert.deepEqual(readFileSync(join(folder,'delivery-manifest.json')),before);
+   mkdirSync(join(root,'build/new-run-anchor-fix'),{recursive:true});
+   writeFileSync(join(root,'build/new-run-anchor-fix/simulated-williams.json'),JSON.stringify({evidence:'Isolated simulated EVM, NOT a Chainlab registration or usable public Proof',verified:true,proof},null,2));
+  }finally{await c.close();}
+ });
  it('registers the actual user-approved MA60 delivery on simulated EVM only',async function(){
   const folder=join(root,'build/run-deliveries/delivery-e4fefeb784984cd9962924a90386280f');
   if(!existsSync(folder))this.skip();

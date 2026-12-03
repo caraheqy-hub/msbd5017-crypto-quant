@@ -93,3 +93,12 @@ Qiyuan 的 LEAN、竞品及终期要求均从 master 保留，不在本轮改动
 本次新增文档不包含个人电脑路径；原 master 中早已存在的历史参考脚本、研究材料及文档不擅自删除或改写，严格哈希的历史来源也不随意脱敏。尤其原 reference_v2.py 的旧路径不是工作台运行依赖；不要把它当安装入口。
 
 已跟踪数据和根项目许可证仍需团队确认；ignore 不移除历史。本机完整分支和研究材料不因这次精简丢失。没有 push 或合并 master，也不代表研究材料获得公开许可。
+
+
+## Step 8A / 8C 增补
+
+以上交接内容和主分支的公开 Record #0 门户保留。最新本地工作台增加完整审核包 ZIP 下载与安全接收、研究员本地发布账户配置、审核员独立预期发布者以及回执 Gas Fee；历史冻结材料和 Proof 不回写。
+
+操作与验收范围见 [Step 8 基线](STEP8_BASELINE.md)、[Step 8A](STEP8A_REVIEW_PACKAGE.md)、[Step 8C](STEP8C_LOCAL_PUBLISHER.md)。普通审核可直接选择完整 Review Package ZIP，无需手动解压或另选 Proof；原目录＋Proof 入口保留。
+
+用户已验收 Williams14 Record #1、172 笔成交与 1,765 日 NAV，以及错误地址 FAIL、清空恢复 PASS 和费用显示。第二个真实钱包尚未人工登记；两个模拟账户测试通过。升级后须重启本地 Python 服务。

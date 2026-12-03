@@ -20,6 +20,7 @@ TOOLS=['final_project/run_receiver.py','final_project/run_delivery.py','final_pr
        'final_project/run_analysis.py','final_project/independent_replay.py','final_project/build_cases.py',
        'final_project/regime_analysis.py','final_project/return_diagnostics.py','scripts/run-chain-tools.ts',
        'scripts/verify-run-delivery.ts','scripts/audit-tools.ts','scripts/chainlab-tools.ts',
+       'scripts/run-chain-profile.ts',
        'scripts/chainlab-manifest.json','hardhat.config.ts','package.json','bun.lock']
 
 
@@ -36,38 +37,39 @@ def capture(directory,proof=None):
     return dict(files=files,proof=receipt,tools=tools,network_profile=profile.active_name())
 
 
-def proof_binding(directory,proof):
+def proof_binding(directory,proof,expected_publisher=None):
     """Local receipt binding only. Never claims a chain lookup or authentic registration."""
     m=delivery.read(runs.regular(Path(directory)/'delivery-manifest.json'));trust=delivery.read(profile.trust_path(ROOT))
+    expected=profile.reviewer_account(ROOT,expected_publisher)
     status='match'
     if not isinstance(proof,dict):return dict(status='verification_failed',stage='local_proof_binding',rpc_queried=False,reason='Proof must be an object')
     if proof.get('schema')!='msbd5017.proof.v1' or proof.get('target')!='run-delivery-manifest':status='verification_failed'
     elif proof.get('delivery_id')!=m['delivery_id'] or proof.get('run_id')!=m['run_id']:status='verification_failed'
     elif str(proof.get('sha256','')).lower()!='0x'+sha(Path(directory)/'delivery-manifest.json'):status='version_mismatch'
     elif any(str(proof.get(k,'')).lower()!=str(trust[t]).lower() for k,t in [('chain_id','chain_id'),('genesis_hash','genesis_hash'),('contract_address','contract_address')]):status='configuration_mismatch'
-    elif str(proof.get('submitter','')).lower()!=str(trust['expected_account']).lower():status='publisher_untrusted'
+    elif str(proof.get('submitter','')).lower()!=str(expected).lower():status='publisher_untrusted'
     return dict(status=status,record_id=proof.get('record_id'),stage='local_proof_binding',rpc_queried=False,
                 note='Local metadata match only; authenticity requires live verification against independently trusted configuration')
 
 
 
-def chain_check(directory,proof=None):
+def chain_check(directory,proof=None,expected_publisher=None):
+    expected=profile.reviewer_account(ROOT,expected_publisher)
     if proof is None:
         return dict(status='not_registered',reason='No proof supplied; registration not established, no RPC queried')
     # Fail closed before starting a network connection when local prerequisites fail.
     try:
         if delivery.verify(directory)['status']!='pass':
             return dict(status='blocked',stage='file_integrity',rpc_queried=False,reason='File integrity failed; no chain query executed')
-        binding=proof_binding(directory,delivery.read(proof))
+        binding=proof_binding(directory,delivery.read(proof),expected)
         if binding['status']!='match':return binding
     except (OSError,ValueError,KeyError,TypeError):
         return dict(status='verification_failed',stage='local_proof_binding',rpc_queried=False,reason='Receipt or delivery could not be read safely')
     node=shutil.which('node')
     if not node:return dict(status='tool_error',reason='Node.js is required for read-only chain verification')
-    env=clean_env();env.update(RUN_DELIVERY_ROOT=str(Path(directory).resolve()),RUN_DELIVERY_PROOF=str(Path(proof).resolve()),RUN_DELIVERY_PYTHON=sys.executable)
+    env=clean_env();env.update(RUN_DELIVERY_ROOT=str(Path(directory).resolve()),RUN_DELIVERY_PROOF=str(Path(proof).resolve()),RUN_DELIVERY_PYTHON=sys.executable,
+                               ARGO_CHAINLAB_PROFILE=profile.active_name(),RUN_EXPECTED_PUBLISHER=expected)
     script='scripts/verify-run-delivery.ts'
-    if profile.active_name()!='legacy':
-        script='scripts/recover-run-delivery-20261203.ts';env['CHAINLAB_RECOVERY_ACTION']='verify'
     try:
         p=subprocess.run([node,str(ROOT/'node_modules/hardhat/dist/src/cli.js'),'run','--no-compile',
                           script,'--network','chainlab'],cwd=ROOT,env=env,
@@ -80,12 +82,14 @@ def chain_check(directory,proof=None):
     except OSError:return dict(status='tool_error',reason='Read-only chain tool could not start')
 
 
-def audit(directory,expected_sha256=None,proof=None,store=STORE,chain_runner=None):
+def audit(directory,expected_sha256=None,proof=None,store=STORE,chain_runner=None,expected_publisher=None):
+    expected_publisher=profile.reviewer_account(ROOT,expected_publisher)
+    query=chain_runner or (lambda directory,proof:chain_check(directory,proof,expected_publisher))
     directory=Path(directory).resolve();proof=Path(proof).resolve() if proof else None
     aid='audit-'+uuid.uuid4().hex;folder=Path(store)/aid;folder.mkdir(parents=True,exist_ok=False)
     record=dict(schema_version='group27.receiver-audit.v1',audit_id=aid,started_at=now(),completed_at=None,
                 received_directory=str(directory),proof_path=str(proof) if proof else None,
-                expected_manifest_sha256=expected_sha256,inputs_stable=False,
+                expected_manifest_sha256=expected_sha256,expected_publisher=expected_publisher,inputs_stable=False,
                 file_check=dict(status='not_run'),metadata_check=dict(status='not_run'),
                 diagnostic=dict(status='not_run'),replay=dict(status='not_run'),
                 blockchain=dict(status='not_run'),provenance=dict(source_identity='unknown',build_identity='unknown',runtime_input_identity='unverified'),
@@ -119,11 +123,11 @@ def audit(directory,expected_sha256=None,proof=None,store=STORE,chain_runner=Non
             own=result['record'];record.update(diagnostic=own['diagnostic'],replay=own['replay'],
                                                receiver_analysis_id=own['analysis_id'],account=own.get('account'),
                                                calculation_inputs_stable=own['inputs_stable'])
-            record['blockchain']=(chain_runner or chain_check)(snapshot,proof_copy)
+            record['blockchain']=query(snapshot,proof_copy)
             record['snapshot_fingerprint']=fingerprint(capture(snapshot,proof_copy))
         else:
             record['diagnostic']=record['replay']=dict(status='blocked',reason='Received file/commitment verification failed')
-            record['blockchain']=(chain_runner or chain_check)(directory,proof)
+            record['blockchain']=query(directory,proof)
         record['inputs_stable']=capture(directory,proof)==initial
     except (Exception,KeyboardInterrupt) as error:
         record['errors'].append(dict(type=type(error).__name__,message=str(error)[:200]))
@@ -157,11 +161,11 @@ def view(audit_id,store=STORE):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--store',type=Path,default=STORE)
     parser.add_argument('--full',action='store_true');sub=parser.add_subparsers(dest='action',required=True)
-    p=sub.add_parser('audit');p.add_argument('--directory',type=Path,required=True);p.add_argument('--expected-sha256');p.add_argument('--proof',type=Path)
+    p=sub.add_parser('audit');p.add_argument('--directory',type=Path,required=True);p.add_argument('--expected-sha256');p.add_argument('--proof',type=Path);p.add_argument('--expected-publisher')
     p=sub.add_parser('show');p.add_argument('--audit-id',required=True)
     args=parser.parse_args()
     try:
-        result=audit(args.directory,args.expected_sha256,args.proof,args.store) if args.action=='audit' else view(args.audit_id,args.store)
+        result=audit(args.directory,args.expected_sha256,args.proof,args.store,expected_publisher=args.expected_publisher) if args.action=='audit' else view(args.audit_id,args.store)
         if not args.full:
             r=result['record'];result=dict(audit_id=r['audit_id'],delivery_id=r.get('delivery_id'),
                                           sender_run_id=r.get('sender_run_id'),receiver_run_id=r.get('receiver_run_id'),
