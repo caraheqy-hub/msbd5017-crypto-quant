@@ -1,0 +1,9 @@
+{
+  "rpc_url": "https://testnet.chainlab.fun",
+  "chain_id": "31337",
+  "genesis_hash": "0x907608192725d82e3d1a67b10a9d947cbf6a175369c0c8dfd240db9963ef26cc",
+  "contract_address": "0x790039662c43307e40c09e504a2801c2C219031c",
+  "expected_account": "0x715790F90491A4F8b843C52AC182E1D6bEa43a88",
+  "delivery_id": "delivery-e4fefeb784984cd9962924a90386280f",
+  "manifest_sha256": "2293f5f084dc7f930393d13994bbfa338ad28d54d57ffdb17627125e63994edb"
+}

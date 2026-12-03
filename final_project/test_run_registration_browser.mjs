@@ -1,0 +1,42 @@
+// Real browser and real registration-preparation backend. Never executes the generated command.
+import fs from 'node:fs';import path from 'node:path';import {spawn} from 'node:child_process';import assert from 'node:assert/strict';
+const root=process.cwd(),base=process.env.WORKBENCH_TEST_URL||'http://127.0.0.1:8766';
+assert.ok(/^http:\/\/127\.0\.0\.1:\d+$/.test(base));
+const out=path.join(root,'build/new-run-anchor-fix/browser');fs.mkdirSync(out,{recursive:true});
+const did=process.env.WORKBENCH_TEST_DELIVERY||'delivery-f6c179681c52453ab723feb226fb24d7';
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'build/run-deliveries',did,'delivery-manifest.json'),'utf8'));
+const profile=fs.mkdtempSync(path.join(out,'chrome-'));
+const chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
+const pause=ms=>new Promise(r=>setTimeout(r,ms));let ws,id=0;const pending=new Map(),errors=[];
+try{
+ let port;for(let i=0;i<100;i++){try{port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];break;}catch{}await pause(100);}assert.ok(port);
+ const tab=await(await fetch(`http://127.0.0.1:${port}/json/new?${base}`,{method:'PUT'})).json();ws=new WebSocket(tab.webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.j(Error(JSON.stringify(m.error))):p.r(m.result);}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);};
+ const call=(method,params={})=>new Promise((r,j)=>{const n=++id;const timer=setTimeout(()=>j(Error('CDP timeout')),30000);pending.set(n,{r:x=>{clearTimeout(timer);r(x);},j:e=>{clearTimeout(timer);j(e);}});ws.send(JSON.stringify({id:n,method,params}));});
+ const ev=async expression=>{const d=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(d.exceptionDetails)throw Error(JSON.stringify(d.exceptionDetails));return d.result?.value;};
+ const until=async expression=>{for(let i=0;i<300;i++){if(await ev(expression))return;await pause(200);}throw Error('Timed out: '+expression);};
+ const select=async(id,value)=>ev(`document.getElementById('${id}').value=${JSON.stringify(value)};document.getElementById('${id}').dispatchEvent(new Event('change'))`);
+ await call('Page.enable');await call('Runtime.enable');await call('Emulation.setDeviceMetricsOverride',{width:1480,height:1100,deviceScaleFactor:1,mobile:false});
+ await call('Page.navigate',{url:base});await until('window.workbenchReady&&state.bootstrap');
+ assert.equal(await ev('state.bootstrap.network_profile'),'recovery-20261203');
+ await select('runSelect',manifest.run_id);await until('state.analyses.length>0');
+ await ev(`chooseAnalysis(${JSON.stringify(manifest.analysis_id)},false)`);
+ await ev('document.querySelector("[data-page=audit]").click()');await select('deliverySelect',did);
+ await until('Boolean(document.getElementById("downloadDelivery"))');await ev('document.getElementById("prepareRegistration").click()');
+ await until('!state.busy&&Boolean(document.querySelector("#registrationDetails pre"))');
+ const command=await ev('document.querySelector("#registrationDetails pre").textContent');
+ assert.ok(command.includes("ARGO_CHAINLAB_PROFILE = 'recovery-20261203'"));assert.ok(command.includes(did));assert.ok(command.includes('scripts/anchor-run-delivery.ts'));assert.ok(command.includes('finally'));
+ const details=await ev('document.getElementById("registrationDetails").textContent');assert.ok(details.includes('0x790039662c43307e40c09e504a2801c2C219031c'));
+ assert.equal(await ev('Boolean(document.getElementById("downloadProof"))'),false);
+ const downloaded=await fetch(base+'/api/workbench/download/'+did);assert.equal(downloaded.status,200);assert.deepEqual(Buffer.from(await downloaded.arrayBuffer()),fs.readFileSync(path.join(root,'build/run-deliveries',did+'.zip')));
+ await ev('document.getElementById("registrationStatus").scrollIntoView()');await pause(500);
+ const shot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'williams-registration-command.png'),Buffer.from(shot.data,'base64'));
+ const old='delivery-e4fefeb784984cd9962924a90386280f';await select('deliverySelect',old);await until('Boolean(document.getElementById("downloadProof"))');
+ await ev('document.getElementById("prepareRegistration").click()');await until('!state.busy&&document.getElementById("registrationDetails").textContent.includes("0")');
+ assert.equal(await ev('Boolean(document.querySelector("#registrationDetails pre"))'),false);
+ const proofResponse=await fetch(base+'/api/workbench/proof-download/'+old);assert.equal(proofResponse.status,200);
+ assert.deepEqual(Buffer.from(await proofResponse.arrayBuffer()),fs.readFileSync(path.join(root,'proofs/run-deliveries/recovery-20261203',old+'.proof.json')));
+ assert.equal(errors.length,0,JSON.stringify(errors));
+ fs.writeFileSync(path.join(out,'result.json'),JSON.stringify({base,delivery_id:did,command,command_executed:false,transactions_sent:0,checks:['real Williams preparation on new profile','matching new contract and selected delivery','ZIP exact bytes','unregistered Williams has no Proof download','existing MA60 Proof download exact bytes','existing Proof suppresses repeat command'],browser_errors:errors},null,2));
+ console.log('Browser checks passed; command displayed, never executed.');await call('Browser.close');
+}finally{ws?.close();chrome.kill();}
