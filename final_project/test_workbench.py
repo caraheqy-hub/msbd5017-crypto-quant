@@ -39,6 +39,8 @@ class WorkbenchTests(unittest.TestCase):
 
     def test_new_root_and_legacy_and_static_navigation(self):
         status,data=self.request('/');self.assertEqual(status,200);self.assertIn(b'workbench.js',data)
+        self.assertIn(b'<html lang="en">',data);self.assertNotIn(b'languageToggle',data)
+        self.assertNotIn('中文'.encode('utf8'),data)
         self.assertEqual(self.request('/legacy')[0],200)
         self.assertEqual(self.request('/workbench.js')[0],200)
         self.assertEqual(self.request('/api/workbench/download/../../.env')[0],400)
