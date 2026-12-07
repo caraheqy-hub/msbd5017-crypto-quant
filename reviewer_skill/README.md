@@ -181,3 +181,7 @@ python -B reviewer_skill/diagnose_citations.py build/my-new-reviewer-evaluation
 ```
 
 复现应在根目录执行，使用新输出目录和显式模型配置；Key只从环境读取。模型别名、缓存和服务行为可能变化，不保证逐字复现。冻结源代码快照、任务、参考答案、日志和哈希清单仍保存在原实验目录。`build/`是私有本地产物，不代表已提交或异地备份。
+
+## Interactive display language
+
+The interactive CLI uses English labels, status messages and warnings. Model summaries and limitations default to English, including for Chinese questions; an explicit request can select another response language. Quoted evidence values and original logs are preserved. Frozen experiments and their language settings are unchanged.

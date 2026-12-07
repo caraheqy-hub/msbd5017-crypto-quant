@@ -1,1 +1,10 @@
-{"aggregate_research":"approved_by_user_2026-12-02","trade_details":"pending_local_preview_only","raw_market_data":"not_public","strategy_source":"not_public","raw_ledgers":"not_public","full_delivery_zip":"not_public","public_verification_metadata":"requested_public_manifest_proof_and_count_sample"}
+{
+  "aggregate_research": "approved_by_user_2026-12-02",
+  "trade_details": "pending_local_preview_only",
+  "raw_market_data": "not_public",
+  "strategy_source": "not_public",
+  "raw_ledgers": "not_public",
+  "full_delivery_zip": "not_public",
+  "public_verification_metadata": "requested_public_manifest_proof_and_count_sample",
+  "reviewer_demo": "approved_by_user_2026-12-05_aggregate_historical_replay_only"
+}
