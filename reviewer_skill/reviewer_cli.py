@@ -29,11 +29,11 @@ def text(value):
 
 def value_label(value, chinese):
     if value is None:
-        return '未确定' if chinese else 'Not established'
+        return 'Not established'
     if isinstance(value, bool):
-        return ('是' if value else '否') if chinese else str(value).lower()
+        return str(value).lower()
     if isinstance(value, (dict, list)):
-        return '结构化详情见日志' if chinese else 'Structured details in log'
+        return 'Structured details in log'
     return text(value)
 
 
@@ -100,11 +100,11 @@ def show_fields(log, values):
                 visit(child, f'{label}.{key}' if label else str(key), depth+1)
         else:
             rendered = value_label(value, log.chinese)
-            log.show(f'  {label}: ' + (rendered[:400]+'… [见日志 / see log]' if len(rendered)>400 else rendered))
+            log.show(f'  {label}: ' + (rendered[:400]+'… [see log]' if len(rendered)>400 else rendered))
             remaining[0] -= 1
     visit(values, '', 0)
     if remaining[0] <= 0:
-        log.show('  更多结构化内容见日志 / More structured details in log.')
+        log.show('  More structured details in log.')
 
 
 class TerminalLog(Log):
@@ -128,10 +128,10 @@ class TerminalLog(Log):
                 self.call_aliases[data.get('call_id')] = resource
             except (ValueError, TypeError, AttributeError):
                 resource, scope = '?', None
-            self.show(f"[工具请求 / tool request] {data.get('name')} · {resource}" +
+            self.show(f"[tool request] {data.get('name')} · {resource}" +
                       (f' · scope={scope}' if scope else ''))
         elif kind == 'cli_result':
-            self.show(f"[CLI 已执行 / executed] exit={data.get('exit_code')}")
+            self.show(f"[CLI executed] exit={data.get('exit_code')}")
         elif kind == 'tool_result':
             result = data.get('result', {})
             item = dict(result)
@@ -143,7 +143,7 @@ class TerminalLog(Log):
                 status += f" · status={result['status']}"
             if result.get('inspection_status'):
                 status += f" · inspection={result['inspection_status']}"
-            self.show(f"[工具返回 / tool result] {status}" +
+            self.show(f"[tool result] {status}" +
                       (f" · {result['error']}" if result.get('error') else '') +
                       f" · {data.get('elapsed_seconds', 0):.2f}s")
         elif kind == 'model_response':
@@ -162,72 +162,72 @@ class TerminalLog(Log):
 def render(result, log):
     zh = log.chinese
     if result['status'] != 'completed':
-        log.show(('请求未完成 / Request failed: ') + result.get('error', 'UNKNOWN_ERROR'))
+        log.show(('Request failed: ') + result.get('error', 'UNKNOWN_ERROR'))
     else:
         raw = result.get('answer', '')
         answer, parse_status = parse_answer(raw)
         incomplete = parse_status in ('partial', 'nonstandard') or log.finish_reason == 'length'
         if incomplete:
-            reason = '输出达到 Token 上限 / output token limit reached' if log.finish_reason == 'length' else '非标准或不完整格式 / nonstandard or incomplete format'
-            log.show(f'警告 / Warning: {reason}。仅展示完整收到的字段，不补写缺失结论。 / Missing conclusions are not reconstructed.')
+            reason = 'output token limit reached' if log.finish_reason == 'length' else 'nonstandard or incomplete format'
+            log.show(f'Warning: {reason}. Only complete received fields are shown. Missing conclusions are not reconstructed.')
         elif parse_status == 'fenced':
-            log.show('已解析代码围栏中的 JSON / Parsed JSON inside code fence.')
+            log.show('Parsed JSON inside code fence.')
         elif parse_status == 'dsml_trailer':
-            log.show('已识别完整 JSON 后的已知 DSML 关闭标记，仅展示 JSON 正文；原始回答保留在日志。 / '
+            log.show(''
                      'Recognized known closing DSML trailer after complete JSON; raw reply retained in log.')
-        log.show('\n回答 / Answer — 模型解读，不是独立审核认证 / Model interpretation, not certification')
+        log.show('\nAnswer - Model interpretation, not certification')
         if isinstance(answer.get('summary'), str) and answer['summary']:
             log.show(answer['summary'])
         elif not incomplete:
-            log.show('模型未返回 summary；仅展示已收到字段。 / No summary field; showing received fields only.')
+            log.show('No summary field; showing received fields only.')
             if 'summary' in answer:
                 show_fields(log, {'summary': answer['summary']})
         answers = answer.get('answers')
         if isinstance(answers, dict) and answers:
-            log.show('\n结论与数值 / Conclusions and values')
+            log.show('\nConclusions and values')
             show_fields(log, answers)
         claims = answer.get('claims')
         if isinstance(claims, list) and claims:
-            log.show('\n证据引用 / Evidence references')
+            log.show('\nEvidence references')
             for claim in claims:
                 if isinstance(claim, dict):
                     log.show(f"  {claim.get('report_id', '?')}:{claim.get('pointer', '?')} = " +
                              value_label(claim.get('value'), zh))
         limitations = answer.get('limitations')
         if isinstance(limitations, list) and limitations:
-            log.show('\n能力限制 / Limitations')
+            log.show('\nLimitations')
             for item in limitations:
                 log.show('  - ' + text(item))
         extra = {k:v for k,v in answer.items() if k not in ('summary','answers','claims','limitations')}
         if extra:
-            log.show('\n其他已收到字段 / Other received fields')
+            log.show('\nOther received fields')
             show_fields(log, extra)
         if isinstance(claims, list) and claims:
             categories = [classify(c, log.evidence) for c in claims]
             canonical = categories.count('canonical_source')
             envelope = categories.count('tool_envelope')
             invalid = categories.count('unverified_or_wrong')
-            log.show(f'引用核验 / Citation check: source={canonical} · tool-summary={envelope} · unverified={invalid}')
+            log.show(f'Citation check: source={canonical} · tool-summary={envelope} · unverified={invalid}')
             for claim, category in zip(claims, categories):
                 if category == 'unverified_or_wrong':
                     location = f"{claim.get('report_id', '?')}:{claim.get('pointer', '?')}" if isinstance(claim, dict) else '(invalid claim)'
-                    log.show(f'警告 / Warning: 引用来源、路径或值不匹配 / source, pointer or value mismatch: {location}')
-            log.show('摘要引用通过不等于原始报告指针；未认证报告真实性。 / Summary citations are not original-record pointers or authenticity proof.')
+                    log.show(f'Warning: source, pointer or value mismatch: {location}')
+            log.show('Summary citations are not original-record pointers or authenticity proof.')
         if incomplete:
-            log.show('\n原始回答（可能截断；不可视作完整结论） / Raw answer (possibly truncated; not a complete conclusion)')
+            log.show('\nRaw answer (possibly truncated; not a complete conclusion)')
             log.show(raw)
     totals = log.totals()
     count = lambda k: str(totals[k]) if totals[k] is not None else 'unknown'
-    log.show(f"\n用量 / Usage: input={count('input_tokens')} · output={count('output_tokens')} · "
+    log.show(f"\nUsage: input={count('input_tokens')} · output={count('output_tokens')} · "
              f"cached input={count('cached_input_tokens')} (included in input) · "
              f"{result.get('elapsed_seconds', 0):.2f}s · tool requests={result.get('tool_calls', 0)}")
-    log.show(f'耗时分解 / Timing: model/API={log.model_seconds:.2f}s · tools={log.tool_seconds:.2f}s')
-    log.show(f'日志 / Log: {log.path / "events.jsonl"}\n')
+    log.show(f'Timing: model/API={log.model_seconds:.2f}s · tools={log.tool_seconds:.2f}s')
+    log.show(f'Log: {log.path / "events.jsonl"}\n')
 
 
 def ask(api, registry, skill, question, output_root, secret, emit=print):
-    chinese = bool(re.search(r'[\u3400-\u9fff]', question))
-    language = 'Chinese' if chinese else 'English'
+    chinese = False
+    language = 'English'
     prompt = question + (f'\nPresentation instruction: Unless the user explicitly requests another language, '
         f'write summary and limitations in {language}. Keep JSON keys, resource aliases and '
         'evidence pointers unchanged. Answer using the existing JSON response format. '
@@ -254,12 +254,12 @@ def main():
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf8', errors='replace')
     if not args.resources.is_file():
-        parser.error('未找到资源清单 / Resource registry missing. Copy reviewer_skill/resources.example.json '
+        parser.error('Resource registry missing. Copy reviewer_skill/resources.example.json '
                      'to reviewer_skill/resources.local.json, edit your authorised paths, or pass --resources <registry.json>.')
     key = os.environ.get(args.key_env, '') if args.key_env else (
         os.environ.get('REVIEWER_API_KEY') or os.environ.get('DEEPSEEK_API_KEY', ''))
     if not key:
-        parser.error('请先设置 REVIEWER_API_KEY 或 DEEPSEEK_API_KEY；不接收命令行密钥值。')
+        parser.error('Set REVIEWER_API_KEY or DEEPSEEK_API_KEY in the environment. Command-line key values are not accepted.')
     try:
         registry = load_json(args.resources.read_text(encoding='utf-8-sig'))
         # Operator configuration only. No resource discovery or path registration from user questions.
@@ -281,29 +281,29 @@ def main():
         api = API(os.environ.get('REVIEWER_API_BASE_URL', 'https://api.deepseek.com'), key,
                   os.environ.get('REVIEWER_MODEL', 'deepseek-flash'))
     except (OSError, ValueError, KeyError, TypeError):
-        parser.error('配置不可用：请检查资源注册表、SKILL.md 和 HTTPS API Base URL；不显示敏感配置。')
-    print('Reviewer Agent · 输入中英文问题；输入 /quit 或 退出 结束。')
-    print('每题独立会话，无上下文继承 / Each question starts a fresh session.')
+        parser.error('Configuration unavailable: check the resource registry, SKILL.md and HTTPS API Base URL. Sensitive configuration is not displayed.')
+    print('Reviewer Agent - Enter a review question; type /quit to exit.')
+    print('Each question starts a fresh session. Responses default to English.')
     print('Reports: ' + ', '.join(registry.get('reports', {})))
     print('Packages: ' + ', '.join(registry.get('packages', {})))
-    print('仅使用当前清单中的资源 / Only resources in the selected registry are available.')
-    print('仅允许 inspect / files check；网络核验和 audit/replay 会被拒绝。每题最多3次模型请求。')
+    print('Only resources in the selected registry are available.')
+    print('Allowed: inspect / files check. Network verification and audit/replay are denied. Maximum 3 model requests per question.')
     while True:
         try:
-            question = input('\n你 / You > ').strip()
-            if question.lower() in ('/quit', 'quit', 'exit', '退出'):
+            question = input('\nYou > ').strip()
+            if question.lower() in ('/quit', 'quit', 'exit', '\u9000\u51fa'):
                 break
             if not question:
                 continue
             if len(question)>16000:
-                print('问题过长 / Question too long (max 16000 characters).')
+                print('Question too long (max 16000 characters).')
                 continue
             ask(api, registry, skill, question, args.output_root, key)
         except (EOFError, KeyboardInterrupt):
-            print('\n已结束 / Stopped. 已产生的日志保留；已发送的API请求可能计费。')
+            print('\nStopped. Existing logs are retained; API requests already sent may be billed.')
             break
         except OSError:
-            print('本地日志写入失败 / Local log write failed. Stopped; no automatic retry.')
+            print('Local log write failed. Stopped; no automatic retry.')
             return 2
     return 0
 

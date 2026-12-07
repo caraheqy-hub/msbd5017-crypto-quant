@@ -101,10 +101,16 @@ def build(mode):
     (out/'assets/icons').mkdir(exist_ok=True)
     for name in icon_files:shutil.copyfile(assets/'icons'/name,out/'assets/icons'/name)
 
-    for name in ['app.js','styles.css','verify.js']:shutil.copyfile(HERE/name,out/name)
-    for page in ['index','research','delivery','verification','comparison','help']:
+    for name in ['app.js','styles.css','verify.js','presentation.js','reviewer-demo.js','research-review.js']:shutil.copyfile(HERE/name,out/name)
+    for page in ['index','research','delivery','verification','comparison','help','reviewer-demo','research-review']:
         html=(HERE/'index.html').read_text(encoding='utf-8').replace('__PAGE__',page)
+        if page in ['research-review','verification','reviewer-demo']:
+            html=html.replace('data-page="'+page+'"','data-page="research-review"')
+            html=html.replace('src="app.js"','src="research-review.js"')
         (out/(page+'.html')).write_text(html,encoding='utf-8')
+    if policy.get('reviewer_demo')!='approved_by_user_2026-12-05_aggregate_historical_replay_only':raise ValueError('Reviewer aggregate replay publication approval required')
+    from build_reviewer_demo import export
+    export(ROOT,out/'data/williams14-reviewer-demo.json')
     public_data=dict(dataset)
     if mode=='public':
         for name in ['proof','manifest_sha256','manifest_files','run_summary','delivery_id','historical_trust']:public_data.pop(name,None)
@@ -129,6 +135,7 @@ def build(mode):
     if mode=='public':
         assert all(c['trades'] is None and 'top_trades' not in c['diagnostic'] for c in dataset['cases'])
         allowed={'help.html','index.html','research.html','delivery.html','verification.html','comparison.html','app.js','styles.css','verify.js','data/site.json','data/registry-abi.json','vendor/ethers.min.js','vendor/ethers-LICENSE.md'}
+        allowed.update({'research-review.html','research-review.js','reviewer-demo.html','reviewer-demo.js','presentation.js','data/williams14-reviewer-demo.json'})
         allowed.update('downloads/'+n for n in ['ma60-manifest.json','ma60.proof.json','replay-summary.json','replay-summary.ALTERED.json','ma60-manifest.ALTERED.json'])
         allowed.update('assets/'+name for name in ['researcher-en.png','reviewer-en.png'])
         allowed.update('assets/icons/'+name for name in icon_files)

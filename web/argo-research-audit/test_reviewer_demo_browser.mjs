@@ -1,0 +1,74 @@
+import fs from 'node:fs';import path from 'node:path';import {spawn} from 'node:child_process';import assert from 'node:assert/strict';
+fs.mkdirSync('build/step7',{recursive:true});const root=process.cwd(),base=process.env.SITE_PREVIEW_URL||'http://127.0.0.1:8878',out=path.join(root,process.env.SITE_EVIDENCE_DIR||'build/static-reviewer-demo/browser');fs.mkdirSync(out,{recursive:true});const profile=fs.mkdtempSync(path.join(root,'build/step7/chrome-'));
+const chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});const pause=ms=>new Promise(r=>setTimeout(r,ms));let ws,id=0;const pending=new Map(),errors=[],responses=[],requests=[],checks=[];
+try{
+ let port;for(let i=0;i<100;i++){try{port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];break}catch{}await pause(100)}assert.ok(port);
+ const tab=await(await fetch(`http://127.0.0.1:${port}/json/new?${base}`,{method:'PUT'})).json();ws=new WebSocket(tab.webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.j(Error(JSON.stringify(m.error))):p.r(m.result)}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);else if(m.method==='Network.responseReceived')responses.push({url:m.params.response.url,status:m.params.response.status,headers:Object.fromEntries(Object.entries(m.params.response.headers).filter(([k])=>['content-type','access-control-allow-origin','access-control-allow-methods','access-control-allow-headers'].includes(k.toLowerCase())))});else if(m.method==='Network.requestWillBeSent')requests.push({url:m.params.request.url,method:m.params.request.method,postData:m.params.request.postData});};
+ const call=(method,params={})=>new Promise((r,j)=>{const n=++id;pending.set(n,{r,j});ws.send(JSON.stringify({id:n,method,params}))});
+ const evaluate=async(expression)=>{const d=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(d.exceptionDetails)throw Error(JSON.stringify(d.exceptionDetails));return d.result?.value};
+ const until=async(expr,limit=200)=>{for(let i=0;i<limit;i++){if(await evaluate(expr))return;await pause(100)}throw Error('Timed out: '+expr)};
+ const navigate=async page=>{await call('Page.navigate',{url:base+'/'+page+'.html'});await until('window.siteReady===true')};
+ const screenshot=async name=>{await pause(150);const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(r.data,'base64'))};
+ await call('Page.enable');await call('Runtime.enable');await call('Network.enable');await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
+
+
+
+ await navigate('reviewer-demo');
+ assert.equal(await evaluate('window.demoLoaded'),false);assert.equal(await evaluate('document.querySelectorAll("#casePanel input[type=file]").length'),0);
+ assert.ok((await evaluate('document.body.textContent')).includes('Historical results replay — not a live audit.'));
+ await screenshot('before-load');checks.push('Clear historical-replay scope before loading; no upload controls');
+ assert.equal(await evaluate('document.querySelectorAll("[data-nav=research-review]").length'),1);
+ assert.equal(await evaluate('document.querySelectorAll("[data-nav=verification],[data-nav=reviewer-demo]").length'),0);
+ assert.equal(await evaluate('document.querySelectorAll("[role=tab]").length'),2);
+ assert.equal(await evaluate('document.getElementById("livePanel").hidden'),true);
+ assert.equal(await evaluate('document.getElementById("casePanel").hidden'),false);
+ checks.push('One Research Review navigation entry; legacy case URL opens the historical tab');
+ await evaluate('document.getElementById("liveTab").click()');
+ assert.equal(await evaluate('document.getElementById("advancedFiles").open'),false);
+ assert.equal(await evaluate('document.getElementById("ownInputs").hidden'),true);
+ assert.equal(await evaluate('document.getElementById("demoInputs").hidden'),false);
+ await evaluate('document.getElementById("advancedFiles").open=true');await until('document.getElementById("demoInputs").hidden===true');
+ assert.equal(await evaluate('document.getElementById("ownInputs").hidden'),false);
+ await evaluate('document.getElementById("advancedFiles").open=false');await until('document.getElementById("demoInputs").hidden===false');
+ assert.equal(await evaluate('window.lastChainResult===undefined'),true);
+ await screenshot('live-tab');checks.push('Live sample is primary; advanced MA60 inputs expand/collapse without RPC');
+ await evaluate('document.getElementById("liveTab").dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true}))');
+ assert.equal(await evaluate('document.getElementById("caseTab").getAttribute("aria-selected")'), 'true');
+ assert.equal(await evaluate('document.activeElement.id'), 'caseTab');
+ checks.push('Keyboard tab navigation updates focus, selection and visible panel');
+
+ await evaluate("document.getElementById('loadReviewerDemo').click()");await until('window.demoLoaded===true');
+ assert.equal(await evaluate('document.querySelectorAll(".demo-check").length'),4);
+ assert.equal(await evaluate('document.querySelectorAll(".demo-check .status.MATCH").length'),4);
+ assert.ok((await evaluate('document.body.textContent')).includes('Saved audit completed:'));
+ assert.ok((await evaluate('document.body.textContent')).includes('No live checks were performed.'));checks.push('Four saved verification outcomes and original timestamps, without fake progress');
+ for(const text of ['54.09%','-40.30%','172','15,408.96','3,530','1,765'])assert.ok((await evaluate('document.body.textContent')).includes(text),text);
+ assert.equal(await evaluate('document.querySelectorAll("#demoDiagnostics svg").length'),4);
+ assert.ok(await evaluate('!Array.from(document.querySelectorAll("#demoDiagnostics path")).some(p=>/NaN|Infinity/.test(p.getAttribute("d")||""))'));
+ checks.push('Actual Williams14 aggregates and four finite diagnostic charts');
+ await screenshot('saved-checks');
+ await evaluate('document.getElementById("demoDiagnostics").scrollIntoView({block:"start"})');await screenshot('diagnostics');
+ assert.ok((await evaluate('document.getElementById("demoDiagnostics").textContent')).includes('Monthly aggregation withholds individual trade timing'));
+ await evaluate('Array.from(document.querySelectorAll("h2")).find(e=>e.textContent==="Annual performance").scrollIntoView({block:"start"})');await screenshot('annual-regimes');checks.push('Annual/regime/concentration tables; monthly exposure and fees, no transaction trace');
+ const link=await evaluate('document.getElementById("downloadReviewerReport").getAttribute("href")');
+ const raw=await(await fetch(base+'/'+link)).text(),report=JSON.parse(raw);assert.equal(report.live_checks_performed,false);assert.equal(report.historical_replay,true);assert.ok(!/received_directory|proof_path|top_trades|PRIVATE_KEY/.test(raw));
+ await call('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:out});
+ await evaluate('document.getElementById("downloadReviewerReport").click()');
+ const downloaded=path.join(out,'williams14-redacted-historical-review.json');
+ for(let n=0;n<50&&!fs.existsSync(downloaded);n++)await pause(100);
+ assert.equal(fs.readFileSync(downloaded,'utf8'),raw);checks.push('Real browser downloads exact redacted static JSON');
+ await evaluate('document.getElementById("clearReviewerDemo").click()');assert.equal(await evaluate('window.demoLoaded'),false);assert.equal(await evaluate('document.getElementById("reviewerDemoResults").hidden'),true);
+ await evaluate('document.getElementById("loadReviewerDemo").click()');await until('window.demoLoaded===true');checks.push('Clear and reload only change display');
+ await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await evaluate('document.getElementById("reviewerDemoResults").scrollIntoView({block:"start"})');
+ assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'));await screenshot('mobile');checks.push('Responsive mobile layout');
+ assert.equal(errors.length,0,JSON.stringify(errors));
+ assert.ok(requests.every(r=>r.method==='GET'&&r.url.startsWith(base+'/')),JSON.stringify(requests));
+ assert.ok(requests.every(r=>!r.url.includes('/api/')&&!r.url.includes('chainlab')&&!r.url.includes('binance')));checks.push('Network trace contains only local static GETs; no upload, replay, RPC or Binance calls');
+ await navigate('index');assert.ok(await evaluate('Boolean(document.querySelector("[data-nav=research-review]"))'));
+ await navigate('verification');assert.equal(await evaluate('document.getElementById("livePanel").hidden'),false);checks.push('Legacy verification URL opens the live tab');
+ await navigate('research-review');assert.equal(await evaluate('document.querySelectorAll("h1").length'),1);assert.equal(await evaluate('document.getElementById("livePanel").hidden'),false);checks.push('Canonical Research Review page defaults to Live Verification');
+ await navigate('research');assert.equal(await evaluate('document.querySelectorAll("#researchBody svg").length'),2);checks.push('Public navigation and existing shared research charts work');
+ fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({checks,errors,requests},null,2));console.log(JSON.stringify({passed:checks.length,checks},null,2));
+}finally{ws?.close();chrome.kill();}
