@@ -11,6 +11,47 @@ import run_delivery as d
 
 
 class ReceiverTests(unittest.TestCase):
+    def test_optional_market_check_not_run_by_default(self):
+        with patch.object(r.market,'verify',side_effect=AssertionError('No implicit market request')):
+            record=self.audit()['record']
+        self.assertEqual(record['market_data_verification']['status'],'NOT RUN')
+        self.assertEqual(record['extended_status'],'not_requested')
+
+    def test_market_results_never_override_core_verdict(self):
+        chain=lambda directory,proof:dict(status='pass',publisher_status='matches_configured_account')
+        original=r.market.verify
+        from test_market_data_verification import candles
+        run=d.read(self.folder/'run-record.json')
+        source=next(self.folder/'materials'/e['path'] for e in run['files'] if e['role']=='market_data')
+        reference=pd.read_parquet(source)
+        reference['volume']=10.;reference.to_parquet(source)
+        self.made['manifest_sha256']=self.rehash()
+        def real_market(path,evidence,provider):
+            self.assertTrue(Path(path).is_relative_to(self.store))
+            return original(path,evidence,provider,transport=candles(reference))
+        with patch.object(r.market,'verify',side_effect=real_market):
+            value=self.audit(chain_runner=chain,market_provider='binance_spot')
+        record=value['record'];self.assertEqual(record['overall_status'],'verified_within_stated_scope')
+        self.assertEqual(record['market_data_verification']['status'],'MATCH')
+        self.assertEqual(record['extended_status'],'verified');self.assertEqual(value['freshness'],'current')
+        evidence=self.store/record['audit_id']/'market-data/response-001.json'
+        evidence.write_bytes(b'changed evidence')
+        self.assertEqual(r.view(record['audit_id'],self.store)['freshness'],'stale')
+        for status in ['MISMATCH','UNAVAILABLE','UNSUPPORTED','NOT RUN']:
+            with self.subTest(status=status),patch.object(r.market,'verify',return_value=dict(status=status)):
+                record=self.audit(chain_runner=chain,market_provider='binance_spot')['record']
+                self.assertEqual(record['overall_status'],'verified_within_stated_scope')
+                self.assertEqual(record['extended_status'],'not_verified')
+                self.assertEqual(record['replay']['status'],'pass')
+
+    def test_failed_integrity_cannot_trigger_market_fetch(self):
+        (self.folder/'reports/replay.json').write_text('changed')
+        with patch.object(r.market,'verify',side_effect=AssertionError('No fetch on invalid input')):
+            record=self.audit(market_provider='binance_spot')['record']
+        self.assertEqual(record['file_check']['status'],'fail')
+        self.assertEqual(record['market_data_verification']['status'],'NOT RUN')
+        self.assertEqual(record['extended_status'],'not_verified')
+
     def test_readonly_worker_uses_active_python_and_does_not_forward_secrets(self):
         import sys
         import os

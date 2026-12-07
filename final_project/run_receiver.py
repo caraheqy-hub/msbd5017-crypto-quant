@@ -11,6 +11,7 @@ import chainlab_profile as profile
 import run_delivery as delivery
 import run_import as runs
 import run_analysis as analysis
+import market_data_verification as market
 from review_workflow import ROOT, safe_path, sha
 from research_delivery import files_under
 from unified_audit import atomic_new, now, fingerprint, clean_env, validate_id
@@ -24,13 +25,14 @@ TOOLS=['final_project/run_receiver.py','final_project/run_delivery.py','final_pr
        'scripts/chainlab-manifest.json','hardhat.config.ts','package.json','bun.lock']
 
 
-def capture(directory,proof=None):
+def capture(directory,proof=None,market_requested=False):
     files=[dict(path=p,sha256=sha(runs.regular(safe_path(directory,p)))) for p in files_under(directory)]
     receipt=dict(state='not_supplied')
     if proof:
         try:receipt=dict(state='present',sha256=sha(runs.regular(proof)))
         except (OSError,ValueError):receipt=dict(state='missing_or_unreadable')
     tools={p:sha(ROOT/p) for p in TOOLS}
+    if market_requested:tools['final_project/market_data_verification.py']=sha(ROOT/'final_project/market_data_verification.py')
     tools['final_project/chainlab_profile.py']=sha(ROOT/'final_project/chainlab_profile.py')
     if profile.active_name()!='legacy':
         for p in ['scripts/chainlab-recovery-20261203.json','scripts/recover-run-delivery-20261203.ts']:tools[p]=sha(ROOT/p)
@@ -82,7 +84,8 @@ def chain_check(directory,proof=None,expected_publisher=None):
     except OSError:return dict(status='tool_error',reason='Read-only chain tool could not start')
 
 
-def audit(directory,expected_sha256=None,proof=None,store=STORE,chain_runner=None,expected_publisher=None):
+def audit(directory,expected_sha256=None,proof=None,store=STORE,chain_runner=None,expected_publisher=None,market_provider=None):
+    if market_provider is not None and market_provider not in market.PROVIDERS:raise ValueError('Unsupported market provider')
     expected_publisher=profile.reviewer_account(ROOT,expected_publisher)
     query=chain_runner or (lambda directory,proof:chain_check(directory,proof,expected_publisher))
     directory=Path(directory).resolve();proof=Path(proof).resolve() if proof else None
@@ -93,16 +96,17 @@ def audit(directory,expected_sha256=None,proof=None,store=STORE,chain_runner=Non
                 file_check=dict(status='not_run'),metadata_check=dict(status='not_run'),
                 diagnostic=dict(status='not_run'),replay=dict(status='not_run'),
                 blockchain=dict(status='not_run'),provenance=dict(source_identity='unknown',build_identity='unknown',runtime_input_identity='unverified'),
-                full_historical_origin_authenticated=False,errors=[])
+                market_data_verification=market.not_run(),full_historical_origin_authenticated=False,errors=[])
+    observe=lambda directory,proof=None:capture(directory,proof,market_provider is not None)
     try:
-        initial=capture(directory,proof);record['input_manifest']=initial;record['input_fingerprint']=fingerprint(initial)
+        initial=observe(directory,proof);record['input_manifest']=initial;record['input_fingerprint']=fingerprint(initial)
         checked=delivery.verify(directory,expected_sha256);record['file_check']=checked
         record.update(delivery_id=checked['delivery_id'],sender_run_id=checked['run_id'],sender_analysis_id=checked['analysis_id'])
         if checked['status']=='pass':
             snapshot=folder/'delivery';snapshot.mkdir()
             for rel in files_under(directory):
                 p=safe_path(snapshot,rel);p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(runs.regular(safe_path(directory,rel)),p)
-            if delivery.verify(snapshot,expected_sha256)['status']!='pass' or capture(directory,proof)!=initial:
+            if delivery.verify(snapshot,expected_sha256)['status']!='pass' or observe(directory,proof)!=initial:
                 raise ValueError('Received materials changed during snapshot')
             proof_copy=None
             if proof and initial['proof']['state']=='present':
@@ -124,21 +128,33 @@ def audit(directory,expected_sha256=None,proof=None,store=STORE,chain_runner=Non
                                                receiver_analysis_id=own['analysis_id'],account=own.get('account'),
                                                calculation_inputs_stable=own['inputs_stable'])
             record['blockchain']=query(snapshot,proof_copy)
-            record['snapshot_fingerprint']=fingerprint(capture(snapshot,proof_copy))
+            if market_provider:
+                try:
+                    record['market_data_verification']=market.verify(mapping['market_data'],folder/'market-data',market_provider) if 'market_data' in mapping else dict(status='UNSUPPORTED',reason='Delivery has no market_data material',scope=market.SCOPE,reviewer_selected_source=market_provider)
+                except (OSError,ValueError) as error:
+                    record['market_data_verification']=dict(status='UNAVAILABLE',reason=str(error)[:200],scope=market.SCOPE,reviewer_selected_source=market_provider)
+                record['market_data_verification']['package_source_claim']=dict(broker=sender.get('execution_config',{}).get('broker'),authenticated=False,note='Sender execution metadata; not proof of data acquisition')
+                record['market_evidence_files']={str(p.relative_to(folder)).replace('\\','/'):sha(runs.regular(p)) for p in (folder/'market-data').glob('*') if p.is_file()}
+            record['snapshot_fingerprint']=fingerprint(observe(snapshot,proof_copy))
         else:
             record['diagnostic']=record['replay']=dict(status='blocked',reason='Received file/commitment verification failed')
             record['blockchain']=query(directory,proof)
-        record['inputs_stable']=capture(directory,proof)==initial
+        record['inputs_stable']=observe(directory,proof)==initial
     except (Exception,KeyboardInterrupt) as error:
         record['errors'].append(dict(type=type(error).__name__,message=str(error)[:200]))
         for key in ['diagnostic','replay','blockchain']:
             if record[key]['status']=='not_run':record[key]=dict(status='blocked',reason='Audit did not complete')
     finally:
+        if market_provider and record['market_data_verification']['status']=='NOT RUN':
+            record['market_data_verification']=dict(status='NOT RUN',reviewer_selected_source=market_provider,reason='Core audit prerequisites did not complete; market verification was not executed',scope=market.SCOPE)
         statuses=[record[k]['status'] for k in ['file_check','metadata_check','diagnostic','replay','blockchain']]
         bad={'fail','version_mismatch','publisher_untrusted','configuration_mismatch','verification_failed'}
         record['overall_status']='failed' if any(s in bad for s in statuses) else ('verified_within_stated_scope' if all(s=='pass' for s in statuses) and record['inputs_stable'] else 'partial')
         if not record['inputs_stable'] or not record.get('calculation_inputs_stable',False):
             record['overall_status']='unable_to_complete' if record['overall_status']!='failed' else 'failed'
+        # Keep the established core verdict unchanged; the extension has a separate verdict.
+        record['extended_status']=('not_requested' if not market_provider else
+                                   'verified' if record['overall_status']=='verified_within_stated_scope' and record['market_data_verification']['status']=='MATCH' else 'not_verified')
         record['completed_at']=now();record['local_record_only']=True
         atomic_new(folder/'record.json',record)
     return view(aid,store)
@@ -148,10 +164,13 @@ def view(audit_id,store=STORE):
     validate_id(audit_id);folder=safe_path(Path(store),audit_id);record=delivery.read(folder/'record.json')
     freshness='unknown'
     try:
-        original=capture(Path(record['received_directory']),Path(record['proof_path']) if record['proof_path'] else None)
+        market_requested='final_project/market_data_verification.py' in record['input_manifest']['tools']
+        original=capture(Path(record['received_directory']),Path(record['proof_path']) if record['proof_path'] else None,market_requested)
         stable=record['inputs_stable'] and original==record['input_manifest']
         if 'snapshot_fingerprint' in record:
-            stable &= fingerprint(capture(folder/'delivery',folder/'proof.json' if (folder/'proof.json').is_file() else None))==record['snapshot_fingerprint']
+            stable &= fingerprint(capture(folder/'delivery',folder/'proof.json' if (folder/'proof.json').is_file() else None,market_requested))==record['snapshot_fingerprint']
+        for rel,expected in record.get('market_evidence_files',{}).items():
+            stable &= sha(runs.regular(safe_path(folder,rel)))==expected
         freshness='current' if stable else 'stale'
     except Exception:pass
     return dict(record=record,freshness=freshness,chain_freshness='historical_observation_not_requeried',
@@ -161,18 +180,18 @@ def view(audit_id,store=STORE):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--store',type=Path,default=STORE)
     parser.add_argument('--full',action='store_true');sub=parser.add_subparsers(dest='action',required=True)
-    p=sub.add_parser('audit');p.add_argument('--directory',type=Path,required=True);p.add_argument('--expected-sha256');p.add_argument('--proof',type=Path);p.add_argument('--expected-publisher')
+    p=sub.add_parser('audit');p.add_argument('--directory',type=Path,required=True);p.add_argument('--expected-sha256');p.add_argument('--proof',type=Path);p.add_argument('--expected-publisher');p.add_argument('--market-provider',choices=list(market.PROVIDERS))
     p=sub.add_parser('show');p.add_argument('--audit-id',required=True)
     args=parser.parse_args()
     try:
-        result=audit(args.directory,args.expected_sha256,args.proof,args.store,expected_publisher=args.expected_publisher) if args.action=='audit' else view(args.audit_id,args.store)
+        result=audit(args.directory,args.expected_sha256,args.proof,args.store,expected_publisher=args.expected_publisher,market_provider=args.market_provider) if args.action=='audit' else view(args.audit_id,args.store)
         if not args.full:
             r=result['record'];result=dict(audit_id=r['audit_id'],delivery_id=r.get('delivery_id'),
                                           sender_run_id=r.get('sender_run_id'),receiver_run_id=r.get('receiver_run_id'),
                                           overall_status=r['overall_status'],file_status=r['file_check']['status'],
                                           commitment=r['file_check'].get('commitment'),metadata_check=r['metadata_check'],
                                           diagnostic=r['diagnostic']['status'],replay=r['replay'],provenance=r['provenance'],
-                                          blockchain=r['blockchain'],freshness=result['freshness'],errors=r['errors'])
+                                          blockchain=r['blockchain'],market_data_verification=r.get('market_data_verification',market.not_run()),extended_status=r.get('extended_status','not_requested'),freshness=result['freshness'],errors=r['errors'])
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False));return 0
     except (OSError,ValueError,KeyError) as e:
         print(json.dumps(dict(status='error',type=type(e).__name__)));return 1

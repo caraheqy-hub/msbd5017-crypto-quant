@@ -1,0 +1,145 @@
+{
+  "experiment_date": "2026-12-05 Asia/Shanghai",
+  "scope": "Agreement of supplied market data with official data observed at verification time. Does not authenticate historical engine inputs, source/build identity, strategy validity, or prevent p-hacking.",
+  "input_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+  "coverage": {
+    "expected_bars": 3530,
+    "official_bars": 3530,
+    "complete": true,
+    "start": "2022-01-01T00:00:00+00:00",
+    "end": "2026-10-31T00:00:00+00:00",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "supplied_bars": 3530
+  },
+  "status": "MATCH",
+  "matching_bars": 3530,
+  "decimal_equal_values": 17650,
+  "float64_roundtrip_values": 0,
+  "mismatch_count": 0,
+  "max_abs_difference": {
+    "open": "0",
+    "high": "0",
+    "low": "0",
+    "close": "0",
+    "volume": "0"
+  },
+  "precision_policy": "Decimal equality first; otherwise require exact equality to the official decimal rounded to IEEE-754 float64. No absolute/relative tolerance is applied.",
+  "started_at": "2026-12-04T19:46:44.730450+00:00",
+  "completed_at": "2026-12-04T19:46:56.721703+00:00",
+  "official_response_evidence": [
+    {
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=1640995200000&endTime=1793404800000&limit=1000&timeZone=0",
+      "parameters": {
+        "symbol": "BTCUSDT",
+        "interval": "1d",
+        "startTime": 1640995200000,
+        "endTime": 1793404800000,
+        "limit": 1000,
+        "timeZone": "0"
+      },
+      "observed_at": "2026-12-04T19:46:44.873105+00:00",
+      "attempt": 1,
+      "http_status": 200,
+      "raw_file": "response-001.json",
+      "bytes": 187399,
+      "sha256": "067de9f0797b91220111e60f9179c2353257b6b8c039fad47c2ea3f1b9e23d89"
+    },
+    {
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=1727395200000&endTime=1793404800000&limit=1000&timeZone=0",
+      "parameters": {
+        "symbol": "BTCUSDT",
+        "interval": "1d",
+        "startTime": 1727395200000,
+        "endTime": 1793404800000,
+        "limit": 1000,
+        "timeZone": "0"
+      },
+      "observed_at": "2026-12-04T19:46:51.201621+00:00",
+      "attempt": 1,
+      "http_status": 200,
+      "raw_file": "response-002.json",
+      "bytes": 143400,
+      "sha256": "8a2f65ed501a9112e2e73197ac30cf6a504a4a33d77973efb1fd99ff5c2b18cb"
+    },
+    {
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1d&startTime=1640995200000&endTime=1793404800000&limit=1000&timeZone=0",
+      "parameters": {
+        "symbol": "ETHUSDT",
+        "interval": "1d",
+        "startTime": 1640995200000,
+        "endTime": 1793404800000,
+        "limit": 1000,
+        "timeZone": "0"
+      },
+      "observed_at": "2026-12-04T19:46:53.114253+00:00",
+      "attempt": 1,
+      "http_status": 200,
+      "raw_file": "response-003.json",
+      "bytes": 183733,
+      "sha256": "30669e470d16ed1cd6c7e41ea96b702c0a6c03f9ee4a7c10aba31d1887472f77"
+    },
+    {
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1d&startTime=1727395200000&endTime=1793404800000&limit=1000&timeZone=0",
+      "parameters": {
+        "symbol": "ETHUSDT",
+        "interval": "1d",
+        "startTime": 1727395200000,
+        "endTime": 1793404800000,
+        "limit": 1000,
+        "timeZone": "0"
+      },
+      "observed_at": "2026-12-04T19:46:54.684437+00:00",
+      "attempt": 1,
+      "http_status": 200,
+      "raw_file": "response-004.json",
+      "bytes": 141175,
+      "sha256": "aec05473b7a2db381652e8cc16a542101006a026fa5322a728e94bc82258fe36"
+    }
+  ],
+  "receiver_acceptance": [
+    {
+      "entry": "directory",
+      "audit_id": "audit-8ba532410f0646df81587a507310c970",
+      "core": "verified_within_stated_scope",
+      "file": "pass",
+      "replay": "pass",
+      "fills": 172,
+      "nav_days": 1765,
+      "chain": "pass",
+      "market": "MATCH",
+      "matching_bars": 3530,
+      "extended": "verified",
+      "freshness": "current"
+    },
+    {
+      "entry": "review_package",
+      "audit_id": "audit-860f9e9464e64bcab5e22211c2126f87",
+      "core": "verified_within_stated_scope",
+      "file": "pass",
+      "replay": "pass",
+      "fills": 172,
+      "nav_days": 1765,
+      "chain": "pass",
+      "market": "MATCH",
+      "matching_bars": 3530,
+      "extended": "verified",
+      "freshness": "current"
+    }
+  ],
+  "validation": {
+    "python_tests_passed": 87,
+    "chromium_checks_passed": 10,
+    "live_provider_used": true,
+    "real_transactions_sent": 0,
+    "argo_backtests_executed": 0
+  },
+  "local_raw_evidence_directory": "build/market-data-extension/live-full",
+  "protection": {
+    "baseline_files": 2353,
+    "changed": [],
+    "historical_260_changed": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "reports": {
+    "my_report": {
+      "path": "./my-research/record.json"
+    }
+  },
+  "packages": {
+    "my_delivery": {
+      "kind": "directory",
+      "path": "./my-research/delivery"
+    }
+  }
+}

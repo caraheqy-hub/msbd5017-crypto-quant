@@ -168,11 +168,11 @@ def audit_list():
     return records
 
 
-def analysis_info(aid):
-    value=ra.show_result(aid);r=value['record'];value['charts']=[];value['trades']=[]
+def diagnostic_visuals(r,folder,entries):
+    """Presentation DTO using existing research functions and verified local snapshot files."""
+    value=dict(charts=[],trades=[])
     if r.get('account') and r['diagnostic']['status']=='pass':
-        folder=safe_path(ra.STORE,aid)/'snapshot'
-        files={e['role']:e for e in r['input_manifest']['files'] if e['state']=='present'}
+        files={e['role']:e for e in entries if e['state']=='present'}
         needed=[files.get('market_data'),files.get('trades')]
         if all(e and sha(ri.regular(safe_path(folder,e['path'])))==e['sha256'] for e in needed):
             import pandas as pd
@@ -186,11 +186,44 @@ def analysis_info(aid):
             bars=regime.load_prices(prices);package=dict(daily_nav=r['account']['daily_nav'],trades=trades)
             nav=regime.audit_nav(package,bars);benchmark=regime.buy_hold_nav(bars)
             attribution=regime.replay_exposure_and_pnl(package,bars,nav)
-            value['charts']=[dict(day=day,nav=float(nav.loc[day]),benchmark=float(benchmark.loc[day]),
+            drawdown=nav/nav.cummax()-1  # Same peak-to-trough definition as return_diagnostics.py
+            value['charts']=[dict(day=day,nav=float(nav.loc[day]),benchmark=float(benchmark.loc[day]),drawdown=float(drawdown.loc[day]),
                                   exposure=float(attribution.loc[day,'strategy_close_exposure']),
                                   cost=float(attribution.loc[day,'fee_return_contribution'])) for day in bars.index]
             value['trades']=trades
     return ra.finite(value)
+
+
+def analysis_info(aid):
+    value=ra.show_result(aid);r=value['record']
+    value.update(diagnostic_visuals(r,safe_path(ra.STORE,aid)/'snapshot',r['input_manifest']['files']))
+    return value
+
+
+def audit_info(audit_id,store=None,value=None):
+    """Read-only reviewer visuals: never read sender analysis or follow sender store paths."""
+    store=Path(store) if store is not None else rr.STORE
+    value=value if value is not None else rr.view(audit_id,store)
+    r=value['record']
+    dto=dict(source='Receiver-recomputed diagnostics',audit_id=r['audit_id'],
+             receiver_analysis_id=r.get('receiver_analysis_id'),status='unavailable',charts=[],trades=[],
+             scope='Descriptive research diagnostics, not strategy reliability certification or a guarantee of future profit.')
+    try:
+        validate_id(audit_id)
+        aid=r.get('receiver_analysis_id','')
+        if not ra.ID.fullmatch(aid):raise ValueError('No receiver analysis is available')
+        folder=safe_path(safe_path(store,audit_id)/'receiver-analysis',aid)
+        own=rd.read(folder/'record.json')
+        if (own['analysis_id']!=aid or own['run_id']!=r.get('receiver_run_id') or
+                own['diagnostic']!=r['diagnostic'] or own.get('account')!=r.get('account')):
+            raise ValueError('Receiver report and receiver analysis do not agree')
+        dto.update(diagnostic_visuals(r,folder/'snapshot',own['input_manifest']['files']))
+        dto['status']='available' if dto['charts'] else 'unavailable'
+        if not dto['charts']:dto['reason']='Receiver charts unavailable: diagnostic or snapshot prerequisites did not pass.'
+    except (OSError,ValueError,KeyError,TypeError) as error:
+        dto['reason']=str(error)[:200]
+    value['return_diagnostics']=dto
+    return value
 
 
 def get(resource):
@@ -200,7 +233,7 @@ def get(resource):
     if kind=='analyses':return analysis_list(identity)
     if kind=='analysis':return analysis_info(identity)
     if kind=='delivery':return delivery_info(identity)
-    if kind=='audit':return rr.view(identity)
+    if kind=='audit':return audit_info(identity)
     if kind=='job':
         with GUARD:
             if identity not in JOBS:raise ValueError('Unknown job')
@@ -212,9 +245,11 @@ def prepare(action,body):
     if not isinstance(body,dict):raise ValueError('Expected an object')
     allowed={'pick':{'kind'},'open_package':{'package','expected_publisher'},'use_delivery':{'delivery_id'},'import':{'directory','market_data','strategy_source','strategy_wasm','engine_binary'},
              'analyze':{'run_id','mode'},'create':{'run_id','analysis_id'},'registration':{'delivery_id'},
-             'inspect_proof':{'directory','proof','expected_publisher'},'inspect_delivery':{'directory','expected_publisher'},'verify':{'directory','expected_sha256'},'receive':{'directory','expected_sha256','proof','delivery_id','saved_proof_delivery_id','expected_publisher'}}
+             'inspect_proof':{'directory','proof','expected_publisher'},'inspect_delivery':{'directory','expected_publisher'},'verify':{'directory','expected_sha256'},'receive':{'directory','expected_sha256','proof','delivery_id','saved_proof_delivery_id','expected_publisher','market_provider'}}
     if action not in allowed or set(body)-allowed[action]:raise ValueError('Unknown action/fields')
     p=dict(body)
+    if action=='receive':
+        if p.get('market_provider') not in (None,'binance_spot'):raise ValueError('Unsupported reviewer-selected market source')
     if action in ('open_package','inspect_proof','inspect_delivery','receive'):
         p['expected_publisher']=profile.reviewer_account(ROOT,p.get('expected_publisher'))
     if action=='pick':
@@ -295,7 +330,9 @@ def work(action,p):
                     warning='Terminal command only. Executing it signs and sends ONE transaction. Do not re-register an already registered version.',
                     command=None if info['proof'] else command)
     if action=='verify':return rd.verify(Path(p['directory']),p['expected_sha256'])
-    if action=='receive':return rr.audit(Path(p['directory']),p['expected_sha256'],Path(p['proof']) if p.get('proof') else None,expected_publisher=p.get('expected_publisher'))
+    if action=='receive':
+        value=rr.audit(Path(p['directory']),p['expected_sha256'],Path(p['proof']) if p.get('proof') else None,expected_publisher=p.get('expected_publisher'),market_provider=p.get('market_provider'))
+        return audit_info(value['record']['audit_id'],value=value)
     raise ValueError('Unknown action')
 
 
@@ -316,7 +353,7 @@ def start(action,body,lock):
         result=None;status='failed';error=None
         try:
             proc=subprocess.run([sys.executable,'-I','-X','utf8',str(Path(__file__).resolve()),'--job',str(folder/'request.json')],
-                                cwd=ROOT,stdin=subprocess.DEVNULL,capture_output=True,text=True,encoding='utf8',timeout=180)
+                                cwd=ROOT,stdin=subprocess.DEVNULL,capture_output=True,text=True,encoding='utf8',timeout=300 if action=='receive' and payload.get('market_provider') else 180)
             if proc.returncode:
                 try:error=json.loads(proc.stdout).get('worker_error')
                 except (ValueError,AttributeError):pass
