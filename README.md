@@ -8,7 +8,13 @@ MSBD5017 · Group 26 · HE Qiyuan、ZHANG Xinyue
 
 MA60、EMA20、Williams14 是三个演示案例，用来检验同一研究流程能否支持不同规则。历史收益是案例输出，项目的目标是完善研究流程，并非推荐收益最高的策略。
 
-## 终期报告
+## Reviewer AI 扩展与分发版
+
+交互式审核Agent见 [reviewer_skill/README.md](reviewer_skill/README.md)：复制资源清单示例，填写自己的授权路径，再启动终端；无需使用开发者的私有实验注册表。
+供其他Agent加载的轻量Skill见 [argo-reviewer/README.md](argo-reviewer/README.md)：历史报告读取可独立运行，文件检查仍依赖主项目；尚未验证WorkBuddy原生适配。
+日常检查自己的材料不需要原实验数据；完整A/B/C复现的私有夹具与环境要求见 [复现前提](reviewer_skill/REPRODUCIBILITY.md)。
+
+## 终期报告材料
 
 [小组报告协作稿与章节分工](reports/group27/Group27_终期技术报告_协作稿_20261204.md) · [LaTeX源码](reports/group27/latex/main.tex) · [PDF预览](output/pdf/Group27_终期技术报告_协作稿_20261204.pdf)
 

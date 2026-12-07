@@ -34,3 +34,6 @@ keystore/
 
 # Local test evidence; do not publish screenshots or execution logs by default
 /local-evidence/
+
+# Operator-specific authorised report/package paths (copy resources.example.json).
+/reviewer_skill/resources.local.json

@@ -15,6 +15,17 @@ import workbench_api as wb
 
 
 class WorkbenchTests(unittest.TestCase):
+    def test_market_provider_is_reviewer_controlled_and_forwarded(self):
+        folder=self.root/'delivery';folder.mkdir();(folder/'delivery-manifest.json').write_text('{}');token=wb.grant(folder,'delivery')['token']
+        for bad in ['https://sender.example',True,{},'binance_futures']:
+            with self.subTest(bad=bad),self.assertRaises(ValueError):
+                wb.prepare('receive',dict(directory=token,market_provider=bad))
+        p=wb.prepare('receive',dict(directory=token,market_provider='binance_spot'))
+        with patch.object(wb.rr,'audit',return_value={'record':{'audit_id':'audit-'+'a'*32}}) as audit,patch.object(wb,'audit_info',return_value={}):
+            wb.work('receive',p)
+        self.assertEqual(audit.call_args.kwargs['market_provider'],'binance_spot')
+        self.assertIsNone(wb.prepare('receive',dict(directory=token)).get('market_provider'))
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
         self.http=ThreadingHTTPServer(('127.0.0.1',0),server.Handler)

@@ -1,0 +1,16 @@
+{
+  "bundled_inspector": {
+    "path": "scripts/_vendor/audit_tool.py",
+    "source": "reviewer_skill/audit_tool.py",
+    "sha256": "7952374f0c8e6a1fb674e765b2d47e404a36466efbffabcd09e8d4ccc6b48629",
+    "modifications": "none"
+  },
+  "local_check": {
+    "source": "final_project/run_delivery.py",
+    "function": "verify",
+    "bundled": false,
+    "requires_operator_selected_main_checkout": true
+  },
+  "contains_private_fixtures": false,
+  "makes_model_api_calls": false
+}

@@ -1,0 +1,4 @@
+# Python >= 3.10.
+# Standalone inspect uses the standard library only: no pip dependencies.
+# check delegates to the main project; install that checkout's
+# requirements-workbench.txt in the interpreter used to run scripts/review.py.
